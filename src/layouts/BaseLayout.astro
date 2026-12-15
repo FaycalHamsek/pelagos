@@ -69,9 +69,7 @@ const ogLocale = lang === 'fr' ? 'fr_FR' : 'en_US';
             var stored = localStorage.getItem('pelagos_theme');
             if (stored === 'dark' || stored === 'light') return stored;
           } catch (e) {}
-          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light';
+          return 'light';
         }
         function applyTheme(doc) {
           var isDark = resolveTheme() === 'dark';
