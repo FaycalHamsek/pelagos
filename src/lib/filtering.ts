@@ -1,4 +1,4 @@
-import { normalizeText } from './text';
+import { normalizeSearchText, tokenizeSearch } from './text';
 import type { ActualiteTopic, HabitatCategory, IucnCode } from './article-schema';
 
 export interface SpeciesFilterItem {
@@ -7,7 +7,9 @@ export interface SpeciesFilterItem {
   scientificName: string;
   family: string;
   habitatCategory: HabitatCategory;
+  habitatLabel?: string;
   iucnCode: IucnCode;
+  iucnLabel?: string;
   maxLengthMeters: number;
 }
 
@@ -32,7 +34,7 @@ export function filterAndSortSpecies<T extends SpeciesFilterItem>(
   items: readonly T[],
   state: SpeciesFilterState
 ): T[] {
-  const q = normalizeText(state.query);
+  const tokens = tokenizeSearch(state.query);
 
   const filtered = items.filter((item) => {
     if (state.habitat !== 'tous' && item.habitatCategory !== state.habitat) {
@@ -41,11 +43,11 @@ export function filterAndSortSpecies<T extends SpeciesFilterItem>(
     if (state.iucn !== 'tous' && item.iucnCode !== state.iucn) {
       return false;
     }
-    if (q) {
-      const haystack = normalizeText(
-        `${item.title} ${item.scientificName} ${item.family} ${item.habitatCategory} ${item.iucnCode}`
+    if (tokens.length > 0) {
+      const haystack = normalizeSearchText(
+        `${item.title} ${item.scientificName} ${item.family} ${item.habitatCategory} ${item.habitatLabel ?? ''} ${item.iucnCode} ${item.iucnLabel ?? ''}`
       );
-      if (!haystack.includes(q)) {
+      if (!tokens.every((token) => haystack.includes(token))) {
         return false;
       }
     }
@@ -75,6 +77,7 @@ export interface ActualiteFilterItem {
   title: string;
   summary: string;
   topic: ActualiteTopic;
+  topicLabel?: string;
   sourceName: string;
 }
 
@@ -83,16 +86,16 @@ export function filterActualites<T extends ActualiteFilterItem>(
   topic: ActualiteTopic | 'tous',
   query: string
 ): T[] {
-  const q = normalizeText(query);
+  const tokens = tokenizeSearch(query);
   return items.filter((item) => {
     if (topic !== 'tous' && item.topic !== topic) {
       return false;
     }
-    if (q) {
-      const haystack = normalizeText(
-        `${item.title} ${item.summary} ${item.sourceName} ${item.topic}`
+    if (tokens.length > 0) {
+      const haystack = normalizeSearchText(
+        `${item.title} ${item.summary} ${item.sourceName} ${item.topic} ${item.topicLabel ?? ''}`
       );
-      if (!haystack.includes(q)) {
+      if (!tokens.every((token) => haystack.includes(token))) {
         return false;
       }
     }
@@ -112,13 +115,12 @@ export interface SearchDocument {
 }
 
 export function searchSiteIndex(docs: readonly SearchDocument[], query: string): SearchDocument[] {
-  const q = normalizeText(query);
-  if (!q) return [];
-  const tokens = q.split(/\s+/).filter(Boolean);
+  const tokens = tokenizeSearch(query);
+  if (tokens.length === 0) return [];
 
   return docs
     .filter((doc) => {
-      const haystack = normalizeText(
+      const haystack = normalizeSearchText(
         `${doc.title} ${doc.subtitle} ${doc.typeLabel} ${doc.keywords}`
       );
       return tokens.every((token) => haystack.includes(token));

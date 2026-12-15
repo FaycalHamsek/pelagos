@@ -139,7 +139,9 @@ const comparatorItems = speciesList.map((s) => ({
             data-scientific={sp.data.scientificName}
             data-family={sp.data.family}
             data-habitat={sp.data.habitatCategory}
+            data-habitat-label={sp.data.habitatLabel}
             data-iucn={sp.data.iucnCode}
+            data-iucn-label={sp.data.iucnLabel}
             data-length={String(sp.data.maxLengthMeters)}
             class="group block"
           >
@@ -230,7 +232,9 @@ const comparatorItems = speciesList.map((s) => ({
         scientificName: card.dataset.scientific || '',
         family: card.dataset.family || '',
         habitatCategory: (card.dataset.habitat || 'pelagique') as HabitatCategory,
+        habitatLabel: card.dataset.habitatLabel || '',
         iucnCode: (card.dataset.iucn || 'VU') as IucnCode,
+        iucnLabel: card.dataset.iucnLabel || '',
         maxLengthMeters: Number(card.dataset.length || '0'),
       };
     });

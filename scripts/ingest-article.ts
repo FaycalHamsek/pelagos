@@ -12,6 +12,10 @@ function yamlString(value: string): string {
   return JSON.stringify(value);
 }
 
+function normalizeUrlForDedup(url: string): string {
+  return url.trim().replace(/\/+$/, '').toLowerCase();
+}
+
 export function formatActualiteMarkdown(input: ActualiteInput, slug: string): string {
   const lines: string[] = [
     '---',
@@ -53,13 +57,33 @@ export function formatActualiteMarkdown(input: ActualiteInput, slug: string): st
   return lines.join('\n');
 }
 
+function extractSourceUrlFromFrontmatter(raw: string): string | null {
+  const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fmMatch) return null;
+  const lineMatch = fmMatch[1].match(/^sourceUrl:\s*(.+)$/m);
+  if (!lineMatch) return null;
+  const value = lineMatch[1].trim();
+  if (value.startsWith('"') && value.endsWith('"')) {
+    try {
+      return JSON.parse(value);
+    } catch {
+      return value.slice(1, -1);
+    }
+  }
+  if (value.startsWith("'") && value.endsWith("'")) {
+    return value.slice(1, -1);
+  }
+  return value;
+}
+
 function findDuplicateSourceUrl(langDir: string, sourceUrl: string): string | null {
   if (!existsSync(langDir)) return null;
-  const escapedTarget = yamlString(sourceUrl);
+  const targetNormalized = normalizeUrlForDedup(sourceUrl);
   for (const file of readdirSync(langDir)) {
     if (!file.endsWith('.md')) continue;
     const raw = readFileSync(join(langDir, file), 'utf-8');
-    if (raw.includes(`sourceUrl: ${escapedTarget}`) || raw.includes(`sourceUrl: '${sourceUrl}'`)) {
+    const existing = extractSourceUrlFromFrontmatter(raw);
+    if (existing && normalizeUrlForDedup(existing) === targetNormalized) {
       return file;
     }
   }
@@ -72,33 +96,75 @@ export interface IngestResult {
   lang: Lang;
 }
 
+interface PreparedWrite {
+  lang: Lang;
+  langDir: string;
+  filePath: string;
+  slug: string;
+  markdown: string;
+}
+
+export function ingestArticleBatch(rawItems: unknown[], targetBaseDir: string): IngestResult[] {
+  const prepared: PreparedWrite[] = [];
+  const batchSeenSources = new Set<string>();
+  const batchSeenPaths = new Set<string>();
+
+  // Phase 1: Validate every item & check all duplicates before touching disk
+  for (const rawInput of rawItems) {
+    const parsed = actualiteInputSchema.parse(rawInput);
+    const slugBase = slugify(parsed.title);
+    if (!slugBase) {
+      throw new Error('Impossible de générer un slug valide depuis le titre.');
+    }
+
+    const slug = `${parsed.publishedAt}-${slugBase}`;
+    const langDir = join(targetBaseDir, parsed.lang);
+    const filePath = join(langDir, `${slug}.md`);
+
+    const sourceKey = `${parsed.lang}::${normalizeUrlForDedup(parsed.sourceUrl)}`;
+    if (batchSeenSources.has(sourceKey)) {
+      throw new Error(
+        `Doublon détecté dans le lot : sourceUrl "${parsed.sourceUrl}" apparaît deux fois pour "${parsed.lang}".`
+      );
+    }
+    if (batchSeenPaths.has(filePath)) {
+      throw new Error(`Doublon détecté dans le lot : le fichier "${filePath}" apparaît deux fois.`);
+    }
+
+    const duplicateBySource = findDuplicateSourceUrl(langDir, parsed.sourceUrl);
+    if (duplicateBySource) {
+      throw new Error(
+        `Doublon détecté : une chronique (${parsed.lang}/${duplicateBySource}) référence déjà sourceUrl "${parsed.sourceUrl}".`
+      );
+    }
+
+    if (existsSync(filePath)) {
+      throw new Error(`Doublon détecté : le fichier "${filePath}" already exists.`);
+    }
+
+    batchSeenSources.add(sourceKey);
+    batchSeenPaths.add(filePath);
+    prepared.push({
+      lang: parsed.lang,
+      langDir,
+      filePath,
+      slug,
+      markdown: formatActualiteMarkdown(parsed, slug),
+    });
+  }
+
+  // Phase 2: All items valid -> write to disk
+  const results: IngestResult[] = [];
+  for (const item of prepared) {
+    mkdirSync(item.langDir, { recursive: true });
+    writeFileSync(item.filePath, item.markdown, 'utf-8');
+    results.push({ filePath: item.filePath, slug: item.slug, lang: item.lang });
+  }
+  return results;
+}
+
 export function ingestArticleToDir(rawInput: unknown, targetBaseDir: string): IngestResult {
-  const parsed = actualiteInputSchema.parse(rawInput);
-  const slugBase = slugify(parsed.title);
-  if (!slugBase) {
-    throw new Error('Impossible de générer un slug valide depuis le titre.');
-  }
-
-  const slug = `${parsed.publishedAt}-${slugBase}`;
-  const langDir = join(targetBaseDir, parsed.lang);
-  mkdirSync(langDir, { recursive: true });
-
-  const duplicateBySource = findDuplicateSourceUrl(langDir, parsed.sourceUrl);
-  if (duplicateBySource) {
-    throw new Error(
-      `Doublon détecté : une chronique (${parsed.lang}/${duplicateBySource}) référence déjà sourceUrl "${parsed.sourceUrl}".`
-    );
-  }
-
-  const filePath = join(langDir, `${slug}.md`);
-  if (existsSync(filePath)) {
-    throw new Error(`Doublon détecté : le fichier "${filePath}" already exists.`);
-  }
-
-  const markdown = formatActualiteMarkdown(parsed, slug);
-  writeFileSync(filePath, markdown, 'utf-8');
-
-  return { filePath, slug, lang: parsed.lang };
+  return ingestArticleBatch([rawInput], targetBaseDir)[0];
 }
 
 function runCli(): void {
@@ -118,8 +184,8 @@ function runCli(): void {
     fileURLToPath(new URL('../src/content/actualites', import.meta.url))
   );
 
-  for (const item of items) {
-    const result = ingestArticleToDir(item, defaultTargetDir);
+  const results = ingestArticleBatch(items, defaultTargetDir);
+  for (const result of results) {
     console.log(`✓ Chronique générée [${result.lang}] : ${result.filePath}`);
   }
 }

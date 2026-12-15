@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { BOOKS } from '../data/books';
+import { BOOKS, BOOK_CATEGORIES } from '../data/books';
 import { UI } from '../data/ui';
 import { VIDEOS } from '../data/videos';
 import type { SearchDocument } from '../lib/filtering';
@@ -56,6 +56,12 @@ export async function buildSearchDocuments(lang: Lang): Promise<SearchDocument[]
     });
   }
 
+  const formatLabelMap: Record<string, string> = {
+    documentaire: UI[lang].podcastFormatDoc,
+    reportage: UI[lang].podcastFormatReport,
+    podcast: UI[lang].podcastFormatAudio,
+  };
+
   for (const v of VIDEOS) {
     docs.push({
       type: 'video',
@@ -63,9 +69,13 @@ export async function buildSearchDocuments(lang: Lang): Promise<SearchDocument[]
       title: v.title[lang],
       subtitle: `${v.source} • ${v.duration[lang]}`,
       url: withBase(localizeRoute('podcast', lang)),
-      keywords: `${v.source} ${v.format} ${v.description[lang]}`,
+      keywords: `${v.source} ${v.format} ${formatLabelMap[v.format] ?? ''} ${v.description[lang]}`,
     });
   }
+
+  const bookCatLabelMap = Object.fromEntries(
+    BOOK_CATEGORIES.map((c) => [c.key, c.label[lang]])
+  );
 
   for (const b of BOOKS) {
     docs.push({
@@ -74,7 +84,7 @@ export async function buildSearchDocuments(lang: Lang): Promise<SearchDocument[]
       title: b.title[lang],
       subtitle: `${b.author} — ${b.summary[lang]}`,
       url: withBase(localizeRoute('readingClub', lang)),
-      keywords: `${b.author} ${b.category}`,
+      keywords: `${b.author} ${b.category} ${bookCatLabelMap[b.category] ?? ''}`,
     });
   }
 

@@ -75,7 +75,10 @@ const dossiers = defineCollection({
           heading: z.string(),
           body: z.string(),
           buttonLabel: z.string(),
-          href: z.string().url(),
+          href: z
+            .string()
+            .url()
+            .refine((u) => /^https?:\/\//i.test(u)),
         })
         .optional(),
       orderIndex: z.number().int().positive(),
@@ -97,7 +100,10 @@ const actualites = defineCollection({
       publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       summary: z.string().min(10),
       sourceName: z.string().min(2),
-      sourceUrl: z.string().url(),
+      sourceUrl: z
+        .string()
+        .url()
+        .refine((u) => /^https?:\/\//i.test(u)),
       originalStudyTitle: z.string().min(4),
       studyYear: z.number().int().min(1900).max(2100),
       topic: z.enum(actualiteTopicValues),
@@ -106,7 +112,11 @@ const actualites = defineCollection({
       readingTimeMinutes: z.number().int().positive().default(4),
       author: z.string().default('Rédaction PELAGOS'),
       heroImage: image().optional(),
-      heroImageUrl: z.string().url().optional(),
+      heroImageUrl: z
+        .string()
+        .url()
+        .refine((u) => /^https?:\/\//i.test(u))
+        .optional(),
       heroAlt: z.string().optional(),
       heroCredit: z.string().optional(),
       pipelineSource: z.enum(['editorial', 'automated']).default('editorial'),

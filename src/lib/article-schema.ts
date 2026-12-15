@@ -1,5 +1,5 @@
 import { z } from 'zod';
-export { normalizeText, slugify } from './text';
+export { normalizeText, normalizeSearchText, tokenizeSearch, slugify } from './text';
 
 export const actualiteTopicValues = [
   'biologie',
@@ -24,26 +24,39 @@ export const iucnCodeValues = ['CR', 'EN', 'VU', 'NT', 'LC'] as const;
 
 export type IucnCode = (typeof iucnCodeValues)[number];
 
-export const actualiteInputSchema = z.object({
-  title: z.string().min(5),
-  lang: z.enum(['fr', 'en']).default('fr'),
-  translationKey: z.string().min(2).optional(),
-  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected YYYY-MM-DD date'),
-  summary: z.string().min(10),
-  sourceName: z.string().min(2),
-  sourceUrl: z.string().url(),
-  originalStudyTitle: z.string().min(4),
-  studyYear: z.number().int().min(1900).max(2100),
-  topic: z.enum(actualiteTopicValues),
-  topicLabel: z.string().min(2),
-  speciesSlugs: z.array(z.string().min(1)).default([]),
-  readingTimeMinutes: z.number().int().min(1).max(60).default(4),
-  author: z.string().min(2).default('Rédaction PELAGOS'),
-  heroImageUrl: z.string().url().optional(),
-  heroAlt: z.string().optional(),
-  heroCredit: z.string().optional(),
-  pipelineSource: z.enum(['editorial', 'automated']).default('automated'),
-  body: z.string().min(20),
-});
+export const httpUrlSchema = z
+  .string()
+  .url()
+  .refine((u) => /^https?:\/\//i.test(u), {
+    message: 'URL must use http:// or https:// protocol',
+  });
 
-export type ActualiteInput = z.infer<typeof actualiteInputSchema>;
+export const actualiteInputSchema = z
+  .object({
+    title: z.string().min(5),
+    lang: z.enum(['fr', 'en']).default('fr'),
+    translationKey: z.string().min(2).optional(),
+    publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected YYYY-MM-DD date'),
+    summary: z.string().min(10),
+    sourceName: z.string().min(2),
+    sourceUrl: httpUrlSchema,
+    originalStudyTitle: z.string().min(4),
+    studyYear: z.number().int().min(1900).max(2100),
+    topic: z.enum(actualiteTopicValues),
+    topicLabel: z.string().min(2),
+    speciesSlugs: z.array(z.string().min(1)).default([]),
+    readingTimeMinutes: z.number().int().min(1).max(60).default(4),
+    author: z.string().min(2).optional(),
+    heroImageUrl: httpUrlSchema.optional(),
+    heroAlt: z.string().optional(),
+    heroCredit: z.string().optional(),
+    pipelineSource: z.enum(['editorial', 'automated']).default('automated'),
+    body: z.string().min(20),
+  })
+  .transform((data) => ({
+    ...data,
+    author:
+      data.author ?? (data.lang === 'en' ? 'PELAGOS Editorial' : 'Rédaction PELAGOS'),
+  }));
+
+export type ActualiteInput = z.output<typeof actualiteInputSchema>;

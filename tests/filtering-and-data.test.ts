@@ -86,6 +86,71 @@ describe('filterAndSortSpecies', () => {
     ).toEqual(['requin-zebre']);
   });
 
+  it('matches hyphenated, spaced, and localized habitat/IUCN labels', () => {
+    const richSample = [
+      {
+        slug: 'requin-zebre',
+        title: 'Le Requin-Zèbre',
+        scientificName: 'Stegostoma tigrinum',
+        family: 'Stegostomatidae',
+        habitatCategory: 'benthique' as const,
+        habitatLabel: 'Benthique',
+        iucnCode: 'EN' as const,
+        iucnLabel: 'En danger',
+        maxLengthMeters: 3.5,
+      },
+      {
+        slug: 'goblin-shark',
+        title: 'The Goblin Shark',
+        scientificName: 'Mitsukurina owstoni',
+        family: 'Mitsukurinidae',
+        habitatCategory: 'profondes' as const,
+        habitatLabel: 'Deep Sea',
+        iucnCode: 'LC' as const,
+        iucnLabel: 'Least Concern',
+        maxLengthMeters: 3.8,
+      },
+      {
+        slug: 'requin-pointes-noires',
+        title: 'Le Requin à Pointes Noires',
+        scientificName: 'Carcharhinus melanopterus',
+        family: 'Carcharhinidae',
+        habitatCategory: 'recifal' as const,
+        habitatLabel: 'Récifal',
+        iucnCode: 'VU' as const,
+        iucnLabel: 'Vulnérable',
+        maxLengthMeters: 1.8,
+      },
+    ];
+
+    expect(
+      filterAndSortSpecies(richSample, {
+        habitat: 'tous',
+        iucn: 'tous',
+        query: 'requin zebre',
+        sort: 'name',
+      }).map((s) => s.slug)
+    ).toEqual(['requin-zebre']);
+
+    expect(
+      filterAndSortSpecies(richSample, {
+        habitat: 'tous',
+        iucn: 'tous',
+        query: 'requin pointes noires',
+        sort: 'name',
+      }).map((s) => s.slug)
+    ).toEqual(['requin-pointes-noires']);
+
+    expect(
+      filterAndSortSpecies(richSample, {
+        habitat: 'tous',
+        iucn: 'tous',
+        query: 'deep sea',
+        sort: 'name',
+      }).map((s) => s.slug)
+    ).toEqual(['goblin-shark']);
+  });
+
   it('sorts by length descending and threat severity descending', () => {
     expect(
       filterAndSortSpecies(sample, {
@@ -115,38 +180,45 @@ describe('filterActualites and searchSiteIndex', () => {
         title: 'Écologie des récifs',
         summary: 'Analyse complète',
         topic: 'ecologie' as const,
+        topicLabel: 'Écologie',
         sourceName: 'Nature',
       },
       {
         slug: 'b',
-        title: 'Génome du Groenland',
-        summary: 'Longévité record',
+        title: 'Greenland Shark Genome',
+        summary: 'Record longevity',
         topic: 'genetique' as const,
+        topicLabel: 'Genetics',
         sourceName: 'Science',
       },
     ];
     expect(filterActualites(items, 'ecologie', 'recifs').map((i) => i.slug)).toEqual(['a']);
+    expect(filterActualites(items, 'tous', 'genetics').map((i) => i.slug)).toEqual(['b']);
 
     const docs = [
       {
         type: 'espece' as const,
         typeLabel: 'Espèce',
-        title: 'Requin-Zèbre',
-        subtitle: 'Stegostoma tigrinum',
-        url: '/especes/requin-zebre',
-        keywords: 'benthique indo-pacifique',
+        title: 'Le Requin Marteau Halicorne',
+        subtitle: 'Sphyrna lewini',
+        url: '/especes/requin-marteau-halicorne',
+        keywords: 'pélagique sphyrnidae',
       },
       {
         type: 'actualite' as const,
         typeLabel: 'Actualité',
-        title: 'Écologie pélagique',
+        title: 'L’Océan et son écologie pélagique',
         subtitle: 'Nature',
         url: '/actualites/ecologie',
         keywords: 'conservation',
       },
     ];
-    expect(searchSiteIndex(docs, 'ecologie').map((d) => d.url)).toEqual(['/actualites/ecologie']);
-    expect(searchSiteIndex(docs, 'zebre').map((d) => d.url)).toEqual(['/especes/requin-zebre']);
+    expect(searchSiteIndex(docs, 'requin-marteau').map((d) => d.url)).toEqual([
+      '/especes/requin-marteau-halicorne',
+    ]);
+    expect(searchSiteIndex(docs, "l'ocean ecologie").map((d) => d.url)).toEqual([
+      '/actualites/ecologie',
+    ]);
   });
 });
 

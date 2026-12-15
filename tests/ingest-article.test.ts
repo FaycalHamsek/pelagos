@@ -1,8 +1,8 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ingestArticleToDir } from '../scripts/ingest-article';
+import { ingestArticleBatch, ingestArticleToDir } from '../scripts/ingest-article';
 
 const tempDirs: string[] = [];
 const makeTmp = () => {
@@ -71,9 +71,49 @@ describe('ingestArticleToDir', () => {
     ).toThrow(/doublon|already exists/i);
   });
 
-  it('rejects invalid payloads (invalid URL or short body)', () => {
+  it('rejects invalid payloads, non-http(s) URLs, unquoted duplicate sources, and partial batch writes', () => {
     const dir = makeTmp();
     expect(() => ingestArticleToDir({ ...validPayload, sourceUrl: 'not-a-url' }, dir)).toThrow();
+    expect(() =>
+      ingestArticleToDir({ ...validPayload, sourceUrl: 'javascript:alert(1)' }, dir)
+    ).toThrow();
+    expect(() =>
+      ingestArticleToDir({ ...validPayload, heroImageUrl: 'data:text/html;base64,PHNjcmlwdD4=' }, dir)
+    ).toThrow();
     expect(() => ingestArticleToDir({ ...validPayload, body: 'trop court' }, dir)).toThrow();
+
+    // Unquoted YAML + trailing slash duplicate detection
+    mkdirSync(join(dir, 'fr'), { recursive: true });
+    writeFileSync(
+      join(dir, 'fr', '2026-12-01-manual.md'),
+      '---\nsourceUrl: https://www.nature.com/articles/example-shark-dna/\n---\nContenu.\n'
+    );
+    expect(() => ingestArticleToDir(validPayload, dir)).toThrow(/doublon|already exists/i);
+
+    // Atomic batch: second item invalid -> first item must NOT be written
+    const batchDir = makeTmp();
+    expect(() =>
+      ingestArticleBatch(
+        [
+          validPayload,
+          { ...validPayload, lang: 'en', sourceUrl: 'javascript:void(0)' },
+        ],
+        batchDir
+      )
+    ).toThrow();
+    expect(existsSync(join(batchDir, 'fr'))).toBe(false);
+
+    // Language-aware default author
+    const enDir = makeTmp();
+    const enRes = ingestArticleToDir(
+      {
+        ...validPayload,
+        lang: 'en',
+        title: 'Deep-Sea Shark DNA Study',
+        topicLabel: 'Genetics',
+      },
+      enDir
+    );
+    expect(readFileSync(enRes.filePath, 'utf-8')).toContain('author: "PELAGOS Editorial"');
   });
 });

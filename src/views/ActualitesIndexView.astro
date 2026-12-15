@@ -85,6 +85,7 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
           data-title={post.data.title}
           data-summary={post.data.summary}
           data-topic={post.data.topic}
+          data-topic-label={post.data.topicLabel}
           data-source={post.data.sourceName}
           class="py-10 first:pt-0 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
         >
@@ -179,6 +180,7 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
       title: card.dataset.title || '',
       summary: card.dataset.summary || '',
       topic: (card.dataset.topic || 'biologie') as ActualiteTopic,
+      topicLabel: card.dataset.topicLabel || '',
       sourceName: card.dataset.source || '',
     }));
 
