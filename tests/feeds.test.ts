@@ -2,10 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { buildRssXml, buildSitemapXml, escapeXml } from '../src/lib/feeds';
 
 describe('escapeXml', () => {
-  it('escapes XML special characters cleanly', () => {
-    expect(escapeXml('Requins & Raies <"2026"> \'Océan\'')).toBe(
+  it('escapes XML special characters and strips invalid XML 1.0 control chars', () => {
+    expect(escapeXml('Requins & Raies <"2026"> \'Océan\'\u0000\u0007\u001F')).toBe(
       'Requins &amp; Raies &lt;&quot;2026&quot;&gt; &apos;Océan&apos;'
     );
+  });
+
+  it('rejects non-http(s) URLs in buildRssXml and buildSitemapXml', () => {
+    expect(() =>
+      buildRssXml({
+        title: 'PELAGOS',
+        description: 'Test',
+        siteUrl: 'javascript:alert(1)',
+        feedPath: '/rss.xml',
+        lang: 'fr',
+        items: [],
+      })
+    ).toThrow(/http/i);
+
+    expect(() => buildSitemapXml('ftp://pelagos.example', ['/'])).toThrow(/http/i);
   });
 });
 

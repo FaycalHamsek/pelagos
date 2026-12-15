@@ -90,6 +90,14 @@ function findDuplicateSourceUrl(langDir: string, sourceUrl: string): string | nu
   return null;
 }
 
+export function hasExistingSourceUrl(
+  targetBaseDir: string,
+  lang: Lang,
+  sourceUrl: string
+): boolean {
+  return findDuplicateSourceUrl(join(targetBaseDir, lang), sourceUrl) !== null;
+}
+
 export interface IngestResult {
   filePath: string;
   slug: string;

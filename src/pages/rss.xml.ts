@@ -6,7 +6,9 @@ import { localizeRoute, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 
 export async function generateLangRss(lang: Lang): Promise<string> {
-  const siteUrl = (process.env.SITE_URL || 'https://pelagos-journal.org').replace(/\/+$/, '');
+  const rawSiteUrl =
+    import.meta.env.SITE_URL || process.env.SITE_URL || 'https://pelagos-journal.org';
+  const siteUrl = rawSiteUrl.replace(/\/+$/, '');
   const t = UI[lang];
   const newsBase = localizeRoute('news', lang);
 

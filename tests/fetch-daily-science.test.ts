@@ -7,7 +7,9 @@ import { ingestArticleBatch } from '../scripts/ingest-article';
 import {
   buildDeterministicDispatches,
   mapOpenAlexWorkToCandidate,
+  parseLimitArg,
   reconstructAbstract,
+  sanitizeMarkdownBody,
 } from '../scripts/fetch-daily-science';
 
 const tempDirs: string[] = [];
@@ -145,5 +147,32 @@ describe('OpenAlex daily science scraper helpers', () => {
     expect(results).toHaveLength(2);
     expect(readFileSync(results[0].filePath, 'utf-8')).toContain('sourceName: "Science Advances"');
     expect(readFileSync(results[1].filePath, 'utf-8')).toContain('lang: "en"');
+  });
+
+  it('strictly validates --limit values and rejects NaN, zero, or negative inputs', () => {
+    expect(parseLimitArg([])).toBe(1);
+    expect(parseLimitArg(['--limit=3'])).toBe(3);
+    expect(parseLimitArg(['--limit', '4'])).toBe(4);
+    expect(() => parseLimitArg(['--limit=abc'])).toThrow();
+    expect(() => parseLimitArg(['--limit=0'])).toThrow();
+    expect(() => parseLimitArg(['--limit=-2'])).toThrow();
+  });
+
+  it('sanitizes raw HTML tags and javascript: links from external abstracts and LLM bodies', () => {
+    const cleaned = sanitizeMarkdownBody(
+      'Intro <script>alert(1)</script> **bold** [click](javascript:alert(2)) <img src=x onerror=alert(3)>'
+    );
+    expect(cleaned).not.toContain('<script>');
+    expect(cleaned).not.toContain('<img');
+    expect(cleaned).not.toContain('javascript:');
+    expect(cleaned).toContain('**bold**');
+
+    const rawAbstract = reconstructAbstract({
+      '<b>Shark</b>': [0],
+      '<script>bad()</script>': [1],
+      habitat: [2],
+    });
+    expect(rawAbstract).not.toContain('<b>');
+    expect(rawAbstract).not.toContain('<script>');
   });
 });

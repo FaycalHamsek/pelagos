@@ -1,7 +1,18 @@
 import type { Lang } from './i18n';
 
+const HTTP_URL_RE = /^https?:\/\//i;
+
+function assertHttpUrl(url: string, label: string): string {
+  const trimmed = url.trim();
+  if (!HTTP_URL_RE.test(trimmed)) {
+    throw new Error(`Invalid ${label}: expected http:// or https:// URL, got "${url}"`);
+  }
+  return trimmed;
+}
+
 export function escapeXml(value: string): string {
   return value
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -32,16 +43,17 @@ function toRfc822(dateStr: string): string {
 }
 
 export function buildRssXml(config: RssFeedConfig): string {
-  const base = config.siteUrl.replace(/\/+$/, '');
+  const base = assertHttpUrl(config.siteUrl, 'siteUrl').replace(/\/+$/, '');
   const selfUrl = `${base}${config.feedPath.startsWith('/') ? config.feedPath : `/${config.feedPath}`}`;
 
   const itemXml = config.items
     .map((item) => {
+      const safeLink = assertHttpUrl(item.link, 'item.link');
       const cat = item.category ? `\n      <category>${escapeXml(item.category)}</category>` : '';
       return `    <item>
       <title>${escapeXml(item.title)}</title>
-      <link>${escapeXml(item.link)}</link>
-      <guid isPermaLink="true">${escapeXml(item.link)}</guid>
+      <link>${escapeXml(safeLink)}</link>
+      <guid isPermaLink="true">${escapeXml(safeLink)}</guid>
       <description>${escapeXml(item.description)}</description>
       <pubDate>${toRfc822(item.pubDate)}</pubDate>${cat}
     </item>`;
@@ -63,7 +75,7 @@ ${itemXml}
 }
 
 export function buildSitemapXml(siteUrl: string, paths: string[]): string {
-  const base = siteUrl.replace(/\/+$/, '');
+  const base = assertHttpUrl(siteUrl, 'siteUrl').replace(/\/+$/, '');
   const uniquePaths = Array.from(new Set(paths));
 
   const urls = uniquePaths

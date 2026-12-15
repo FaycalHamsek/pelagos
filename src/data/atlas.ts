@@ -99,7 +99,7 @@ export const OCEAN_REGIONS: OceanRegionMeta[] = [
       fr: 'Épicentre mondial de la biodiversité corallienne, foyer du requin-zèbre et du requin à pointes noires.',
       en: 'Global epicenter of reef biodiversity, home to zebra sharks and blacktip reef sharks.',
     },
-    svgCoords: { cx: 640, cy: 245, rx: 105, ry: 56 },
+    svgCoords: { cx: 655, cy: 274, rx: 95, ry: 42 },
   },
   {
     id: 'polynesia-pacific',
@@ -123,6 +123,7 @@ export const OCEAN_REGIONS: OceanRegionMeta[] = [
 
 export interface SharkSanctuary {
   id: string;
+  shortLabel: Record<Lang, string>;
   name: Record<Lang, string>;
   yearEstablished: number;
   areaDisplay: Record<Lang, string>;
@@ -135,6 +136,7 @@ export interface SharkSanctuary {
 export const SHARK_SANCTUARIES: SharkSanctuary[] = [
   {
     id: 'bahamas',
+    shortLabel: { fr: 'BAHAMAS', en: 'BAHAMAS' },
     name: { fr: 'Sanctuaire des Bahamas', en: 'Bahamas Shark Sanctuary' },
     yearEstablished: 2011,
     areaDisplay: { fr: '630 000 km²', en: '630,000 km²' },
@@ -148,6 +150,7 @@ export const SHARK_SANCTUARIES: SharkSanctuary[] = [
   },
   {
     id: 'polynesia',
+    shortLabel: { fr: 'POLYNÉSIE', en: 'POLYNESIA' },
     name: { fr: 'Sanctuaire de Polynésie française', en: 'French Polynesia Sanctuary' },
     yearEstablished: 2006,
     areaDisplay: { fr: '4,8 millions km²', en: '4.8 million km²' },
@@ -161,12 +164,13 @@ export const SHARK_SANCTUARIES: SharkSanctuary[] = [
   },
   {
     id: 'palau',
+    shortLabel: { fr: 'PALAOS', en: 'PALAU' },
     name: { fr: 'Sanctuaire des Palaos', en: 'Palau Shark Sanctuary' },
     yearEstablished: 2009,
     areaDisplay: { fr: '600 000 km²', en: '600,000 km²' },
     regionId: 'indo-pacific',
     x: 742,
-    y: 232,
+    y: 224,
     highlight: {
       fr: 'Premier sanctuaire national pour requins créé au monde, démontrant qu’un requin vivant rapporte 100× plus.',
       en: 'The world’s first national shark sanctuary, proving a living reef shark generates far greater economic value.',
@@ -174,12 +178,13 @@ export const SHARK_SANCTUARIES: SharkSanctuary[] = [
   },
   {
     id: 'maldives',
+    shortLabel: { fr: 'MALDIVES', en: 'MALDIVES' },
     name: { fr: 'Sanctuaire des Maldives', en: 'Maldives Shark Sanctuary' },
     yearEstablished: 2010,
     areaDisplay: { fr: '900 000 km²', en: '900,000 km²' },
     regionId: 'indo-pacific',
-    x: 598,
-    y: 246,
+    x: 590,
+    y: 230,
     highlight: {
       fr: 'Protection intégrale des récifs et passes océaniques pour les requins gris, baleines et marteaux.',
       en: 'Comprehensive reef and channel protection sheltering reef sharks, whale sharks, and hammerheads.',

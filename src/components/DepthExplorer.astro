@@ -127,21 +127,19 @@ const sortedByDepth = [...species].sort((a, b) => {
     ))}
   </div>
 
-  <!-- Calibrated Depth Axis (0 m -> 2200 m) -->
+  <!-- Calibrated Depth Axis (0 m -> 2200 m, aligned with bar column) -->
   <div class="border-t border-rule pt-6">
-    <div class="flex items-center justify-between mb-3">
-      <span class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-end border-b border-rule pb-2.5 mb-2">
+      <div class="md:col-span-4 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
         {copy.depthAxisLabel}
-      </span>
-      <span class="font-mono text-[0.65rem] text-subtle">0 m — 2 200 m</span>
-    </div>
-
-    <div class="grid grid-cols-5 border-b border-rule pb-2 mb-2 font-mono text-[0.65rem] text-subtle">
-      <span>0 m</span>
-      <span>500 m</span>
-      <span>1 000 m</span>
-      <span>1 500 m</span>
-      <span class="text-right">2 200 m</span>
+      </div>
+      <div class="md:col-span-8 flex items-center justify-between font-mono text-[0.65rem] text-subtle">
+        <span>0 m</span>
+        <span>550 m</span>
+        <span>{lang === 'fr' ? '1 100 m' : '1,100 m'}</span>
+        <span>{lang === 'fr' ? '1 650 m' : '1,650 m'}</span>
+        <span>{lang === 'fr' ? '2 200 m' : '2,200 m'}</span>
+      </div>
     </div>
 
     <div class="divide-y divide-rule-light" data-depth-rows>
