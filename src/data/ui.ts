@@ -209,8 +209,8 @@ export const UI: Record<Lang, UiDictionary> = {
     watchOnYoutube: 'Ouvrir sur YouTube',
     videoBlockedNotice:
       'Cette chaîne restreint la lecture intégrée hors de YouTube. Vous pouvez la visionner directement sur la plateforme.',
-    libraryPageTag: 'The Reading List',
-    libraryPageTitle: 'PELAGOS Library',
+    libraryPageTag: 'La Sélection Littéraire',
+    libraryPageTitle: 'Club de Lecture',
     libraryPageSubtitle:
       'Neuf ouvrages essentiels sélectionnés par la rédaction pour approfondir votre regard sur le monde marin.',
     bookConsult: 'Consulter',

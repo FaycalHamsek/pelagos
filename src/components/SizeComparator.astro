@@ -132,19 +132,20 @@ const SILHOUETTES: Record<string, string> = {
       </span>
       <span class="font-mono text-xs text-accent font-medium">1.80 m</span>
     </div>
-    <div class="w-full bg-paper border border-rule-light px-3 py-2.5">
-      <div style={`width: ${((DIVER_METERS / MAX_SCALE_METERS) * 100).toFixed(2)}%; min-width: 48px;`}>
-        <svg viewBox="0 0 120 34" class="w-full h-7 text-accent fill-current" aria-hidden="true">
+    <div class="w-full bg-paper border border-rule-light px-3 py-3">
+      <div style={`width: ${((DIVER_METERS / MAX_SCALE_METERS) * 100).toFixed(2)}%; min-width: 34px;`}>
+        <svg viewBox="0 0 120 34" class="w-full h-auto block text-accent fill-current" aria-hidden="true">
           <circle cx="16" cy="14" r="5" />
           <path d="M23,13 L56,12 L88,16 L112,12 L116,15 L88,21 L60,18 L34,20 L22,18 Z" />
           <path d="M28,17 L44,25 L41,28 L24,20 Z" />
           <path d="M88,18 L112,24 L110,27 L84,21 Z" />
         </svg>
+        <div class="mt-1.5 h-[2px] w-full bg-accent"></div>
       </div>
     </div>
   </div>
 
-  <!-- Species Rows Scaled Against 18m -->
+  <!-- Species Rows Scaled Proportionally Against 18m -->
   <div class="divide-y divide-rule-light" data-comparator-rows>
     {sortedSpecies.map((sp) => {
       const pct = Math.max(10, (sp.maxLengthMeters / MAX_SCALE_METERS) * 100);
@@ -153,9 +154,9 @@ const SILHOUETTES: Record<string, string> = {
       return (
         <div
           data-comp-row={sp.slug}
-          class:list={['py-4 transition-opacity', isDefault ? '' : 'hidden']}
+          class:list={['py-5 transition-opacity', isDefault ? '' : 'hidden']}
         >
-          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
             <div class="flex flex-wrap items-baseline gap-2.5">
               <a
                 href={withBase(`${speciesBase}/${sp.slug}`)}
@@ -171,16 +172,20 @@ const SILHOUETTES: Record<string, string> = {
             <span class="font-mono text-xs font-medium text-ink">{sp.maxLengthDisplay}</span>
           </div>
 
-          <div class="w-full bg-paper border border-rule-light px-3 py-2.5 overflow-hidden">
-            <div style={`width: ${pct.toFixed(2)}%; min-width: 64px;`}>
+          <div class="w-full bg-paper border border-rule-light px-3 py-3.5 overflow-hidden">
+            <div style={`width: ${pct.toFixed(2)}%; min-width: 34px;`}>
               <svg
-                viewBox="0 0 220 68"
-                class="w-full h-10 sm:h-12 text-ink fill-current"
-                preserveAspectRatio="xMinYMid meet"
+                viewBox="0 0 220 64"
+                class="w-full h-auto block text-ink fill-current"
                 aria-hidden="true"
               >
                 <path d={pathD} />
               </svg>
+              <div class="mt-1.5 flex items-center">
+                <span class="w-[1px] h-2 bg-ink shrink-0"></span>
+                <span class="flex-1 h-[1px] bg-ink"></span>
+                <span class="w-[1px] h-2 bg-ink shrink-0"></span>
+              </div>
             </div>
           </div>
         </div>
