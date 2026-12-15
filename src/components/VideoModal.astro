@@ -1,0 +1,158 @@
+---
+import { UI } from '../data/ui';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+
+<div
+  id="pelagos-video-modal"
+  data-video-modal
+  data-watch-label={t.watchOnYoutube}
+  data-blocked-notice={t.videoBlockedNotice}
+  class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-[2px] p-4 sm:p-8 flex items-center justify-center"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Video player"
+>
+  <div class="w-full max-w-4xl bg-paper border border-ink overflow-hidden shadow-2xl">
+    <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-rule">
+      <div class="min-w-0">
+        <span data-video-modal-source class="block font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted"></span>
+        <h3 data-video-modal-title class="font-serif text-lg sm:text-xl text-ink truncate"></h3>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          data-video-modal-external
+          href="https://www.youtube.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] border border-rule-light px-3 py-1.5 text-muted hover:border-ink hover:text-ink transition-colors"
+        >
+          <span>{t.watchOnYoutube}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          type="button"
+          data-video-modal-close
+          class="font-mono text-xs uppercase tracking-[0.14em] border border-ink px-3 py-1.5 text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+        >
+          {t.closeLabel} ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Embed Container -->
+    <div data-video-embed-wrap class="w-full aspect-video bg-ink">
+      <iframe
+        data-video-iframe
+        title="YouTube video player"
+        class="w-full h-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <!-- Graceful Fallback if embeddable === false -->
+    <div data-video-fallback class="hidden px-8 py-16 text-center bg-surface">
+      <p class="text-base text-muted max-w-md mx-auto mb-6">{t.videoBlockedNotice}</p>
+      <a
+        data-video-fallback-link
+        href="https://www.youtube.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:opacity-80 transition-opacity"
+      >
+        <span>{t.watchOnYoutube}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initVideoModal() {
+    const modal = document.querySelector<HTMLElement>('[data-video-modal]');
+    if (!modal) return;
+
+    const titleEl = modal.querySelector<HTMLElement>('[data-video-modal-title]');
+    const sourceEl = modal.querySelector<HTMLElement>('[data-video-modal-source]');
+    const extLink = modal.querySelector<HTMLAnchorElement>('[data-video-modal-external]');
+    const closeBtn = modal.querySelector<HTMLButtonElement>('[data-video-modal-close]');
+    const embedWrap = modal.querySelector<HTMLElement>('[data-video-embed-wrap]');
+    const iframe = modal.querySelector<HTMLIFrameElement>('[data-video-iframe]');
+    const fallbackBox = modal.querySelector<HTMLElement>('[data-video-fallback]');
+    const fallbackLink = modal.querySelector<HTMLAnchorElement>('[data-video-fallback-link]');
+
+    let lastFocused: HTMLElement | null = null;
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (iframe) iframe.src = '';
+      lastFocused?.focus();
+    };
+
+    const openModal = (trigger: HTMLElement) => {
+      const id = trigger.dataset.videoId || '';
+      const title = trigger.dataset.videoTitle || '';
+      const source = trigger.dataset.videoSource || '';
+      const embeddable = trigger.dataset.videoEmbeddable !== 'false';
+      const ytUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+
+      lastFocused = document.activeElement as HTMLElement | null;
+      if (titleEl) titleEl.textContent = title;
+      if (sourceEl) sourceEl.textContent = source;
+      if (extLink) extLink.href = ytUrl;
+      if (fallbackLink) fallbackLink.href = ytUrl;
+
+      if (embeddable && iframe && embedWrap && fallbackBox) {
+        fallbackBox.classList.add('hidden');
+        embedWrap.classList.remove('hidden');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      } else if (embedWrap && fallbackBox && iframe) {
+        iframe.src = '';
+        embedWrap.classList.add('hidden');
+        fallbackBox.classList.remove('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-video-trigger]').forEach((el) => {
+      el.addEventListener('click', () => openModal(el));
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        document.removeEventListener('keydown', onKeyDown);
+        if (iframe) iframe.src = '';
+        document.body.style.overflow = '';
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener('astro:page-load', initVideoModal);
+</script>

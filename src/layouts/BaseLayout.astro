@@ -1,0 +1,50 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchModal from '../components/SearchModal.astro';
+import { UI } from '../data/ui';
+import { getOppositeLang, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  alternateUrl: string;
+}
+
+const { lang, title, description, alternateUrl } = Astro.props;
+const t = UI[lang];
+const metaDescription = description ?? t.footerManifesto;
+const oppositeLang = getOppositeLang(lang);
+const resolvedAlternate = withBase(alternateUrl);
+const fullTitle = title.includes('PELAGOS') ? title : `${title} | PELAGOS`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={metaDescription} />
+    <title>{fullTitle}</title>
+    <link rel="alternate" hreflang={oppositeLang} href={resolvedAlternate} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..600;1,400..500&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+  </head>
+  <body class="bg-paper text-ink antialiased min-h-screen flex flex-col">
+    <Header lang={lang} alternateUrl={alternateUrl} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <SearchModal lang={lang} />
+  </body>
+</html>

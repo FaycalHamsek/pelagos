@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import ReadingProgress from '../components/ReadingProgress.astro';
+import { UI } from '../data/ui';
+import type { Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  alternateUrl: string;
+  tag: string;
+  isUrgent?: boolean;
+  subtitle?: string;
+  author?: string;
+  readingTimeMinutes?: number;
+  publishedDate?: string;
+  heroImage?: ImageMetadata;
+  heroImageUrl?: string;
+  heroAlt?: string;
+  heroCredit?: string;
+  backHref: string;
+  backLabel: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  alternateUrl,
+  tag,
+  isUrgent = false,
+  subtitle,
+  author,
+  readingTimeMinutes,
+  publishedDate,
+  heroImage,
+  heroImageUrl,
+  heroAlt,
+  heroCredit,
+  backHref,
+  backLabel,
+} = Astro.props;
+
+const t = UI[lang];
+---
+
+<BaseLayout lang={lang} title={title} description={description ?? subtitle} alternateUrl={alternateUrl}>
+  <ReadingProgress />
+
+  <article class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
+    <!-- Breadcrumb back link -->
+    <div class="mb-8">
+      <a
+        href={withBase(backHref)}
+        class="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted hover:text-ink transition-colors"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{backLabel}</span>
+      </a>
+    </div>
+
+    <!-- Centered Editorial Header -->
+    <header class="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
+      <span
+        class:list={[
+          'inline-block font-mono text-[0.72rem] uppercase tracking-[0.2em] font-medium mb-5',
+          isUrgent ? 'text-accent' : 'text-muted',
+        ]}
+      >
+        {tag}
+      </span>
+
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-[4.25rem] leading-[1.08] font-normal text-ink mb-6">
+        {title}
+      </h1>
+
+      {subtitle && (
+        <p class="text-lg sm:text-xl text-muted max-w-2xl mx-auto leading-relaxed mb-8">
+          {subtitle}
+        </p>
+      )}
+
+      {(author || readingTimeMinutes || publishedDate) && (
+        <div class="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 border-y border-rule py-3 px-6 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">
+          {author && <span>{t.byPrefix} {author}</span>}
+          {publishedDate && <span>{publishedDate}</span>}
+          {readingTimeMinutes && (
+            <span>
+              {t.readingTimePrefix} {readingTimeMinutes} {t.readingTimeUnit}
+            </span>
+          )}
+        </div>
+      )}
+    </header>
+
+    <!-- Hero Visual (Local Optimized Image, Remote URL, or Typographic Fallback Rule) -->
+    {heroImage ? (
+      <figure class="mb-14 sm:mb-16">
+        <div class="w-full overflow-hidden bg-surface aspect-[16/9] max-h-[72vh]">
+          <Image
+            src={heroImage}
+            alt={heroAlt || title}
+            widths={[640, 1024, 1440]}
+            sizes="(max-width: 1320px) 100vw, 1320px"
+            class="w-full h-full object-cover"
+            loading="eager"
+          />
+        </div>
+        {heroCredit && (
+          <figcaption class="mt-2.5 text-right font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">
+            {heroCredit}
+          </figcaption>
+        )}
+      </figure>
+    ) : heroImageUrl ? (
+      <figure class="mb-14 sm:mb-16">
+        <div class="w-full overflow-hidden bg-surface aspect-[16/9] max-h-[72vh]">
+          <img
+            src={heroImageUrl}
+            alt={heroAlt || title}
+            class="w-full h-full object-cover"
+            loading="eager"
+          />
+        </div>
+        {heroCredit && (
+          <figcaption class="mt-2.5 text-right font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">
+            {heroCredit}
+          </figcaption>
+        )}
+      </figure>
+    ) : (
+      <div class="max-w-3xl mx-auto mb-12 border-t-2 border-rule pt-4 flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.16em] text-subtle">
+        <span>PELAGOS SCIENCE DISPATCH</span>
+        <span>{publishedDate || '2026'}</span>
+      </div>
+    )}
+
+    <!-- Optional Structured Top Metadata Slot (SpeciesFactSheet or StudyCitationBox) -->
+    <slot name="meta-top" />
+
+    <!-- Editorial Prose Column -->
+    <div class="editorial-prose mb-16 sm:mb-24">
+      <slot />
+    </div>
+
+    <!-- Optional After-Body Slot (Related Species, CTA, Dispatches) -->
+    <slot name="after-body" />
+  </article>
+</BaseLayout>

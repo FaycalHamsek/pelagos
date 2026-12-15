@@ -1,0 +1,91 @@
+---
+import { UI } from '../data/ui';
+import { localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface LinkedSpecies {
+  slug: string;
+  title: string;
+}
+
+interface Props {
+  lang: Lang;
+  originalStudyTitle: string;
+  sourceName: string;
+  sourceUrl: string;
+  studyYear: number;
+  pipelineSource: 'editorial' | 'automated';
+  linkedSpecies: LinkedSpecies[];
+}
+
+const {
+  lang,
+  originalStudyTitle,
+  sourceName,
+  sourceUrl,
+  studyYear,
+  pipelineSource,
+  linkedSpecies,
+} = Astro.props;
+
+const t = UI[lang];
+const speciesBase = localizeRoute('species', lang);
+---
+
+<aside
+  aria-label={t.studyBoxTitle}
+  class="max-w-3xl mx-auto mb-14 bg-surface border border-rule p-6 sm:p-8"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-rule-light">
+    <span class="font-mono text-xs uppercase tracking-[0.18em] font-medium text-ink">
+      {t.studyBoxTitle}
+    </span>
+    <span class="font-mono text-[0.65rem] uppercase tracking-[0.14em] px-2.5 py-0.5 border border-ink text-ink">
+      {pipelineSource === 'automated' ? t.studyPipelineAutomated : t.studyPipelineEditorial}
+    </span>
+  </div>
+
+  <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mb-1">
+    {t.studyOriginalTitle}
+  </p>
+  <p class="font-serif text-xl italic text-ink mb-5 leading-snug">
+    “{originalStudyTitle}”
+  </p>
+
+  <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-rule-light text-xs font-mono">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-muted">
+      <span>
+        <strong class="text-ink">{t.studyJournal}:</strong> {sourceName}
+      </span>
+      <span>
+        <strong class="text-ink">{t.studyYear}:</strong> {studyYear}
+      </span>
+    </div>
+
+    <a
+      href={sourceUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 bg-ink text-paper px-4 py-2 uppercase tracking-[0.14em] hover:opacity-80 transition-opacity"
+    >
+      <span>{t.studyReadOriginal}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  {linkedSpecies.length > 0 && (
+    <div class="mt-5 pt-4 border-t border-rule-light flex flex-wrap items-center gap-2">
+      <span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mr-1">
+        {t.studySpeciesMentioned}:
+      </span>
+      {linkedSpecies.map((sp) => (
+        <a
+          href={withBase(`${speciesBase}/${sp.slug}`)}
+          class="font-mono text-[0.7rem] uppercase tracking-[0.1em] border border-rule-light bg-paper px-3 py-1 text-ink hover:border-ink transition-colors"
+        >
+          {sp.title} →
+        </a>
+      ))}
+    </div>
+  )}
+</aside>

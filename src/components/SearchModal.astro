@@ -1,0 +1,190 @@
+---
+import { UI } from '../data/ui';
+import { localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const searchEndpoint = withBase(localizeRoute('searchIndex', lang));
+---
+
+<div
+  id="pelagos-search-modal"
+  data-search-modal
+  data-endpoint={searchEndpoint}
+  data-empty-prompt={t.searchEmptyPrompt}
+  data-no-results={t.searchNoResults}
+  class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] p-4 sm:p-8 flex items-start justify-center pt-[10vh]"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.searchLabel}
+>
+  <div class="w-full max-w-2xl bg-paper border border-ink shadow-2xl overflow-hidden">
+    <div class="flex items-center gap-3 px-5 py-4 border-b border-rule">
+      <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </svg>
+      <input
+        type="search"
+        data-search-input
+        placeholder={t.searchPlaceholder}
+        class="w-full bg-transparent text-base text-ink placeholder:text-subtle focus:outline-none"
+        autocomplete="off"
+      />
+      <button
+        type="button"
+        data-search-close
+        class="font-mono text-[0.68rem] uppercase tracking-[0.14em] border border-rule-light px-2.5 py-1 text-muted hover:text-ink hover:border-ink transition-colors cursor-pointer shrink-0"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div
+      data-search-results
+      class="max-h-[60vh] overflow-y-auto divide-y divide-rule-light"
+    >
+      <p class="p-6 text-sm text-muted font-mono">{t.searchEmptyPrompt}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { searchSiteIndex, type SearchDocument } from '../lib/filtering';
+
+  const indexCache = new Map<string, SearchDocument[]>();
+
+  function initSearchModal() {
+    const modal = document.querySelector<HTMLElement>('[data-search-modal]');
+    if (!modal) return;
+
+    const endpoint = modal.dataset.endpoint || '/search.json';
+    const emptyPrompt = modal.dataset.emptyPrompt || '';
+    const noResultsMsg = modal.dataset.noResults || '';
+    const input = modal.querySelector<HTMLInputElement>('[data-search-input]');
+    const resultsEl = modal.querySelector<HTMLElement>('[data-search-results]');
+    const closeBtn = modal.querySelector<HTMLButtonElement>('[data-search-close]');
+    let lastFocused: HTMLElement | null = null;
+
+    async function loadIndex(): Promise<SearchDocument[]> {
+      if (indexCache.has(endpoint)) return indexCache.get(endpoint)!;
+      const res = await fetch(endpoint);
+      if (!res.ok) return [];
+      const data = (await res.json()) as SearchDocument[];
+      indexCache.set(endpoint, data);
+      return data;
+    }
+
+    function renderResults(docs: SearchDocument[], query: string) {
+      if (!resultsEl) return;
+      resultsEl.innerHTML = '';
+
+      if (!query.trim()) {
+        const p = document.createElement('p');
+        p.className = 'p-6 text-sm text-muted font-mono';
+        p.textContent = emptyPrompt;
+        resultsEl.appendChild(p);
+        return;
+      }
+
+      if (docs.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'p-6 text-sm text-muted';
+        p.textContent = noResultsMsg;
+        resultsEl.appendChild(p);
+        return;
+      }
+
+      for (const doc of docs) {
+        const a = document.createElement('a');
+        a.href = doc.url;
+        if (doc.url.startsWith('http')) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        a.className = 'block px-5 py-4 hover:bg-surface transition-colors';
+        a.addEventListener('click', closeModal);
+
+        const tag = document.createElement('span');
+        tag.className =
+          'inline-block font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted mb-1';
+        tag.textContent = doc.typeLabel;
+
+        const title = document.createElement('div');
+        title.className = 'font-serif text-lg text-ink leading-snug';
+        title.textContent = doc.title;
+
+        const sub = document.createElement('div');
+        sub.className = 'text-xs text-muted mt-0.5 line-clamp-1';
+        sub.textContent = doc.subtitle;
+
+        a.append(tag, title, sub);
+        resultsEl.appendChild(a);
+      }
+    }
+
+    function openModal() {
+      lastFocused = document.activeElement as HTMLElement | null;
+      modal?.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      if (input) {
+        input.value = '';
+        renderResults([], '');
+        setTimeout(() => input.focus(), 10);
+      }
+    }
+
+    function closeModal() {
+      modal?.classList.add('hidden');
+      document.body.style.overflow = '';
+      lastFocused?.focus();
+    }
+
+    document.querySelectorAll('[data-search-open]').forEach((btn) => {
+      btn.addEventListener('click', openModal);
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    input?.addEventListener('input', async () => {
+      const docs = await loadIndex();
+      const query = input.value;
+      renderResults(searchSiteIndex(docs, query), query);
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.classList.contains('hidden')) {
+          openModal();
+        } else {
+          closeModal();
+        }
+      } else if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        document.removeEventListener('keydown', onKeyDown);
+        document.body.style.overflow = '';
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener('astro:page-load', initSearchModal);
+</script>

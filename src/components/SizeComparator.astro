@@ -1,0 +1,234 @@
+---
+import { UI } from '../data/ui';
+import { localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+export interface ComparatorSpecies {
+  slug: string;
+  title: string;
+  scientificName: string;
+  maxLengthMeters: number;
+  maxLengthDisplay: string;
+  habitatLabel: string;
+  silhouetteKey: string;
+}
+
+interface Props {
+  lang: Lang;
+  species: ComparatorSpecies[];
+}
+
+const { lang, species } = Astro.props;
+const t = UI[lang];
+const speciesBase = localizeRoute('species', lang);
+
+const MAX_SCALE_METERS = 18;
+const DIVER_METERS = 1.8;
+
+const sortedSpecies = [...species].sort((a, b) => b.maxLengthMeters - a.maxLengthMeters);
+const defaultKeys = new Set(['whale-shark', 'great-white', 'hammerhead', 'goblin-shark']);
+
+// Clean architectural monochrome silhouettes (viewBox 0 0 220 68)
+const SILHOUETTES: Record<string, string> = {
+  'whale-shark':
+    'M12,35 C12,24 28,20 55,20 C80,20 98,17 110,9 C114,17 118,22 134,24 C150,25 162,21 168,16 C170,22 174,26 186,27 L212,5 L201,34 L211,56 L185,40 C166,42 142,46 112,46 C96,46 86,55 72,58 C76,49 74,46 62,45 C36,44 12,43 12,35 Z',
+  'greenland-shark':
+    'M14,36 C16,25 36,21 68,21 C94,21 108,16 116,12 C119,18 124,22 142,23 C158,24 170,20 176,17 C178,23 182,27 190,28 L212,11 L202,35 L210,54 L188,41 C166,44 134,47 100,47 C82,47 72,56 58,56 C64,49 62,46 46,45 C26,44 13,42 14,36 Z',
+  'great-white':
+    'M8,36 C20,25 46,20 76,20 C94,20 105,12 114,4 C117,15 121,21 138,23 C156,25 168,22 174,18 C176,24 180,28 190,29 L214,6 L203,35 L214,60 L190,41 C168,44 134,47 98,47 C84,47 74,60 58,62 C66,51 64,46 48,45 C28,44 14,41 8,36 Z',
+  'tiger-shark':
+    'M12,34 C16,24 40,21 72,21 C90,21 102,13 110,7 C114,16 119,22 138,24 C156,26 168,22 174,19 C176,25 182,28 192,29 L218,5 L202,35 L209,53 L188,41 C164,43 130,45 96,45 C80,45 70,56 56,57 C62,49 60,45 44,44 C26,43 11,40 12,34 Z',
+  hammerhead:
+    'M10,27 L24,25 L26,20 L38,22 C54,23 76,22 92,16 C100,10 106,3 112,2 C115,13 119,21 138,24 C156,26 168,23 174,19 C176,25 182,29 192,30 L218,4 L201,35 L208,52 L188,41 C164,43 130,45 96,45 C80,45 72,56 58,58 C64,49 62,45 46,44 C30,42 18,40 10,36 Z',
+  mako:
+    'M6,35 C22,25 48,21 78,21 C94,21 104,13 112,6 C115,16 120,22 138,24 C158,26 170,23 176,20 C178,26 184,29 194,30 L216,8 L205,35 L216,60 L194,40 C170,43 134,45 98,45 C82,45 74,56 60,57 C66,49 64,45 46,44 C26,43 12,39 6,35 Z',
+  'goblin-shark':
+    'M2,31 L34,26 C46,24 62,24 80,23 C94,22 104,18 112,15 C116,20 124,23 142,24 C154,24 162,21 168,18 C172,24 180,27 192,28 L218,16 L204,35 L196,44 L176,41 C154,44 126,46 96,46 C80,46 70,54 58,54 C62,48 58,45 44,44 L26,42 L34,36 L2,33 Z',
+  'zebra-shark':
+    'M16,38 C20,28 36,24 58,24 C74,24 84,18 92,14 C96,20 102,24 116,25 C132,26 154,26 182,24 L218,18 L214,34 L182,39 C152,42 122,45 92,46 C76,46 66,54 54,55 C58,48 56,46 42,45 C26,45 15,43 16,38 Z',
+  'nurse-shark':
+    'M14,38 C18,28 38,24 66,24 C86,24 98,21 108,15 C112,21 118,24 134,24 C146,24 156,19 162,15 C166,22 172,26 184,27 L216,14 L206,36 L194,45 L176,42 C152,45 122,47 92,47 C76,47 66,55 54,56 C58,49 56,47 42,46 C26,46 14,44 14,38 Z',
+  blacktip:
+    'M10,35 C22,25 46,21 76,21 C92,21 103,13 111,6 C114,16 119,22 138,24 C156,26 168,23 174,19 C176,25 182,29 192,30 L216,8 L203,35 L210,55 L188,41 C166,43 130,45 96,45 C80,45 72,56 58,57 C64,49 62,45 46,44 C26,43 14,40 10,35 Z',
+};
+---
+
+<section
+  id="comparateur"
+  data-size-comparator
+  class="border border-rule bg-surface p-6 sm:p-10 mt-16 scroll-mt-10"
+>
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-rule">
+    <div>
+      <span class="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted block mb-2">
+        {t.comparatorTag}
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink mb-2">
+        {t.comparatorTitle}
+      </h2>
+      <p class="text-sm sm:text-base text-muted max-w-2xl">
+        {t.comparatorSubtitle}
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        data-comparator-all
+        class="font-mono text-[0.7rem] uppercase tracking-[0.14em] border border-ink bg-paper px-3.5 py-2 hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+      >
+        {t.comparatorShowAll}
+      </button>
+      <button
+        type="button"
+        data-comparator-reset
+        class="font-mono text-[0.7rem] uppercase tracking-[0.14em] border border-rule-light bg-paper px-3.5 py-2 text-muted hover:border-ink hover:text-ink transition-colors cursor-pointer"
+      >
+        {t.comparatorReset}
+      </button>
+    </div>
+  </div>
+
+  <!-- Toggle Pills for All 10 Species -->
+  <div class="flex flex-wrap gap-2 py-6 border-b border-rule-light" role="group" aria-label={t.comparatorTitle}>
+    {sortedSpecies.map((sp) => {
+      const isDefault = defaultKeys.has(sp.silhouetteKey);
+      return (
+        <button
+          type="button"
+          data-comp-toggle={sp.slug}
+          data-default-active={isDefault ? 'true' : 'false'}
+          aria-pressed={isDefault ? 'true' : 'false'}
+          class:list={[
+            'px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.1em] border transition-colors cursor-pointer',
+            isDefault
+              ? 'bg-ink text-paper border-ink'
+              : 'bg-paper text-muted border-rule-light hover:border-ink hover:text-ink',
+          ]}
+        >
+          {sp.title} ({sp.maxLengthMeters.toFixed(1).replace('.', lang === 'fr' ? ',' : '.')} m)
+        </button>
+      );
+    })}
+  </div>
+
+  <!-- Calibrated Scale Ruler (0m -> 18m) -->
+  <div class="pt-6 pb-3">
+    <div class="grid grid-cols-6 border-b border-rule pb-2 font-mono text-[0.65rem] text-subtle">
+      <span>0 m</span>
+      <span>3 m</span>
+      <span>6 m</span>
+      <span>9 m</span>
+      <span>12 m</span>
+      <span class="text-right">18 m</span>
+    </div>
+  </div>
+
+  <!-- Reference Diver Row (1.80 m) -->
+  <div class="py-4 border-b border-rule-light">
+    <div class="flex items-center justify-between gap-4 mb-2">
+      <span class="font-mono text-xs uppercase tracking-[0.14em] text-accent font-medium">
+        {t.comparatorDiverLabel}
+      </span>
+      <span class="font-mono text-xs text-accent font-medium">1.80 m</span>
+    </div>
+    <div class="w-full bg-paper border border-rule-light px-3 py-2.5">
+      <div style={`width: ${((DIVER_METERS / MAX_SCALE_METERS) * 100).toFixed(2)}%; min-width: 48px;`}>
+        <svg viewBox="0 0 120 34" class="w-full h-7 text-accent fill-current" aria-hidden="true">
+          <circle cx="16" cy="14" r="5" />
+          <path d="M23,13 L56,12 L88,16 L112,12 L116,15 L88,21 L60,18 L34,20 L22,18 Z" />
+          <path d="M28,17 L44,25 L41,28 L24,20 Z" />
+          <path d="M88,18 L112,24 L110,27 L84,21 Z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Species Rows Scaled Against 18m -->
+  <div class="divide-y divide-rule-light" data-comparator-rows>
+    {sortedSpecies.map((sp) => {
+      const pct = Math.max(10, (sp.maxLengthMeters / MAX_SCALE_METERS) * 100);
+      const isDefault = defaultKeys.has(sp.silhouetteKey);
+      const pathD = SILHOUETTES[sp.silhouetteKey] || SILHOUETTES['great-white'];
+      return (
+        <div
+          data-comp-row={sp.slug}
+          class:list={['py-4 transition-opacity', isDefault ? '' : 'hidden']}
+        >
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-baseline gap-2.5">
+              <a
+                href={withBase(`${speciesBase}/${sp.slug}`)}
+                class="font-serif text-lg sm:text-xl text-ink hover:underline"
+              >
+                {sp.title}
+              </a>
+              <span class="text-xs italic text-muted">{sp.scientificName}</span>
+              <span class="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-subtle">
+                • {sp.habitatLabel}
+              </span>
+            </div>
+            <span class="font-mono text-xs font-medium text-ink">{sp.maxLengthDisplay}</span>
+          </div>
+
+          <div class="w-full bg-paper border border-rule-light px-3 py-2.5 overflow-hidden">
+            <div style={`width: ${pct.toFixed(2)}%; min-width: 64px;`}>
+              <svg
+                viewBox="0 0 220 68"
+                class="w-full h-10 sm:h-12 text-ink fill-current"
+                preserveAspectRatio="xMinYMid meet"
+                aria-hidden="true"
+              >
+                <path d={pathD} />
+              </svg>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  function initSizeComparator() {
+    const root = document.querySelector<HTMLElement>('[data-size-comparator]');
+    if (!root) return;
+
+    const toggles = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-comp-toggle]'));
+    const showAllBtn = root.querySelector<HTMLButtonElement>('[data-comparator-all]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-comparator-reset]');
+
+    const setRowActive = (btn: HTMLButtonElement, active: boolean) => {
+      const slug = btn.dataset.compToggle;
+      if (!slug) return;
+      const row = root.querySelector<HTMLElement>(`[data-comp-row="${slug}"]`);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active) {
+        btn.classList.add('bg-ink', 'text-paper', 'border-ink');
+        btn.classList.remove('bg-paper', 'text-muted', 'border-rule-light');
+        row?.classList.remove('hidden');
+      } else {
+        btn.classList.remove('bg-ink', 'text-paper', 'border-ink');
+        btn.classList.add('bg-paper', 'text-muted', 'border-rule-light');
+        row?.classList.add('hidden');
+      }
+    };
+
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const currentlyActive = btn.getAttribute('aria-pressed') === 'true';
+        setRowActive(btn, !currentlyActive);
+      });
+    });
+
+    showAllBtn?.addEventListener('click', () => {
+      toggles.forEach((btn) => setRowActive(btn, true));
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      toggles.forEach((btn) => setRowActive(btn, btn.dataset.defaultActive === 'true'));
+    });
+  }
+
+  document.addEventListener('astro:page-load', initSizeComparator);
+</script>

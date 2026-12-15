@@ -1,0 +1,143 @@
+---
+import { UI } from '../data/ui';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+
+<section
+  class="bg-ink text-paper px-6 sm:px-12 py-16 sm:py-20 text-center"
+  data-newsletter-section
+  data-msg-invalid={t.newsletterInvalid}
+  data-msg-confirmed={t.newsletterConfirmedPrefix}
+>
+  <p class="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-neutral-400 mb-4">
+    PELAGOS DISPATCH
+  </p>
+  <h2 class="font-serif text-3xl sm:text-5xl font-normal mb-5 max-w-2xl mx-auto leading-tight">
+    {t.newsletterHeading}
+  </h2>
+  <p class="text-neutral-300 text-base sm:text-lg max-w-xl mx-auto mb-9 leading-relaxed">
+    {t.newsletterBody}
+  </p>
+
+  <form
+    class="flex flex-col sm:flex-row justify-center gap-3 max-w-xl mx-auto"
+    data-newsletter-form
+    novalidate
+  >
+    <label for="pelagos-newsletter-email" class="sr-only">{t.newsletterPlaceholder}</label>
+    <input
+      id="pelagos-newsletter-email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder={t.newsletterPlaceholder}
+      data-newsletter-input
+      class="flex-1 bg-paper text-ink px-4 py-3.5 text-sm placeholder:text-subtle focus:outline-2 focus:outline-offset-2 focus:outline-paper"
+    />
+    <button
+      type="submit"
+      class="bg-paper text-ink px-7 py-3.5 text-xs font-mono font-medium uppercase tracking-[0.16em] hover:bg-surface transition-colors cursor-pointer"
+    >
+      {t.newsletterButton}
+    </button>
+  </form>
+
+  <p
+    data-newsletter-error
+    role="alert"
+    class="hidden mt-4 text-xs font-mono text-red-400"
+  ></p>
+
+  <div
+    data-newsletter-confirmed
+    role="status"
+    class="hidden mt-6 max-w-lg mx-auto border border-neutral-700 px-6 py-4 text-sm text-neutral-200"
+  >
+    <span data-newsletter-confirmed-text></span>
+    <button
+      type="button"
+      data-newsletter-reset
+      class="ml-3 underline font-mono text-xs uppercase tracking-[0.12em] text-neutral-400 hover:text-paper cursor-pointer"
+    >
+      {t.newsletterReset}
+    </button>
+  </div>
+</section>
+
+<script>
+  const STORAGE_KEY = 'pelagos_newsletter_email';
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function initNewsletter() {
+    const section = document.querySelector<HTMLElement>('[data-newsletter-section]');
+    if (!section) return;
+
+    const form = section.querySelector<HTMLFormElement>('[data-newsletter-form]');
+    const input = section.querySelector<HTMLInputElement>('[data-newsletter-input]');
+    const errorEl = section.querySelector<HTMLElement>('[data-newsletter-error]');
+    const confirmedBox = section.querySelector<HTMLElement>('[data-newsletter-confirmed]');
+    const confirmedText = section.querySelector<HTMLElement>('[data-newsletter-confirmed-text]');
+    const resetBtn = section.querySelector<HTMLButtonElement>('[data-newsletter-reset]');
+
+    const msgInvalid = section.dataset.msgInvalid || 'Invalid email';
+    const msgConfirmed = section.dataset.msgConfirmed || 'Subscribed';
+
+    const showConfirmed = (email: string) => {
+      if (!form || !confirmedBox || !confirmedText || !errorEl) return;
+      form.classList.add('hidden');
+      errorEl.classList.add('hidden');
+      confirmedText.textContent = `${msgConfirmed} ${email}.`;
+      confirmedBox.classList.remove('hidden');
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && EMAIL_RE.test(saved)) {
+        showConfirmed(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!input || !errorEl) return;
+      const email = input.value.trim();
+      if (!EMAIL_RE.test(email)) {
+        errorEl.textContent = msgInvalid;
+        errorEl.classList.remove('hidden');
+        input.focus();
+        return;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, email);
+      } catch {
+        // ignore storage errors
+      }
+      showConfirmed(email);
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // ignore storage errors
+      }
+      confirmedBox?.classList.add('hidden');
+      form?.classList.remove('hidden');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', initNewsletter);
+</script>

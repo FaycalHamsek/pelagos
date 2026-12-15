@@ -1,0 +1,252 @@
+---
+import { getNavItems } from '../data/navigation';
+import { UI } from '../data/ui';
+import { localizeRoute, type Lang } from '../lib/i18n';
+import { isActivePath, withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  alternateUrl: string;
+}
+
+const { lang, alternateUrl } = Astro.props;
+const t = UI[lang];
+const navItems = getNavItems(lang);
+const currentPath = Astro.url.pathname;
+const homeHref = withBase(localizeRoute('home', lang));
+const altHref = withBase(alternateUrl);
+---
+
+<header class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 pt-4 sm:pt-6">
+  <!-- Editorial Top Utility Bar -->
+  <div class="flex items-center justify-between gap-4 pb-4 border-b border-rule-light text-[0.7rem] font-mono uppercase tracking-[0.14em] text-muted">
+    <span class="hidden sm:inline">{t.issueLabel}</span>
+    <span class="sm:hidden">PELAGOS • 2026</span>
+
+    <div class="flex items-center gap-3 sm:gap-5">
+      <button
+        type="button"
+        data-search-open
+        class="inline-flex items-center gap-2 text-ink hover:opacity-60 transition-opacity cursor-pointer"
+        aria-label={t.searchLabel}
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <span class="hidden sm:inline">{t.searchLabel}</span>
+        <kbd class="hidden md:inline-block border border-rule-light px-1.5 py-0.5 text-[0.62rem] text-muted">⌘K</kbd>
+      </button>
+
+      <span class="h-3 w-px bg-rule-light" aria-hidden="true"></span>
+
+      <!-- Editorial FR / EN Switcher -->
+      <nav aria-label={t.switchLangLabel} class="inline-flex items-center border border-ink">
+        {lang === 'fr' ? (
+          <>
+            <span class="px-2 py-0.5 bg-ink text-paper font-medium" aria-current="true">FR</span>
+            <a
+              href={altHref}
+              data-lang-switch="en"
+              class="px-2 py-0.5 text-ink hover:bg-surface transition-colors"
+              hreflang="en"
+            >
+              EN
+            </a>
+          </>
+        ) : (
+          <>
+            <a
+              href={altHref}
+              data-lang-switch="fr"
+              class="px-2 py-0.5 text-ink hover:bg-surface transition-colors"
+              hreflang="fr"
+            >
+              FR
+            </a>
+            <span class="px-2 py-0.5 bg-ink text-paper font-medium" aria-current="true">EN</span>
+          </>
+        )}
+      </nav>
+
+      <!-- Mobile Menu Trigger -->
+      <button
+        type="button"
+        data-mobile-menu-toggle
+        aria-expanded="false"
+        aria-controls="pelagos-mobile-drawer"
+        class="md:hidden inline-flex items-center gap-1.5 text-ink border border-ink px-2.5 py-1 cursor-pointer"
+      >
+        <span>{t.menuLabel}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Monumental Magazine Masthead -->
+  <div class="text-center py-7 sm:py-10">
+    <a
+      href={homeHref}
+      class="inline-block font-display text-[2.6rem] sm:text-[4.25rem] md:text-[5rem] font-extrabold leading-none tracking-[0.14em] uppercase text-ink hover:opacity-75 transition-opacity"
+    >
+      PELAGOS
+    </a>
+    <p class="mt-2.5 text-[0.72rem] sm:text-xs font-mono uppercase tracking-[0.22em] text-muted">
+      {t.siteTagline}
+    </p>
+  </div>
+
+  <!-- Unified 7-Link Hairline Navigation -->
+  <nav
+    aria-label="Navigation principale"
+    class="hidden md:block border-y border-rule py-4 mb-10 sm:mb-14"
+  >
+    <ul class="flex items-center justify-center flex-wrap gap-x-8 lg:gap-x-10 gap-y-2 list-none">
+      {navItems.map((item) => {
+        const active = isActivePath(currentPath, item.href);
+        return (
+          <li>
+            <a
+              href={withBase(item.href)}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'text-[0.75rem] uppercase tracking-[0.16em] font-semibold pb-1 transition-opacity',
+                active
+                  ? 'border-b-2 border-ink text-ink'
+                  : 'text-ink-soft hover:opacity-55',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <!-- Mobile Bottom Rule -->
+  <div class="md:hidden border-b border-rule mb-8"></div>
+
+  <!-- Mobile Editorial Drawer -->
+  <div
+    id="pelagos-mobile-drawer"
+    data-mobile-drawer
+    class="hidden fixed inset-0 z-50 bg-paper flex flex-col justify-between p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-label={t.menuLabel}
+  >
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-rule">
+        <a href={homeHref} class="font-display text-2xl font-extrabold tracking-[0.14em] uppercase">
+          PELAGOS
+        </a>
+        <button
+          type="button"
+          data-mobile-menu-close
+          class="font-mono text-xs uppercase tracking-[0.16em] border border-ink px-3 py-1.5 cursor-pointer"
+        >
+          {t.closeLabel} ✕
+        </button>
+      </div>
+
+      <ul class="mt-8 space-y-5">
+        {navItems.map((item) => {
+          const active = isActivePath(currentPath, item.href);
+          return (
+            <li class="border-b border-rule-light pb-4">
+              <a
+                href={withBase(item.href)}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'font-serif text-3xl block',
+                  active ? 'italic text-ink' : 'text-ink-soft',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="pt-6 border-t border-rule flex items-center justify-between gap-4">
+      <button
+        type="button"
+        data-search-open
+        class="font-mono text-xs uppercase tracking-[0.14em] border border-ink px-4 py-2.5 cursor-pointer"
+      >
+        {t.searchLabel}
+      </button>
+      <a
+        href={altHref}
+        data-lang-switch={lang === 'fr' ? 'en' : 'fr'}
+        class="font-mono text-xs uppercase tracking-[0.14em] bg-ink text-paper px-4 py-2.5"
+      >
+        {lang === 'fr' ? 'English (EN)' : 'Français (FR)'}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  function initHeaderInteractions() {
+    const toggleBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
+    const closeBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-close]');
+    const drawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+
+    const closeDrawer = () => {
+      if (!drawer) return;
+      drawer.classList.add('hidden');
+      document.body.style.overflow = '';
+      toggleBtn?.setAttribute('aria-expanded', 'false');
+    };
+
+    const openDrawer = () => {
+      if (!drawer) return;
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      toggleBtn?.setAttribute('aria-expanded', 'true');
+      closeBtn?.focus();
+    };
+
+    toggleBtn?.addEventListener('click', openDrawer);
+    closeBtn?.addEventListener('click', closeDrawer);
+
+    drawer?.querySelectorAll('a, [data-search-open]').forEach((el) => {
+      el.addEventListener('click', closeDrawer);
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+        closeDrawer();
+        toggleBtn?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const target = link.dataset.langSwitch;
+        if (target) {
+          try {
+            localStorage.setItem('pelagos_lang', target);
+          } catch {
+            // Ignore storage restrictions
+          }
+        }
+      });
+    });
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        document.removeEventListener('keydown', onKeyDown);
+        document.body.style.overflow = '';
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener('astro:page-load', initHeaderInteractions);
+</script>

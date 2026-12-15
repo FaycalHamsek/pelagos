@@ -1,0 +1,90 @@
+---
+import { getIucnMeta } from '../data/navigation';
+import { UI } from '../data/ui';
+import type { IucnCode } from '../lib/article-schema';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  scientificName: string;
+  order: string;
+  family: string;
+  iucnCode: IucnCode;
+  iucnLabel: string;
+  maxLengthDisplay: string;
+  maxDepthDisplay: string;
+  lifespanDisplay: string;
+  diet: string;
+  distribution: string;
+}
+
+const {
+  lang,
+  scientificName,
+  order,
+  family,
+  iucnCode,
+  iucnLabel,
+  maxLengthDisplay,
+  maxDepthDisplay,
+  lifespanDisplay,
+  diet,
+  distribution,
+} = Astro.props;
+
+const t = UI[lang];
+const iucnInfo = getIucnMeta(lang)[iucnCode];
+
+const specs = [
+  { label: t.factScientificName, value: scientificName, italic: true },
+  { label: t.factTaxonomy, value: `${order} • ${family}` },
+  { label: t.factMaxLength, value: maxLengthDisplay },
+  { label: t.factMaxDepth, value: maxDepthDisplay },
+  { label: t.factLifespan, value: lifespanDisplay },
+  { label: t.factDiet, value: diet },
+  { label: t.factDistribution, value: distribution },
+];
+---
+
+<section
+  aria-label={t.factSheetTitle}
+  class="max-w-4xl mx-auto mb-14 bg-surface border border-rule"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-rule bg-paper">
+    <h2 class="font-mono text-xs uppercase tracking-[0.18em] font-medium text-ink">
+      {t.factSheetTitle}
+    </h2>
+
+    <div class="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.14em]">
+      <span class="text-muted">{t.factIucn}:</span>
+      <span
+        class:list={[
+          'px-2.5 py-0.5 font-medium border',
+          iucnInfo.urgent
+            ? 'bg-accent text-paper border-accent'
+            : 'bg-ink text-paper border-ink',
+        ]}
+      >
+        {iucnCode} — {iucnLabel}
+      </span>
+    </div>
+  </div>
+
+  <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-px bg-rule-light">
+    {specs.map((item, idx) => (
+      <div
+        class:list={[
+          'bg-surface p-5',
+          idx === specs.length - 1 ? 'sm:col-span-2 lg:col-span-2' : '',
+        ]}
+      >
+        <dt class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-subtle mb-1.5">
+          {item.label}
+        </dt>
+        <dd class:list={['text-sm text-ink font-medium leading-snug', item.italic ? 'italic font-serif text-base' : '']}>
+          {item.value}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
