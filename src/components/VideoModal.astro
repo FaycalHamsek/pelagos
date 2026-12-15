@@ -18,7 +18,7 @@ const t = UI[lang];
   class="hidden fixed inset-0 z-50 bg-ink/85 backdrop-blur-[2px] p-4 sm:p-8 flex items-center justify-center"
   role="dialog"
   aria-modal="true"
-  aria-label="Video player"
+  aria-label={t.videoPlayerAriaLabel}
 >
   <div class="w-full max-w-4xl bg-paper border border-ink overflow-hidden shadow-2xl">
     <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-rule">
@@ -33,9 +33,10 @@ const t = UI[lang];
           href="https://www.youtube.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] border border-rule-light px-3 py-1.5 text-muted hover:border-ink hover:text-ink transition-colors"
+          class="inline-flex items-center gap-1 font-mono text-[0.66rem] uppercase tracking-[0.12em] border border-rule-light px-2.5 sm:px-3 py-1.5 text-muted hover:border-ink hover:text-ink transition-colors"
         >
-          <span>{t.watchOnYoutube}</span>
+          <span class="hidden sm:inline">{t.watchOnYoutube}</span>
+          <span class="sm:hidden">YouTube</span>
           <span aria-hidden="true">↗</span>
         </a>
         <button
@@ -52,7 +53,7 @@ const t = UI[lang];
     <div data-video-embed-wrap class="w-full aspect-video bg-ink">
       <iframe
         data-video-iframe
-        title="YouTube video player"
+        title={t.videoPlayerAriaLabel}
         class="w-full h-full border-0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen

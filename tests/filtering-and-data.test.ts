@@ -223,9 +223,9 @@ describe('filterActualites and searchSiteIndex', () => {
 });
 
 describe('bilingual static data integrity', () => {
-  it('has 7 unified nav items and 4 footer columns in both FR and EN', () => {
-    expect(getNavItems('fr')).toHaveLength(7);
-    expect(getNavItems('en')).toHaveLength(7);
+  it('has 8 unified nav items and 4 footer columns in both FR and EN', () => {
+    expect(getNavItems('fr')).toHaveLength(8);
+    expect(getNavItems('en')).toHaveLength(8);
     expect(getFooterColumns('fr')).toHaveLength(4);
     expect(getFooterColumns('en')).toHaveLength(4);
     expect(Object.keys(getIucnMeta('fr'))).toEqual(['CR', 'EN', 'VU', 'NT', 'LC']);

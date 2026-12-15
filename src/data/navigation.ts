@@ -11,6 +11,7 @@ export function getNavItems(lang: Lang): NavItem[] {
   if (lang === 'en') {
     return [
       { key: 'species', label: 'Species', href: localizeRoute('species', 'en') },
+      { key: 'atlas', label: 'Atlas', href: localizeRoute('atlas', 'en') },
       { key: 'news', label: 'Dispatches', href: localizeRoute('news', 'en') },
       { key: 'biology', label: 'Biology', href: localizeRoute('biology', 'en') },
       { key: 'conservation', label: 'Conservation', href: localizeRoute('conservation', 'en') },
@@ -22,6 +23,7 @@ export function getNavItems(lang: Lang): NavItem[] {
 
   return [
     { key: 'species', label: 'Espèces', href: localizeRoute('species', 'fr') },
+    { key: 'atlas', label: 'Atlas', href: localizeRoute('atlas', 'fr') },
     { key: 'news', label: 'Actualités', href: localizeRoute('news', 'fr') },
     { key: 'biology', label: 'Biologie', href: localizeRoute('biology', 'fr') },
     { key: 'conservation', label: 'Conservation', href: localizeRoute('conservation', 'fr') },
@@ -49,9 +51,10 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
         heading: 'Explore',
         links: [
           { label: 'The Species Index (10)', href: localizeRoute('species', 'en') },
+          { label: 'Ocean Atlas & Depths', href: localizeRoute('atlas', 'en') },
           { label: 'Size Comparator', href: `${localizeRoute('species', 'en')}#comparateur` },
           { label: 'Science Dispatches', href: localizeRoute('news', 'en') },
-          { label: 'Listen & Watch', href: localizeRoute('podcast', 'en') },
+          { label: 'RSS Feed', href: localizeRoute('rss', 'en') },
         ],
       },
       {
@@ -96,9 +99,10 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
       heading: 'Explorer',
       links: [
         { label: "L'Index des Espèces (10)", href: localizeRoute('species', 'fr') },
+        { label: 'Atlas & Profondeurs', href: localizeRoute('atlas', 'fr') },
         { label: 'Comparateur de Tailles', href: `${localizeRoute('species', 'fr')}#comparateur` },
         { label: 'Chroniques Scientifiques', href: localizeRoute('news', 'fr') },
-        { label: 'À Écouter & Regarder', href: localizeRoute('podcast', 'fr') },
+        { label: 'Flux RSS', href: localizeRoute('rss', 'fr') },
       ],
     },
     {

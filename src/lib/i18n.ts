@@ -3,17 +3,20 @@ export type Lang = 'fr' | 'en';
 export type RouteKey =
   | 'home'
   | 'species'
+  | 'atlas'
   | 'news'
   | 'biology'
   | 'conservation'
   | 'myths'
   | 'podcast'
   | 'readingClub'
-  | 'searchIndex';
+  | 'searchIndex'
+  | 'rss';
 
 export const ROUTE_PAIRS: Record<RouteKey, Record<Lang, string>> = {
   home: { fr: '/', en: '/en/' },
   species: { fr: '/especes', en: '/en/species' },
+  atlas: { fr: '/atlas', en: '/en/atlas' },
   news: { fr: '/actualites', en: '/en/news' },
   biology: { fr: '/biologie', en: '/en/biology' },
   conservation: { fr: '/conservation', en: '/en/conservation' },
@@ -21,6 +24,7 @@ export const ROUTE_PAIRS: Record<RouteKey, Record<Lang, string>> = {
   podcast: { fr: '/podcast', en: '/en/podcast' },
   readingClub: { fr: '/club-de-lecture', en: '/en/reading-club' },
   searchIndex: { fr: '/search.json', en: '/en/search.json' },
+  rss: { fr: '/rss.xml', en: '/en/rss.xml' },
 };
 
 export function getOppositeLang(lang: Lang): Lang {

@@ -114,12 +114,13 @@ const SILHOUETTES: Record<string, string> = {
 
   <!-- Calibrated Scale Ruler (0m -> 18m) -->
   <div class="pt-6 pb-3">
-    <div class="grid grid-cols-6 border-b border-rule pb-2 font-mono text-[0.65rem] text-subtle">
+    <div class="grid grid-cols-7 border-b border-rule pb-2 font-mono text-[0.65rem] text-subtle">
       <span>0 m</span>
       <span>3 m</span>
       <span>6 m</span>
       <span>9 m</span>
       <span>12 m</span>
+      <span>15 m</span>
       <span class="text-right">18 m</span>
     </div>
   </div>
@@ -130,7 +131,9 @@ const SILHOUETTES: Record<string, string> = {
       <span class="font-mono text-xs uppercase tracking-[0.14em] text-accent font-medium">
         {t.comparatorDiverLabel}
       </span>
-      <span class="font-mono text-xs text-accent font-medium">1.80 m</span>
+      <span class="font-mono text-xs text-accent font-medium">
+        {lang === 'fr' ? '1,80 m' : '1.80 m'}
+      </span>
     </div>
     <div class="w-full bg-paper border border-rule-light px-3 py-3">
       <div style={`width: ${((DIVER_METERS / MAX_SCALE_METERS) * 100).toFixed(2)}%; min-width: 34px;`}>

@@ -46,9 +46,17 @@ const {
 } = Astro.props;
 
 const t = UI[lang];
+const resolvedOgImage = heroImage ? heroImage.src : heroImageUrl;
 ---
 
-<BaseLayout lang={lang} title={title} description={description ?? subtitle} alternateUrl={alternateUrl}>
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description ?? subtitle}
+  alternateUrl={alternateUrl}
+  ogType="article"
+  ogImage={resolvedOgImage}
+>
   <ReadingProgress />
 
   <article class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
@@ -134,7 +142,7 @@ const t = UI[lang];
       </figure>
     ) : (
       <div class="max-w-3xl mx-auto mb-12 border-t-2 border-rule pt-4 flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.16em] text-subtle">
-        <span>PELAGOS SCIENCE DISPATCH</span>
+        <span>{t.dispatchBannerLabel}</span>
         <span>{publishedDate || '2026'}</span>
       </div>
     )}

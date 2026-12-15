@@ -1,20 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #ffffff;
-  --color-surface: #f6f5f1;
-  --color-ink: #0a0a0a;
-  --color-ink-soft: #262626;
-  --color-muted: #525252;
-  --color-subtle: #737373;
-  --color-rule: #0a0a0a;
-  --color-rule-light: #e2e0da;
-  --color-accent: #c82820;
+  --color-paper: var(--pelagos-paper);
+  --color-surface: var(--pelagos-surface);
+  --color-ink: var(--pelagos-ink);
+  --color-ink-soft: var(--pelagos-ink-soft);
+  --color-muted: var(--pelagos-muted);
+  --color-subtle: var(--pelagos-subtle);
+  --color-rule: var(--pelagos-rule);
+  --color-rule-light: var(--pelagos-rule-light);
+  --color-accent: var(--pelagos-accent);
 
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-display: "Syne", "Arial Black", sans-serif;
   --font-sans: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --pelagos-paper: #ffffff;
+  --pelagos-surface: #f6f5f1;
+  --pelagos-ink: #0a0a0a;
+  --pelagos-ink-soft: #262626;
+  --pelagos-muted: #525252;
+  --pelagos-subtle: #5c5c5c;
+  --pelagos-rule: #0a0a0a;
+  --pelagos-rule-light: #e2e0da;
+  --pelagos-accent: #c82820;
+  color-scheme: light;
+}
+
+:root.dark {
+  --pelagos-paper: #0b0b0b;
+  --pelagos-surface: #161615;
+  --pelagos-ink: #f6f5f1;
+  --pelagos-ink-soft: #e2e0da;
+  --pelagos-muted: #b5b2aa;
+  --pelagos-subtle: #9a978f;
+  --pelagos-rule: #f6f5f1;
+  --pelagos-rule-light: #2b2a27;
+  --pelagos-accent: #e54840;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -25,6 +51,7 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   body {

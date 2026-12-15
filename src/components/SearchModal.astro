@@ -73,11 +73,15 @@ const searchEndpoint = withBase(localizeRoute('searchIndex', lang));
 
     async function loadIndex(): Promise<SearchDocument[]> {
       if (indexCache.has(endpoint)) return indexCache.get(endpoint)!;
-      const res = await fetch(endpoint);
-      if (!res.ok) return [];
-      const data = (await res.json()) as SearchDocument[];
-      indexCache.set(endpoint, data);
-      return data;
+      try {
+        const res = await fetch(endpoint);
+        if (!res.ok) return [];
+        const data = (await res.json()) as SearchDocument[];
+        indexCache.set(endpoint, data);
+        return data;
+      } catch {
+        return [];
+      }
     }
 
     function renderResults(docs: SearchDocument[], query: string) {
@@ -129,7 +133,12 @@ const searchEndpoint = withBase(localizeRoute('searchIndex', lang));
     }
 
     function openModal() {
-      lastFocused = document.activeElement as HTMLElement | null;
+      const activeEl = document.activeElement as HTMLElement | null;
+      lastFocused =
+        activeEl && activeEl.offsetParent !== null
+          ? activeEl
+          : document.querySelector<HTMLElement>('[data-mobile-menu-toggle]') ||
+            document.querySelector<HTMLElement>('[data-search-open]');
       modal?.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       loadIndex();

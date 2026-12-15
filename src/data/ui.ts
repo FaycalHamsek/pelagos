@@ -10,6 +10,18 @@ export interface UiDictionary {
   closeLabel: string;
   menuLabel: string;
   switchLangLabel: string;
+  themeToggleLabel: string;
+  themeDarkLabel: string;
+  themeLightLabel: string;
+  navAriaLabel: string;
+  videoPlayerAriaLabel: string;
+  dispatchBannerLabel: string;
+  atlasNavLabel: string;
+  atlasTag: string;
+  atlasTitle: string;
+  atlasSubtitle: string;
+  atlasCtaLabel: string;
+  rssLabel: string;
   coverTag: string;
   readFullArticle: string;
   editorsChoices: string;
@@ -120,6 +132,19 @@ export const UI: Record<Lang, UiDictionary> = {
     closeLabel: 'Fermer',
     menuLabel: 'Menu',
     switchLangLabel: 'Passer en anglais',
+    themeToggleLabel: 'Changer le thème clair ou sombre',
+    themeDarkLabel: 'Nuit',
+    themeLightLabel: 'Jour',
+    navAriaLabel: 'Navigation principale',
+    videoPlayerAriaLabel: 'Lecteur vidéo',
+    dispatchBannerLabel: 'CHRONIQUE SCIENTIFIQUE PELAGOS',
+    atlasNavLabel: 'Atlas',
+    atlasTag: 'Atlas Océanique',
+    atlasTitle: 'Profondeurs & Sanctuaires',
+    atlasSubtitle:
+      'Explorez la colonne d’eau de la surface jusqu’aux abysses et parcourez la carte mondiale des habitats et sanctuaires à requins.',
+    atlasCtaLabel: "Explorer l'Atlas",
+    rssLabel: 'Flux RSS',
     coverTag: 'En Couverture',
     readFullArticle: "Lire l'article complet",
     editorsChoices: 'Les Favoris de la Rédaction',
@@ -239,6 +264,19 @@ export const UI: Record<Lang, UiDictionary> = {
     closeLabel: 'Close',
     menuLabel: 'Menu',
     switchLangLabel: 'Switch to French',
+    themeToggleLabel: 'Toggle light or dark theme',
+    themeDarkLabel: 'Dark',
+    themeLightLabel: 'Light',
+    navAriaLabel: 'Main navigation',
+    videoPlayerAriaLabel: 'Video player',
+    dispatchBannerLabel: 'PELAGOS SCIENCE DISPATCH',
+    atlasNavLabel: 'Atlas',
+    atlasTag: 'Ocean Atlas',
+    atlasTitle: 'Depths & Sanctuaries',
+    atlasSubtitle:
+      'Descend through the vertical ocean column from sunlit reefs to the abyss, and explore global shark habitats and protected sanctuaries.',
+    atlasCtaLabel: 'Explore the Atlas',
+    rssLabel: 'RSS Feed',
     coverTag: 'Cover Story',
     readFullArticle: 'Read full story',
     editorsChoices: "Editor's Choices",

@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
 import { UI } from '../data/ui';
-import { getOppositeLang, type Lang } from '../lib/i18n';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 import '../styles/global.css';
 
@@ -13,14 +13,25 @@ interface Props {
   title: string;
   description?: string;
   alternateUrl: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
 }
 
-const { lang, title, description, alternateUrl } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  alternateUrl,
+  ogType = 'website',
+  ogImage,
+} = Astro.props;
 const t = UI[lang];
 const metaDescription = description ?? t.footerManifesto;
 const oppositeLang = getOppositeLang(lang);
 const resolvedAlternate = withBase(alternateUrl);
+const rssHref = withBase(localizeRoute('rss', lang));
 const fullTitle = title.includes('PELAGOS') ? title : `${title} | PELAGOS`;
+const ogLocale = lang === 'fr' ? 'fr_FR' : 'en_US';
 ---
 
 <!doctype html>
@@ -31,6 +42,48 @@ const fullTitle = title.includes('PELAGOS') ? title : `${title} | PELAGOS`;
     <meta name="description" content={metaDescription} />
     <title>{fullTitle}</title>
     <link rel="alternate" hreflang={oppositeLang} href={resolvedAlternate} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`PELAGOS — ${t.scienceDispatches} (${lang.toUpperCase()})`}
+      href={rssHref}
+    />
+
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:site_name" content="PELAGOS" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <!-- Anti-FOUC Editorial Theme Bootstrap -->
+    <script is:inline>
+      (function () {
+        function resolveTheme() {
+          try {
+            var stored = localStorage.getItem('pelagos_theme');
+            if (stored === 'dark' || stored === 'light') return stored;
+          } catch (e) {}
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+        }
+        function applyTheme(doc) {
+          var isDark = resolveTheme() === 'dark';
+          doc.documentElement.classList.toggle('dark', isDark);
+        }
+        applyTheme(document);
+        document.addEventListener('astro:before-swap', function (e) {
+          if (e && e.newDocument) applyTheme(e.newDocument);
+        });
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
