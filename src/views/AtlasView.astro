@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DepthExplorer, { type AtlasSpeciesItem } from '../components/DepthExplorer.astro';
+import OceanMap from '../components/OceanMap.astro';
+import { UI } from '../data/ui';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const altUrl = localizeRoute('atlas', getOppositeLang(lang));
+
+const speciesEntries = (await getCollection('especes', (e) => e.data.lang === lang)).sort(
+  (a, b) => a.data.orderIndex - b.data.orderIndex
+);
+
+const species: AtlasSpeciesItem[] = speciesEntries.map((e) => ({
+  slug: e.data.slug,
+  translationKey: e.data.translationKey,
+  title: e.data.title,
+  scientificName: e.data.scientificName,
+  habitatLabel: e.data.habitatLabel,
+  maxDepthDisplay: e.data.maxDepthDisplay,
+  iucnCode: e.data.iucnCode,
+}));
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${t.atlasTitle} — ${t.atlasTag}`}
+  description={t.atlasSubtitle}
+  alternateUrl={altUrl}
+>
+  <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
+    <header class="text-center max-w-3xl mx-auto">
+      <span class="block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted mb-4">
+        {t.atlasTag}
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
+        {t.atlasTitle}
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">
+        {t.atlasSubtitle}
+      </p>
+    </header>
+
+    <DepthExplorer lang={lang} species={species} />
+    <OceanMap lang={lang} species={species} />
+  </div>
+</BaseLayout>

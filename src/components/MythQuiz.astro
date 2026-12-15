@@ -1,0 +1,289 @@
+---
+import { MYTH_QUIZ_QUESTIONS } from '../data/quiz';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy =
+  lang === 'fr'
+    ? {
+        eyebrow: 'Test de Démystification',
+        title: 'Mythes vs Science : le Quiz',
+        subtitle:
+          'Sept affirmations pour mesurer ce que la culture populaire vous a fait croire — et ce que disent réellement les biologistes marins.',
+        trueBtn: 'Vrai',
+        falseBtn: 'Faux',
+        correctLabel: 'Exact',
+        wrongLabel: 'Idée reçue !',
+        nextBtn: 'Question suivante →',
+        finishBtn: 'Voir mon bilan →',
+        replayBtn: 'Recommencer le quiz',
+        progressPrefix: 'Question',
+        scoreLabel: 'Score final',
+        sourcePrefix: 'Source :',
+      }
+    : {
+        eyebrow: 'Demystification Test',
+        title: 'Myths vs. Science: The Quiz',
+        subtitle:
+          'Seven quick statements separating cinematic folklore from peer-reviewed marine biology.',
+        trueBtn: 'True',
+        falseBtn: 'False',
+        correctLabel: 'Correct',
+        wrongLabel: 'Common Myth!',
+        nextBtn: 'Next question →',
+        finishBtn: 'See my verdict →',
+        replayBtn: 'Retake quiz',
+        progressPrefix: 'Question',
+        scoreLabel: 'Final score',
+        sourcePrefix: 'Source:',
+      };
+
+const serializedQuestions = JSON.stringify(
+  MYTH_QUIZ_QUESTIONS.map((q) => ({
+    id: q.id,
+    statement: q.statement[lang],
+    answer: q.answer,
+    explanation: q.explanation[lang],
+    source: q.source,
+  }))
+);
+---
+
+<section
+  id="quiz-mythes"
+  data-myth-quiz
+  data-lang={lang}
+  data-questions={serializedQuestions}
+  data-correct-label={copy.correctLabel}
+  data-wrong-label={copy.wrongLabel}
+  data-next-label={copy.nextBtn}
+  data-finish-label={copy.finishBtn}
+  data-progress-prefix={copy.progressPrefix}
+  data-source-prefix={copy.sourcePrefix}
+  class="max-w-3xl mx-auto my-16 border border-rule bg-surface p-6 sm:p-10"
+>
+  <header class="pb-6 mb-7 border-b border-rule-light">
+    <span class="block font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent mb-2">
+      {copy.eyebrow}
+    </span>
+    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink mb-2">
+      {copy.title}
+    </h2>
+    <p class="text-sm sm:text-base text-muted leading-relaxed">
+      {copy.subtitle}
+    </p>
+  </header>
+
+  <!-- Active Question View -->
+  <div data-quiz-stage>
+    <div class="flex items-center justify-between gap-4 mb-5 font-mono text-xs uppercase tracking-[0.14em] text-subtle">
+      <span data-quiz-progress>{copy.progressPrefix} 1 / {MYTH_QUIZ_QUESTIONS.length}</span>
+      <span data-quiz-running-score>0 / {MYTH_QUIZ_QUESTIONS.length}</span>
+    </div>
+
+    <div class="w-full h-[2px] bg-rule-light mb-8">
+      <div data-quiz-bar class="h-full bg-ink transition-[width] duration-300" style="width: 14%"></div>
+    </div>
+
+    <p
+      data-quiz-statement
+      class="font-serif text-2xl sm:text-3xl text-ink leading-snug mb-8"
+    >
+      {MYTH_QUIZ_QUESTIONS[0].statement[lang]}
+    </p>
+
+    <div class="grid grid-cols-2 gap-4 mb-6" data-quiz-choices>
+      <button
+        type="button"
+        data-quiz-choice="true"
+        class="border border-ink bg-paper text-ink py-3.5 px-6 font-mono text-xs uppercase tracking-[0.16em] font-medium hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+      >
+        {copy.trueBtn}
+      </button>
+      <button
+        type="button"
+        data-quiz-choice="false"
+        class="border border-ink bg-paper text-ink py-3.5 px-6 font-mono text-xs uppercase tracking-[0.16em] font-medium hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+      >
+        {copy.falseBtn}
+      </button>
+    </div>
+
+    <!-- Instant Explanation Feedback -->
+    <div data-quiz-feedback class="hidden border-t border-rule-light pt-6 mt-6" role="status">
+      <div class="flex items-center gap-3 mb-2">
+        <span
+          data-quiz-verdict-badge
+          class="font-mono text-[0.68rem] uppercase tracking-[0.16em] px-2.5 py-0.5 font-medium"
+        ></span>
+      </div>
+      <p data-quiz-explanation class="text-sm sm:text-base text-ink-soft leading-relaxed mb-3"></p>
+      <p data-quiz-source class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle mb-6"></p>
+
+      <button
+        type="button"
+        data-quiz-next
+        class="bg-ink text-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:opacity-80 transition-opacity cursor-pointer"
+      >
+        {copy.nextBtn}
+      </button>
+    </div>
+  </div>
+
+  <!-- Final Score View -->
+  <div data-quiz-summary class="hidden text-center py-6">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-subtle mb-3">
+      {copy.scoreLabel}
+    </p>
+    <p data-quiz-final-score class="font-display text-5xl sm:text-6xl font-extrabold text-ink mb-4"></p>
+    <h3 data-quiz-final-heading class="font-serif text-3xl font-normal text-ink mb-3"></h3>
+    <p data-quiz-final-message class="text-base text-muted max-w-xl mx-auto mb-8 leading-relaxed"></p>
+    <button
+      type="button"
+      data-quiz-replay
+      class="border border-ink bg-paper text-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+    >
+      {copy.replayBtn}
+    </button>
+  </div>
+</section>
+
+<script>
+  import { evaluateQuizScore } from '../data/quiz';
+  import type { Lang } from '../lib/i18n';
+
+  interface ClientQuestion {
+    id: string;
+    statement: string;
+    answer: boolean;
+    explanation: string;
+    source: string;
+  }
+
+  function initMythQuiz() {
+    const root = document.querySelector<HTMLElement>('[data-myth-quiz]');
+    if (!root) return;
+
+    const lang = (root.dataset.lang || 'fr') as Lang;
+    const questions = JSON.parse(root.dataset.questions || '[]') as ClientQuestion[];
+    if (questions.length === 0) return;
+
+    const stage = root.querySelector<HTMLElement>('[data-quiz-stage]');
+    const summary = root.querySelector<HTMLElement>('[data-quiz-summary]');
+    const progressEl = root.querySelector<HTMLElement>('[data-quiz-progress]');
+    const scoreEl = root.querySelector<HTMLElement>('[data-quiz-running-score]');
+    const barEl = root.querySelector<HTMLElement>('[data-quiz-bar]');
+    const statementEl = root.querySelector<HTMLElement>('[data-quiz-statement]');
+    const choiceBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-quiz-choice]'));
+    const feedbackEl = root.querySelector<HTMLElement>('[data-quiz-feedback]');
+    const badgeEl = root.querySelector<HTMLElement>('[data-quiz-verdict-badge]');
+    const explanationEl = root.querySelector<HTMLElement>('[data-quiz-explanation]');
+    const sourceEl = root.querySelector<HTMLElement>('[data-quiz-source]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-quiz-next]');
+    const finalScoreEl = root.querySelector<HTMLElement>('[data-quiz-final-score]');
+    const finalHeadingEl = root.querySelector<HTMLElement>('[data-quiz-final-heading]');
+    const finalMsgEl = root.querySelector<HTMLElement>('[data-quiz-final-message]');
+    const replayBtn = root.querySelector<HTMLButtonElement>('[data-quiz-replay]');
+
+    const correctLabel = root.dataset.correctLabel || 'Correct';
+    const wrongLabel = root.dataset.wrongLabel || 'Myth';
+    const nextLabel = root.dataset.nextLabel || 'Next';
+    const finishLabel = root.dataset.finishLabel || 'Finish';
+    const progressPrefix = root.dataset.progressPrefix || 'Question';
+    const sourcePrefix = root.dataset.sourcePrefix || 'Source:';
+
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    const renderQuestion = () => {
+      answered = false;
+      const q = questions[currentIdx];
+      if (!q) return;
+
+      stage?.classList.remove('hidden');
+      summary?.classList.add('hidden');
+      feedbackEl?.classList.add('hidden');
+
+      if (progressEl) progressEl.textContent = `${progressPrefix} ${currentIdx + 1} / ${questions.length}`;
+      if (scoreEl) scoreEl.textContent = `${score} / ${questions.length}`;
+      if (barEl) barEl.style.width = `${(((currentIdx + 1) / questions.length) * 100).toFixed(1)}%`;
+      if (statementEl) statementEl.textContent = q.statement;
+
+      choiceBtns.forEach((btn) => {
+        btn.disabled = false;
+        btn.classList.remove('bg-ink', 'text-paper', 'opacity-40', 'border-accent', 'bg-accent');
+        btn.classList.add('bg-paper', 'text-ink', 'border-ink');
+      });
+    };
+
+    choiceBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const picked = btn.dataset.quizChoice === 'true';
+        const q = questions[currentIdx];
+        const isCorrect = picked === q.answer;
+        if (isCorrect) score += 1;
+
+        choiceBtns.forEach((b) => {
+          b.disabled = true;
+          const isPicked = b === btn;
+          if (isPicked) {
+            b.classList.remove('bg-paper', 'text-ink');
+            b.classList.add(isCorrect ? 'bg-ink' : 'bg-accent', 'text-paper');
+            if (!isCorrect) {
+              b.classList.remove('border-ink');
+              b.classList.add('border-accent');
+            }
+          } else {
+            b.classList.add('opacity-40');
+          }
+        });
+
+        if (scoreEl) scoreEl.textContent = `${score} / ${questions.length}`;
+        if (badgeEl) {
+          badgeEl.textContent = isCorrect ? correctLabel : wrongLabel;
+          badgeEl.className = isCorrect
+            ? 'font-mono text-[0.68rem] uppercase tracking-[0.16em] px-2.5 py-0.5 font-medium bg-ink text-paper'
+            : 'font-mono text-[0.68rem] uppercase tracking-[0.16em] px-2.5 py-0.5 font-medium bg-accent text-paper';
+        }
+        if (explanationEl) explanationEl.textContent = q.explanation;
+        if (sourceEl) sourceEl.textContent = `${sourcePrefix} ${q.source}`;
+        if (nextBtn) {
+          nextBtn.textContent = currentIdx === questions.length - 1 ? finishLabel : nextLabel;
+        }
+        feedbackEl?.classList.remove('hidden');
+      });
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      if (currentIdx < questions.length - 1) {
+        currentIdx += 1;
+        renderQuestion();
+      } else {
+        const result = evaluateQuizScore(score, questions.length, lang);
+        stage?.classList.add('hidden');
+        summary?.classList.remove('hidden');
+        if (finalScoreEl) finalScoreEl.textContent = `${result.score} / ${result.total}`;
+        if (finalHeadingEl) finalHeadingEl.textContent = result.heading;
+        if (finalMsgEl) finalMsgEl.textContent = result.message;
+      }
+    });
+
+    replayBtn?.addEventListener('click', () => {
+      currentIdx = 0;
+      score = 0;
+      renderQuestion();
+    });
+
+    renderQuestion();
+  }
+
+  document.addEventListener('astro:page-load', initMythQuiz);
+</script>

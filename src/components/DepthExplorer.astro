@@ -1,0 +1,246 @@
+---
+import { DEPTH_ZONES, SPECIES_ATLAS_META } from '../data/atlas';
+import { localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+export interface AtlasSpeciesItem {
+  slug: string;
+  translationKey: string;
+  title: string;
+  scientificName: string;
+  habitatLabel: string;
+  maxDepthDisplay: string;
+  iucnCode: string;
+}
+
+interface Props {
+  lang: Lang;
+  species: AtlasSpeciesItem[];
+}
+
+const { lang, species } = Astro.props;
+const speciesBase = localizeRoute('species', lang);
+const MAX_DEPTH = 2200;
+
+const copy =
+  lang === 'fr'
+    ? {
+        eyebrow: 'Coupe Verticale • 0 m → 2 200 m',
+        title: 'La Coupe des Profondeurs',
+        subtitle:
+          'De la lumière des lagons coralliens aux ténèbres glaciales des abysses : filtrez une couche océanique pour observer où vit et plonge chaque espèce.',
+        allZones: 'Toute la colonne (10)',
+        lightLabel: 'Lumière',
+        tempLabel: 'Température',
+        pressureLabel: 'Pression',
+        depthAxisLabel: 'Profondeur maximale observée',
+      }
+    : {
+        eyebrow: 'Vertical Profile • 0 m → 2,200 m',
+        title: 'The Ocean Depth Column',
+        subtitle:
+          'From sunlit coral reefs to the pitch-black abyss: select an ocean layer to explore where each shark cruises and dives.',
+        allZones: 'Full column (10)',
+        lightLabel: 'Light',
+        tempLabel: 'Temperature',
+        pressureLabel: 'Pressure',
+        depthAxisLabel: 'Recorded depth range',
+      };
+
+const sortedByDepth = [...species].sort((a, b) => {
+  const aMeta = SPECIES_ATLAS_META[a.translationKey];
+  const bMeta = SPECIES_ATLAS_META[b.translationKey];
+  return (aMeta?.maxDepthMeters ?? 0) - (bMeta?.maxDepthMeters ?? 0);
+});
+---
+
+<section id="profondeurs" data-depth-explorer class="border border-rule bg-surface p-6 sm:p-10">
+  <div class="pb-7 border-b border-rule mb-8">
+    <span class="block font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted mb-2">
+      {copy.eyebrow}
+    </span>
+    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-ink mb-3">
+      {copy.title}
+    </h2>
+    <p class="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+      {copy.subtitle}
+    </p>
+  </div>
+
+  <!-- Depth Zone Selector Tabs -->
+  <div class="flex flex-wrap gap-2 mb-8" role="group" aria-label={copy.title}>
+    <button
+      type="button"
+      data-depth-zone-btn="all"
+      aria-pressed="true"
+      class="px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] border border-ink bg-ink text-paper transition-colors cursor-pointer"
+    >
+      {copy.allZones}
+    </button>
+    {DEPTH_ZONES.map((zone) => (
+      <button
+        type="button"
+        data-depth-zone-btn={zone.id}
+        aria-pressed="false"
+        class="px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] border border-rule-light bg-paper text-muted hover:border-ink hover:text-ink transition-colors cursor-pointer"
+      >
+        {zone.rangeLabel} • {zone.name[lang].split('(')[0].trim()}
+      </button>
+    ))}
+  </div>
+
+  <!-- 3 Ocean Strata Summary Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+    {DEPTH_ZONES.map((zone, idx) => (
+      <div
+        data-depth-zone-card={zone.id}
+        class:list={[
+          'border p-5 transition-all',
+          idx === 0
+            ? 'bg-paper border-rule-light'
+            : idx === 1
+              ? 'bg-surface border-rule-light'
+              : 'bg-ink text-paper border-ink',
+        ]}
+      >
+        <div class="flex items-center justify-between gap-2 font-mono text-[0.65rem] uppercase tracking-[0.16em] mb-2 opacity-75">
+          <span>0{idx + 1}</span>
+          <span>{zone.rangeLabel}</span>
+        </div>
+        <h3 class="font-serif text-xl font-normal mb-2">{zone.name[lang]}</h3>
+        <p class="text-xs leading-relaxed opacity-80 mb-4">{zone.summary[lang]}</p>
+        <dl class="grid grid-cols-3 gap-2 pt-3 border-t border-current/20 font-mono text-[0.62rem]">
+          <div>
+            <dt class="opacity-65 uppercase">{copy.lightLabel}</dt>
+            <dd class="mt-0.5 font-medium">{zone.light[lang]}</dd>
+          </div>
+          <div>
+            <dt class="opacity-65 uppercase">{copy.tempLabel}</dt>
+            <dd class="mt-0.5 font-medium">{zone.temperature}</dd>
+          </div>
+          <div>
+            <dt class="opacity-65 uppercase">{copy.pressureLabel}</dt>
+            <dd class="mt-0.5 font-medium">{zone.pressure}</dd>
+          </div>
+        </dl>
+      </div>
+    ))}
+  </div>
+
+  <!-- Calibrated Depth Axis (0 m -> 2200 m) -->
+  <div class="border-t border-rule pt-6">
+    <div class="flex items-center justify-between mb-3">
+      <span class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+        {copy.depthAxisLabel}
+      </span>
+      <span class="font-mono text-[0.65rem] text-subtle">0 m — 2 200 m</span>
+    </div>
+
+    <div class="grid grid-cols-5 border-b border-rule pb-2 mb-2 font-mono text-[0.65rem] text-subtle">
+      <span>0 m</span>
+      <span>500 m</span>
+      <span>1 000 m</span>
+      <span>1 500 m</span>
+      <span class="text-right">2 200 m</span>
+    </div>
+
+    <div class="divide-y divide-rule-light" data-depth-rows>
+      {sortedByDepth.map((sp) => {
+        const meta = SPECIES_ATLAS_META[sp.translationKey] ?? {
+          minDepthMeters: 0,
+          maxDepthMeters: 200,
+          depthZones: ['epipelagic'],
+          regions: [],
+        };
+        const leftPct = (meta.minDepthMeters / MAX_DEPTH) * 100;
+        const widthPct = Math.max(4, ((meta.maxDepthMeters - meta.minDepthMeters) / MAX_DEPTH) * 100);
+        const isDeepest = meta.maxDepthMeters >= 1200;
+
+        return (
+          <div
+            data-depth-row
+            data-zones={meta.depthZones.join(',')}
+            class="py-3.5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center transition-opacity"
+          >
+            <div class="md:col-span-4 flex items-baseline justify-between md:block">
+              <a
+                href={withBase(`${speciesBase}/${sp.slug}`)}
+                class="font-serif text-lg text-ink hover:underline"
+              >
+                {sp.title}
+              </a>
+              <span class="md:block font-mono text-[0.65rem] uppercase tracking-[0.12em] text-subtle">
+                {sp.maxDepthDisplay} • {sp.habitatLabel}
+              </span>
+            </div>
+
+            <div class="md:col-span-8">
+              <div class="relative h-6 bg-paper border border-rule-light overflow-hidden">
+                <!-- Zone boundary reference hairlines at 200m (9.1%) and 1000m (45.5%) -->
+                <span
+                  class="absolute top-0 bottom-0 border-l border-dashed border-rule-light"
+                  style="left: 9.09%"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="absolute top-0 bottom-0 border-l border-dashed border-rule-light"
+                  style="left: 45.45%"
+                  aria-hidden="true"
+                ></span>
+
+                <div
+                  class:list={[
+                    'absolute top-1 bottom-1 transition-all',
+                    isDeepest ? 'bg-accent' : 'bg-ink',
+                  ]}
+                  style={`left: ${leftPct.toFixed(2)}%; width: ${widthPct.toFixed(2)}%;`}
+                ></div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  function initDepthExplorer() {
+    const root = document.querySelector<HTMLElement>('[data-depth-explorer]');
+    if (!root) return;
+
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-depth-zone-btn]'));
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-depth-row]'));
+    const zoneCards = Array.from(root.querySelectorAll<HTMLElement>('[data-depth-zone-card]'));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.depthZoneBtn || 'all';
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-paper', active);
+          b.classList.toggle('border-ink', active);
+          b.classList.toggle('bg-paper', !active);
+          b.classList.toggle('text-muted', !active);
+          b.classList.toggle('border-rule-light', !active);
+        });
+
+        zoneCards.forEach((card) => {
+          const dim = selected !== 'all' && card.dataset.depthZoneCard !== selected;
+          card.classList.toggle('opacity-40', dim);
+        });
+
+        rows.forEach((row) => {
+          const zones = (row.dataset.zones || '').split(',');
+          const match = selected === 'all' || zones.includes(selected);
+          row.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initDepthExplorer);
+</script>

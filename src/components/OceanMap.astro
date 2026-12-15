@@ -1,0 +1,308 @@
+---
+import {
+  OCEAN_REGIONS,
+  SHARK_SANCTUARIES,
+  SPECIES_ATLAS_META,
+} from '../data/atlas';
+import { localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+import type { AtlasSpeciesItem } from './DepthExplorer.astro';
+
+interface Props {
+  lang: Lang;
+  species: AtlasSpeciesItem[];
+}
+
+const { lang, species } = Astro.props;
+const speciesBase = localizeRoute('species', lang);
+
+const copy =
+  lang === 'fr'
+    ? {
+        eyebrow: 'Cartographie Mondiale',
+        title: 'Océans & Sanctuaires Protégés',
+        subtitle:
+          'Cliquez sur un bassin océanique sur la carte ou dans la barre ci-dessous pour découvrir les espèces présentes et les grands sanctuaires interdisant la pêche commerciale.',
+        allRegions: 'Tous les océans (10)',
+        speciesInRegion: 'Espèces présentes',
+        sanctuariesHeading: 'Grands Sanctuaires à Requins',
+        sanctuaryPinHint: 'Points rouges : sanctuaires majeurs',
+        sinceLabel: 'Créé en',
+      }
+    : {
+        eyebrow: 'Global Cartography',
+        title: 'Oceans & Protected Sanctuaries',
+        subtitle:
+          'Select an ocean basin on the map or below to filter resident shark species and highlight major commercial-fishing-free shark sanctuaries.',
+        allRegions: 'All oceans (10)',
+        speciesInRegion: 'Species in this basin',
+        sanctuariesHeading: 'Major Shark Sanctuaries',
+        sanctuaryPinHint: 'Crimson markers: major sanctuaries',
+        sinceLabel: 'Est.',
+      };
+---
+
+<section id="carte" data-ocean-map class="border border-rule bg-paper p-6 sm:p-10">
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-7 border-b border-rule mb-8">
+    <div>
+      <span class="block font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted mb-2">
+        {copy.eyebrow}
+      </span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-normal text-ink mb-3">
+        {copy.title}
+      </h2>
+      <p class="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+        {copy.subtitle}
+      </p>
+    </div>
+    <span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-accent shrink-0">
+      ● {copy.sanctuaryPinHint}
+    </span>
+  </div>
+
+  <!-- Region Filter Pills -->
+  <div class="flex flex-wrap gap-2 mb-8" role="group" aria-label={copy.title}>
+    <button
+      type="button"
+      data-region-btn="all"
+      aria-pressed="true"
+      class="px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] border border-ink bg-ink text-paper transition-colors cursor-pointer"
+    >
+      {copy.allRegions}
+    </button>
+    {OCEAN_REGIONS.map((region) => (
+      <button
+        type="button"
+        data-region-btn={region.id}
+        aria-pressed="false"
+        class="px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] border border-rule-light bg-surface text-muted hover:border-ink hover:text-ink transition-colors cursor-pointer"
+      >
+        {region.name[lang]}
+      </button>
+    ))}
+  </div>
+
+  <!-- Minimalist Architectural Monochrome SVG World Map -->
+  <div class="border border-rule-light bg-surface p-3 sm:p-6 mb-10 overflow-hidden">
+    <svg
+      viewBox="0 0 900 420"
+      class="w-full h-auto block"
+      role="img"
+      aria-label={copy.title}
+    >
+      <!-- Subtle Longitude / Latitude Editorial Grid -->
+      <g stroke="var(--color-rule-light)" stroke-width="0.75" fill="none">
+        <line x1="0" y1="105" x2="900" y2="105" stroke-dasharray="3 5" />
+        <line x1="0" y1="210" x2="900" y2="210" />
+        <line x1="0" y1="315" x2="900" y2="315" stroke-dasharray="3 5" />
+        <line x1="225" y1="0" x2="225" y2="420" stroke-dasharray="3 5" />
+        <line x1="450" y1="0" x2="450" y2="420" stroke-dasharray="3 5" />
+        <line x1="675" y1="0" x2="675" y2="420" stroke-dasharray="3 5" />
+      </g>
+
+      <!-- Simplified Architectural Continents Silhouette -->
+      <g fill="var(--color-rule-light)" stroke="var(--color-subtle)" stroke-width="0.8">
+        <!-- North America -->
+        <path d="M95,70 L185,58 L252,88 L268,132 L238,165 L212,186 L192,198 L168,178 L142,152 L112,126 Z" />
+        <!-- Greenland -->
+        <path d="M295,38 L345,32 L362,64 L328,82 L302,68 Z" />
+        <!-- South America -->
+        <path d="M214,218 L256,222 L292,262 L274,316 L248,365 L228,360 L218,308 L202,256 Z" />
+        <!-- Europe -->
+        <path d="M402,66 L474,56 L512,86 L496,124 L452,134 L414,126 L396,98 Z" />
+        <!-- Africa -->
+        <path d="M406,154 L478,150 L534,192 L528,254 L492,324 L454,328 L434,264 L394,212 Z" />
+        <!-- Asia -->
+        <path d="M506,62 L690,54 L768,94 L754,158 L708,196 L654,198 L612,216 L572,188 L528,158 L502,118 Z" />
+        <!-- Indonesia / SE Asia islands -->
+        <path d="M664,226 L712,228 L724,242 L674,244 Z" />
+        <!-- Australia -->
+        <path d="M698,274 L778,272 L796,318 L762,346 L706,336 L688,302 Z" />
+      </g>
+
+      <!-- Clickable Ocean Region Zones -->
+      {OCEAN_REGIONS.map((region) => (
+        <g
+          data-map-region={region.id}
+          class="cursor-pointer group"
+          tabindex="0"
+          role="button"
+          aria-label={region.name[lang]}
+        >
+          <ellipse
+            cx={region.svgCoords.cx}
+            cy={region.svgCoords.cy}
+            rx={region.svgCoords.rx}
+            ry={region.svgCoords.ry}
+            fill="var(--color-ink)"
+            fill-opacity="0.06"
+            stroke="var(--color-ink)"
+            stroke-width="1"
+            stroke-dasharray="4 3"
+            data-region-shape
+          />
+          <text
+            x={region.svgCoords.cx}
+            y={region.svgCoords.cy + 4}
+            text-anchor="middle"
+            fill="var(--color-ink)"
+            font-family="var(--font-mono)"
+            font-size="9.5"
+            letter-spacing="1.2"
+          >
+            {region.name[lang].toUpperCase()}
+          </text>
+        </g>
+      ))}
+
+      <!-- Shark Sanctuary Crimson Pins -->
+      {SHARK_SANCTUARIES.map((s) => (
+        <g data-sanctuary-pin={s.regionId}>
+          <circle cx={s.x} cy={s.y} r="9" fill="var(--color-accent)" fill-opacity="0.18" />
+          <circle cx={s.x} cy={s.y} r="4.5" fill="var(--color-accent)" stroke="var(--color-paper)" stroke-width="1.2" />
+          <text
+            x={s.x + 9}
+            y={s.y + 3}
+            fill="var(--color-accent)"
+            font-family="var(--font-mono)"
+            font-size="8.5"
+            font-weight="600"
+          >
+            {s.id.toUpperCase()}
+          </text>
+        </g>
+      ))}
+    </svg>
+  </div>
+
+  <!-- Filtered Species + Sanctuaries Two-Column Readout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <!-- Species Present -->
+    <div class="lg:col-span-7">
+      <div class="flex items-center justify-between border-b border-rule pb-3 mb-5">
+        <h3 class="font-serif text-2xl font-normal text-ink">{copy.speciesInRegion}</h3>
+        <span data-map-species-count class="font-mono text-xs text-subtle">{species.length} / {species.length}</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-map-species-list>
+        {species.map((sp) => {
+          const meta = SPECIES_ATLAS_META[sp.translationKey];
+          const regions = meta ? meta.regions.join(',') : '';
+          return (
+            <a
+              href={withBase(`${speciesBase}/${sp.slug}`)}
+              data-map-species-card
+              data-regions={regions}
+              class="group border border-rule-light hover:border-ink bg-surface p-4 transition-colors block"
+            >
+              <div class="flex items-center justify-between gap-2 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-subtle mb-1">
+                <span>{sp.habitatLabel}</span>
+                <span>{sp.iucnCode}</span>
+              </div>
+              <div class="font-serif text-lg text-ink group-hover:underline">{sp.title}</div>
+              <div class="text-xs italic text-muted">{sp.scientificName}</div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Sanctuaries Column -->
+    <div class="lg:col-span-5">
+      <div class="border-b border-rule pb-3 mb-5">
+        <h3 class="font-serif text-2xl font-normal text-ink">{copy.sanctuariesHeading}</h3>
+      </div>
+
+      <div class="space-y-3" data-map-sanctuaries-list>
+        {SHARK_SANCTUARIES.map((sanctuary) => (
+          <div
+            data-sanctuary-card
+            data-region={sanctuary.regionId}
+            class="border border-rule-light bg-surface p-4 transition-opacity"
+          >
+            <div class="flex items-center justify-between gap-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent mb-1">
+              <span>{copy.sinceLabel} {sanctuary.yearEstablished}</span>
+              <span>{sanctuary.areaDisplay[lang]}</span>
+            </div>
+            <h4 class="font-serif text-lg text-ink mb-1">{sanctuary.name[lang]}</h4>
+            <p class="text-xs text-muted leading-relaxed">{sanctuary.highlight[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initOceanMap() {
+    const root = document.querySelector<HTMLElement>('[data-ocean-map]');
+    if (!root) return;
+
+    const regionBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-region-btn]'));
+    const svgRegions = Array.from(root.querySelectorAll<SVGGElement>('[data-map-region]'));
+    const speciesCards = Array.from(root.querySelectorAll<HTMLElement>('[data-map-species-card]'));
+    const sanctuaryCards = Array.from(root.querySelectorAll<HTMLElement>('[data-sanctuary-card]'));
+    const countEl = root.querySelector<HTMLElement>('[data-map-species-count]');
+
+    const selectRegion = (regionId: string) => {
+      regionBtns.forEach((btn) => {
+        const active = btn.dataset.regionBtn === regionId;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-paper', active);
+        btn.classList.toggle('border-ink', active);
+        btn.classList.toggle('bg-surface', !active);
+        btn.classList.toggle('text-muted', !active);
+        btn.classList.toggle('border-rule-light', !active);
+      });
+
+      svgRegions.forEach((g) => {
+        const shape = g.querySelector<SVGElement>('[data-region-shape]');
+        if (!shape) return;
+        const active = g.dataset.mapRegion === regionId;
+        shape.setAttribute('fill-opacity', active ? '0.18' : '0.05');
+        shape.setAttribute('stroke-width', active ? '2' : '1');
+      });
+
+      let visibleCount = 0;
+      speciesCards.forEach((card) => {
+        const list = (card.dataset.regions || '').split(',');
+        const visible = regionId === 'all' || list.includes(regionId);
+        card.classList.toggle('hidden', !visible);
+        if (visible) visibleCount += 1;
+      });
+
+      sanctuaryCards.forEach((card) => {
+        const match = regionId === 'all' || card.dataset.region === regionId;
+        card.classList.toggle('opacity-35', !match);
+      });
+
+      if (countEl) {
+        countEl.textContent = `${visibleCount} / ${speciesCards.length}`;
+      }
+    };
+
+    regionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => selectRegion(btn.dataset.regionBtn || 'all'));
+    });
+
+    svgRegions.forEach((g) => {
+      const trigger = () => {
+        const id = g.dataset.mapRegion || 'all';
+        const currentlySelected = root
+          .querySelector<HTMLButtonElement>(`[data-region-btn="${id}"]`)
+          ?.getAttribute('aria-pressed') === 'true';
+        selectRegion(currentlySelected ? 'all' : id);
+      };
+      g.addEventListener('click', trigger);
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          trigger();
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initOceanMap);
+</script>

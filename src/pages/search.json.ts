@@ -56,6 +56,18 @@ export async function buildSearchDocuments(lang: Lang): Promise<SearchDocument[]
     });
   }
 
+  docs.push({
+    type: 'dossier',
+    typeLabel: UI[lang].atlasTag,
+    title: UI[lang].atlasTitle,
+    subtitle: UI[lang].atlasSubtitle,
+    url: withBase(localizeRoute('atlas', lang)),
+    keywords:
+      lang === 'fr'
+        ? 'atlas profondeurs carte oceans sanctuaires bahamas polynesie palaos maldives'
+        : 'atlas depth ocean map sanctuaries bahamas polynesia palau maldives',
+  });
+
   const formatLabelMap: Record<string, string> = {
     documentaire: UI[lang].podcastFormatDoc,
     reportage: UI[lang].podcastFormatReport,

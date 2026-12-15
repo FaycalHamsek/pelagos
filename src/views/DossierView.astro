@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import MythQuiz from '../components/MythQuiz.astro';
 import { UI } from '../data/ui';
 import { getOppositeLang, localizeRoute, type Lang, type RouteKey } from '../lib/i18n';
 import { withBase } from '../lib/paths';
@@ -92,28 +93,32 @@ const alternateUrl = localizeRoute(routeKeyMap[translationKey], oppositeLang);
     </div>
   )}
 
-  <section slot="after-body" class="border-t border-rule pt-12">
-    <h2 class="font-serif text-3xl font-normal text-ink mb-8">{t.relatedDossiersTitle}</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      {otherDossiers.map((item) => (
-        <a
-          href={withBase(localizeRoute(routeKeyMap[item.data.translationKey], lang))}
-          class="group border border-rule p-7 bg-paper hover:bg-surface transition-colors block"
-        >
-          <span
-            class:list={[
-              'block font-mono text-[0.68rem] uppercase tracking-[0.16em] mb-3',
-              item.data.isUrgent ? 'text-accent' : 'text-muted',
-            ]}
+  <div slot="after-body" class="space-y-16">
+    {translationKey === 'myths' && <MythQuiz lang={lang} />}
+
+    <section class="border-t border-rule pt-12">
+      <h2 class="font-serif text-3xl font-normal text-ink mb-8">{t.relatedDossiersTitle}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {otherDossiers.map((item) => (
+          <a
+            href={withBase(localizeRoute(routeKeyMap[item.data.translationKey], lang))}
+            class="group border border-rule p-7 bg-paper hover:bg-surface transition-colors block"
           >
-            {item.data.tag}
-          </span>
-          <h3 class="font-serif text-2xl sm:text-3xl font-normal text-ink mb-2 group-hover:underline">
-            {item.data.title}
-          </h3>
-          <p class="text-sm text-muted leading-relaxed">{item.data.subtitle}</p>
-        </a>
-      ))}
-    </div>
-  </section>
+            <span
+              class:list={[
+                'block font-mono text-[0.68rem] uppercase tracking-[0.16em] mb-3',
+                item.data.isUrgent ? 'text-accent' : 'text-muted',
+              ]}
+            >
+              {item.data.tag}
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-normal text-ink mb-2 group-hover:underline">
+              {item.data.title}
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">{item.data.subtitle}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
 </ArticleLayout>
