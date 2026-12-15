@@ -8,21 +8,32 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = UI[lang];
+const newsletterEndpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT || '';
+const sendingLabel = lang === 'fr' ? 'Envoi…' : 'Sending…';
+const networkErrorLabel =
+  lang === 'fr'
+    ? "Impossible de joindre le service d'inscription pour le moment. Réessayez plus tard."
+    : 'Unable to reach the subscription service right now. Please try again shortly.';
 ---
 
 <section
   class="bg-ink text-paper px-6 sm:px-12 py-16 sm:py-20 text-center"
   data-newsletter-section
+  data-endpoint={newsletterEndpoint}
+  data-lang={lang}
   data-msg-invalid={t.newsletterInvalid}
   data-msg-confirmed={t.newsletterConfirmedPrefix}
+  data-msg-sending={sendingLabel}
+  data-msg-network-error={networkErrorLabel}
+  data-btn-label={t.newsletterButton}
 >
-  <p class="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-neutral-400 mb-4">
+  <p class="font-mono text-[0.7rem] uppercase tracking-[0.2em] opacity-65 mb-4">
     PELAGOS DISPATCH
   </p>
   <h2 class="font-serif text-3xl sm:text-5xl font-normal mb-5 max-w-2xl mx-auto leading-tight">
     {t.newsletterHeading}
   </h2>
-  <p class="text-neutral-300 text-base sm:text-lg max-w-xl mx-auto mb-9 leading-relaxed">
+  <p class="opacity-80 text-base sm:text-lg max-w-xl mx-auto mb-9 leading-relaxed">
     {t.newsletterBody}
   </p>
 
@@ -43,7 +54,8 @@ const t = UI[lang];
     />
     <button
       type="submit"
-      class="bg-paper text-ink px-7 py-3.5 text-xs font-mono font-medium uppercase tracking-[0.16em] hover:bg-surface transition-colors cursor-pointer"
+      data-newsletter-submit
+      class="bg-paper text-ink px-7 py-3.5 text-xs font-mono font-medium uppercase tracking-[0.16em] hover:opacity-85 transition-opacity cursor-pointer"
     >
       {t.newsletterButton}
     </button>
@@ -58,13 +70,13 @@ const t = UI[lang];
   <div
     data-newsletter-confirmed
     role="status"
-    class="hidden mt-6 max-w-lg mx-auto border border-neutral-700 px-6 py-4 text-sm text-neutral-200"
+    class="hidden mt-6 max-w-lg mx-auto border border-paper/30 px-6 py-4 text-sm"
   >
     <span data-newsletter-confirmed-text></span>
     <button
       type="button"
       data-newsletter-reset
-      class="ml-3 underline font-mono text-xs uppercase tracking-[0.12em] text-neutral-400 hover:text-paper cursor-pointer"
+      class="ml-3 underline font-mono text-xs uppercase tracking-[0.12em] opacity-75 hover:opacity-100 cursor-pointer"
     >
       {t.newsletterReset}
     </button>
@@ -81,13 +93,19 @@ const t = UI[lang];
 
     const form = section.querySelector<HTMLFormElement>('[data-newsletter-form]');
     const input = section.querySelector<HTMLInputElement>('[data-newsletter-input]');
+    const submitBtn = section.querySelector<HTMLButtonElement>('[data-newsletter-submit]');
     const errorEl = section.querySelector<HTMLElement>('[data-newsletter-error]');
     const confirmedBox = section.querySelector<HTMLElement>('[data-newsletter-confirmed]');
     const confirmedText = section.querySelector<HTMLElement>('[data-newsletter-confirmed-text]');
     const resetBtn = section.querySelector<HTMLButtonElement>('[data-newsletter-reset]');
 
+    const endpoint = section.dataset.endpoint || '';
+    const lang = section.dataset.lang || 'fr';
     const msgInvalid = section.dataset.msgInvalid || 'Invalid email';
     const msgConfirmed = section.dataset.msgConfirmed || 'Subscribed';
+    const msgSending = section.dataset.msgSending || 'Sending...';
+    const msgNetworkError = section.dataset.msgNetworkError || 'Network error';
+    const defaultBtnLabel = section.dataset.btnLabel || 'Subscribe';
 
     const showConfirmed = (email: string) => {
       if (!form || !confirmedBox || !confirmedText || !errorEl) return;
@@ -106,9 +124,9 @@ const t = UI[lang];
       // ignore storage errors
     }
 
-    form?.addEventListener('submit', (e) => {
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!input || !errorEl) return;
+      if (!input || !errorEl || !submitBtn) return;
       const email = input.value.trim();
       if (!EMAIL_RE.test(email)) {
         errorEl.textContent = msgInvalid;
@@ -116,6 +134,32 @@ const t = UI[lang];
         input.focus();
         return;
       }
+
+      if (endpoint) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = msgSending;
+        errorEl.classList.add('hidden');
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({ email, lang, source: 'pelagos-web' }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        } catch {
+          errorEl.textContent = msgNetworkError;
+          errorEl.classList.remove('hidden');
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultBtnLabel;
+          return;
+        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnLabel;
+      }
+
       try {
         localStorage.setItem(STORAGE_KEY, email);
       } catch {
