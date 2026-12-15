@@ -1,0 +1,289 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SizeComparator from '../components/SizeComparator.astro';
+import { getHabitatFilters, getIucnMeta } from '../data/navigation';
+import { UI } from '../data/ui';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const altUrl = localizeRoute('species', getOppositeLang(lang));
+const speciesBase = localizeRoute('species', lang);
+const habitatFilters = getHabitatFilters(lang);
+const iucnMeta = getIucnMeta(lang);
+
+const speciesList = (await getCollection('especes', (e) => e.data.lang === lang)).sort(
+  (a, b) => a.data.orderIndex - b.data.orderIndex
+);
+
+const comparatorItems = speciesList.map((s) => ({
+  slug: s.data.slug,
+  title: s.data.title,
+  scientificName: s.data.scientificName,
+  maxLengthMeters: s.data.maxLengthMeters,
+  maxLengthDisplay: s.data.maxLengthDisplay,
+  habitatLabel: s.data.habitatLabel,
+  silhouetteKey: s.data.silhouetteKey,
+}));
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.speciesPageTitle}
+  description={t.speciesPageSubtitle}
+  alternateUrl={altUrl}
+>
+  <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
+    <!-- Page Header -->
+    <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+      <span class="inline-block font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted mb-4">
+        {speciesList.length} {t.speciesCountUnit}
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
+        {t.speciesPageTitle}
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">
+        {t.speciesPageSubtitle}
+      </p>
+    </header>
+
+    <!-- Filter, Search & Sort Toolbar -->
+    <div
+      data-species-controls
+      class="border-y border-rule py-5 mb-12 space-y-5"
+    >
+      <!-- Habitat Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" role="group">
+        {habitatFilters.map((f, idx) => (
+          <button
+            type="button"
+            data-habitat-btn={f.value}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'px-3.5 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer',
+              idx === 0
+                ? 'border-ink text-ink font-medium'
+                : 'border-transparent text-muted hover:text-ink',
+            ]}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Search + IUCN + Sort Row -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-4 border-t border-rule-light">
+        <div class="md:col-span-6">
+          <label for="species-search-input" class="sr-only">{t.filterSearchPlaceholder}</label>
+          <input
+            id="species-search-input"
+            type="search"
+            data-species-query
+            placeholder={t.filterSearchPlaceholder}
+            class="w-full border border-rule-light bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-ink"
+          />
+        </div>
+
+        <div class="md:col-span-3">
+          <label for="species-iucn-select" class="sr-only">{t.filterIucnAll}</label>
+          <select
+            id="species-iucn-select"
+            data-species-iucn
+            class="w-full border border-rule-light bg-paper px-3.5 py-2.5 text-xs font-mono uppercase tracking-[0.1em] text-ink focus:outline-none focus:border-ink"
+          >
+            <option value="tous">{t.filterIucnAll}</option>
+            {Object.values(iucnMeta).map((item) => (
+              <option value={item.code}>
+                {item.code} — {item.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <label for="species-sort-select" class="sr-only">{t.sortLabel}</label>
+          <select
+            id="species-sort-select"
+            data-species-sort
+            class="w-full border border-rule-light bg-paper px-3.5 py-2.5 text-xs font-mono uppercase tracking-[0.1em] text-ink focus:outline-none focus:border-ink"
+          >
+            <option value="name">{t.sortName}</option>
+            <option value="length-desc">{t.sortLengthDesc}</option>
+            <option value="length-asc">{t.sortLengthAsc}</option>
+            <option value="threat-desc">{t.sortThreatDesc}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Species Grid -->
+    <div
+      data-species-grid
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-12"
+    >
+      {speciesList.map((sp) => {
+        const urgent = iucnMeta[sp.data.iucnCode].urgent;
+        return (
+          <a
+            href={withBase(`${speciesBase}/${sp.data.slug}`)}
+            data-species-card
+            data-slug={sp.data.slug}
+            data-title={sp.data.title}
+            data-scientific={sp.data.scientificName}
+            data-family={sp.data.family}
+            data-habitat={sp.data.habitatCategory}
+            data-iucn={sp.data.iucnCode}
+            data-length={String(sp.data.maxLengthMeters)}
+            class="group block"
+          >
+            <div class="relative aspect-[3/4] overflow-hidden bg-surface mb-4">
+              <Image
+                src={sp.data.cardImage}
+                alt={sp.data.cardAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+              />
+              <span
+                class:list={[
+                  'absolute top-3 left-3 px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.14em]',
+                  urgent ? 'bg-accent text-paper' : 'bg-ink text-paper',
+                ]}
+              >
+                {sp.data.iucnCode} • {sp.data.iucnLabel}
+              </span>
+              <span class="absolute bottom-3 right-3 bg-paper/90 text-ink px-2 py-0.5 font-mono text-[0.65rem]">
+                {sp.data.maxLengthDisplay}
+              </span>
+            </div>
+
+            <span class="block font-mono text-[0.65rem] uppercase tracking-[0.14em] text-subtle mb-1">
+              {sp.data.family} • {sp.data.habitatLabel}
+            </span>
+            <h2 class="font-serif text-2xl font-normal text-ink leading-snug group-hover:underline">
+              {sp.data.title}
+            </h2>
+            <p class="text-xs italic text-muted mt-0.5 mb-2">{sp.data.scientificName}</p>
+            <p class="text-sm text-muted line-clamp-2 leading-relaxed">{sp.data.excerpt}</p>
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Empty Filter State -->
+    <div
+      data-species-empty
+      class="hidden border border-rule-light bg-surface py-16 px-6 text-center my-8"
+    >
+      <p class="font-serif text-2xl text-ink mb-4">{t.noSpeciesMatch}</p>
+      <button
+        type="button"
+        data-species-reset
+        class="font-mono text-xs uppercase tracking-[0.16em] bg-ink text-paper px-5 py-2.5 cursor-pointer"
+      >
+        {t.resetFilters}
+      </button>
+    </div>
+
+    <!-- Interactive 10-Species Size Comparator -->
+    <SizeComparator lang={lang} species={comparatorItems} />
+  </div>
+</BaseLayout>
+
+<script>
+  import {
+    filterAndSortSpecies,
+    type SpeciesFilterItem,
+    type SpeciesSortOption,
+  } from '../lib/filtering';
+  import type { HabitatCategory, IucnCode } from '../lib/article-schema';
+
+  function initSpeciesIndex() {
+    const controls = document.querySelector<HTMLElement>('[data-species-controls]');
+    const grid = document.querySelector<HTMLElement>('[data-species-grid]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-species-empty]');
+    if (!controls || !grid) return;
+
+    const habitatButtons = Array.from(
+      controls.querySelectorAll<HTMLButtonElement>('[data-habitat-btn]')
+    );
+    const queryInput = controls.querySelector<HTMLInputElement>('[data-species-query]');
+    const iucnSelect = controls.querySelector<HTMLSelectElement>('[data-species-iucn]');
+    const sortSelect = controls.querySelector<HTMLSelectElement>('[data-species-sort]');
+    const resetBtn = document.querySelector<HTMLButtonElement>('[data-species-reset]');
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-species-card]'));
+    const cardMap = new Map<string, HTMLElement>();
+    const items: SpeciesFilterItem[] = cards.map((card) => {
+      const slug = card.dataset.slug || '';
+      cardMap.set(slug, card);
+      return {
+        slug,
+        title: card.dataset.title || '',
+        scientificName: card.dataset.scientific || '',
+        family: card.dataset.family || '',
+        habitatCategory: (card.dataset.habitat || 'pelagique') as HabitatCategory,
+        iucnCode: (card.dataset.iucn || 'VU') as IucnCode,
+        maxLengthMeters: Number(card.dataset.length || '0'),
+      };
+    });
+
+    let activeHabitat: HabitatCategory | 'tous' = 'tous';
+
+    const applyFilters = () => {
+      const result = filterAndSortSpecies(items, {
+        habitat: activeHabitat,
+        iucn: (iucnSelect?.value || 'tous') as IucnCode | 'tous',
+        query: queryInput?.value || '',
+        sort: (sortSelect?.value || 'name') as SpeciesSortOption,
+      });
+
+      const visibleSlugs = new Set(result.map((r) => r.slug));
+      for (const card of cards) {
+        card.classList.toggle('hidden', !visibleSlugs.has(card.dataset.slug || ''));
+      }
+      for (const item of result) {
+        const node = cardMap.get(item.slug);
+        if (node) grid.appendChild(node);
+      }
+
+      emptyEl?.classList.toggle('hidden', result.length > 0);
+    };
+
+    habitatButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeHabitat = (btn.dataset.habitatBtn || 'tous') as HabitatCategory | 'tous';
+        habitatButtons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+          b.classList.toggle('border-ink', isCurrent);
+          b.classList.toggle('text-ink', isCurrent);
+          b.classList.toggle('font-medium', isCurrent);
+          b.classList.toggle('border-transparent', !isCurrent);
+          b.classList.toggle('text-muted', !isCurrent);
+        });
+        applyFilters();
+      });
+    });
+
+    queryInput?.addEventListener('input', applyFilters);
+    iucnSelect?.addEventListener('change', applyFilters);
+    sortSelect?.addEventListener('change', applyFilters);
+
+    resetBtn?.addEventListener('click', () => {
+      if (queryInput) queryInput.value = '';
+      if (iucnSelect) iucnSelect.value = 'tous';
+      if (sortSelect) sortSelect.value = 'name';
+      habitatButtons[0]?.click();
+    });
+  }
+
+  document.addEventListener('astro:page-load', initSpeciesIndex);
+</script>

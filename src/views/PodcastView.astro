@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoModal from '../components/VideoModal.astro';
+import { UI } from '../data/ui';
+import { VIDEOS, type VideoFormat } from '../data/videos';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const altUrl = localizeRoute('podcast', getOppositeLang(lang));
+
+const formatFilters: Array<{ value: VideoFormat | 'tous'; label: string }> = [
+  { value: 'tous', label: t.podcastFormatAll },
+  { value: 'documentaire', label: t.podcastFormatDoc },
+  { value: 'reportage', label: t.podcastFormatReport },
+  { value: 'podcast', label: t.podcastFormatAudio },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.podcastPageTitle}
+  description={t.podcastPageSubtitle}
+  alternateUrl={altUrl}
+>
+  <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
+    <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+      <span class="block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted mb-4">
+        {t.podcastPageTag}
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
+        {t.podcastPageTitle}
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">
+        {t.podcastPageSubtitle}
+      </p>
+    </header>
+
+    <!-- Format Filter Bar -->
+    <div
+      data-video-filters
+      class="border-y border-rule py-4 mb-12 flex flex-wrap items-center justify-center gap-3 sm:gap-5"
+      role="group"
+    >
+      {formatFilters.map((f, idx) => (
+        <button
+          type="button"
+          data-video-format-btn={f.value}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class:list={[
+            'px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer',
+            idx === 0
+              ? 'border-ink text-ink font-medium'
+              : 'border-transparent text-muted hover:text-ink',
+          ]}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Native Responsive Editorial Media Grid (Zero jQuery / OwlCarousel) -->
+    <div data-video-grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+      {VIDEOS.map((video) => (
+        <article data-video-card data-format={video.format} class="group flex flex-col">
+          <button
+            type="button"
+            data-video-trigger
+            data-video-id={video.id}
+            data-video-title={video.title[lang]}
+            data-video-source={`${video.source} • ${video.duration[lang]}`}
+            data-video-embeddable={String(video.embeddable)}
+            class="text-left block w-full cursor-pointer"
+          >
+            <div class="relative aspect-video overflow-hidden bg-surface mb-4 border border-rule-light">
+              <img
+                src={video.thumbnailUrl}
+                alt={video.title[lang]}
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-ink/20 group-hover:bg-ink/35 transition-colors flex items-center justify-center">
+                <span class="w-14 h-14 rounded-full bg-paper/95 text-ink group-hover:bg-accent group-hover:text-paper transition-colors flex items-center justify-center shadow-lg">
+                  <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <polygon points="6,4 20,12 6,20" />
+                  </svg>
+                </span>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 bg-ink/85 text-paper px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.12em]">
+                {video.duration[lang]}
+              </span>
+            </div>
+
+            <span class="block font-mono text-[0.68rem] uppercase tracking-[0.16em] text-subtle mb-1.5">
+              {video.source}
+            </span>
+            <h2 class="font-serif text-2xl font-normal text-ink leading-snug mb-2 group-hover:underline">
+              {video.title[lang]}
+            </h2>
+            <p class="text-sm text-muted leading-relaxed">{video.description[lang]}</p>
+          </button>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <VideoModal lang={lang} />
+</BaseLayout>
+
+<script>
+  function initVideoFilters() {
+    const bar = document.querySelector<HTMLElement>('[data-video-filters]');
+    const grid = document.querySelector<HTMLElement>('[data-video-grid]');
+    if (!bar || !grid) return;
+
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-video-format-btn]'));
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-video-card]'));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const format = btn.dataset.videoFormatBtn || 'tous';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('border-ink', active);
+          b.classList.toggle('text-ink', active);
+          b.classList.toggle('font-medium', active);
+          b.classList.toggle('border-transparent', !active);
+          b.classList.toggle('text-muted', !active);
+        });
+
+        cards.forEach((card) => {
+          const visible = format === 'tous' || card.dataset.format === format;
+          card.classList.toggle('hidden', !visible);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initVideoFilters);
+</script>

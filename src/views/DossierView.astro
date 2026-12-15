@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { UI } from '../data/ui';
+import { getOppositeLang, localizeRoute, type Lang, type RouteKey } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  translationKey: 'biology' | 'conservation' | 'myths';
+}
+
+const { lang, translationKey } = Astro.props;
+const t = UI[lang];
+const oppositeLang = getOppositeLang(lang);
+
+const dossiers = await getCollection('dossiers', (d) => d.data.lang === lang);
+const entry = dossiers.find((d) => d.data.translationKey === translationKey);
+if (!entry) {
+  throw new Error(`Missing dossier "${translationKey}" for lang "${lang}"`);
+}
+
+const { Content } = await render(entry);
+const { data } = entry;
+const otherDossiers = dossiers
+  .filter((d) => d.data.translationKey !== translationKey)
+  .sort((a, b) => a.data.orderIndex - b.data.orderIndex);
+
+const routeKeyMap: Record<string, RouteKey> = {
+  biology: 'biology',
+  conservation: 'conservation',
+  myths: 'myths',
+};
+
+const alternateUrl = localizeRoute(routeKeyMap[translationKey], oppositeLang);
+---
+
+<ArticleLayout
+  lang={lang}
+  title={data.title}
+  description={data.subtitle}
+  alternateUrl={alternateUrl}
+  tag={data.tag}
+  isUrgent={data.isUrgent}
+  subtitle={data.subtitle}
+  readingTimeMinutes={data.readingTimeMinutes}
+  heroImage={data.heroImage}
+  heroAlt={data.heroAlt}
+  heroCredit={data.heroCredit}
+  backHref={localizeRoute('home', lang)}
+  backLabel={t.backToHome}
+>
+  <Content />
+
+  {data.inlineImage && (
+    <figure class="editorial-breakout">
+      <div class="overflow-hidden bg-surface">
+        <Image
+          src={data.inlineImage}
+          alt={data.inlineAlt || data.title}
+          widths={[640, 1024]}
+          sizes="(max-width: 1024px) 100vw, 900px"
+          class="w-full h-auto object-cover"
+        />
+      </div>
+      {data.inlineCaption && (
+        <figcaption class="mt-2.5 text-right font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">
+          {data.inlineCaption}
+        </figcaption>
+      )}
+    </figure>
+  )}
+
+  {data.cta && (
+    <div class="bg-ink text-paper p-8 sm:p-12 text-center my-12">
+      <h3 class="!font-serif !text-3xl !font-normal !text-paper !mt-0 !mb-4">
+        {data.cta.heading}
+      </h3>
+      <p class="text-neutral-300 text-base max-w-lg mx-auto mb-7 leading-relaxed">
+        {data.cta.body}
+      </p>
+      <a
+        href={data.cta.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 bg-paper text-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] font-medium hover:bg-surface transition-colors"
+      >
+        <span>{data.cta.buttonLabel}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  )}
+
+  <section slot="after-body" class="border-t border-rule pt-12">
+    <h2 class="font-serif text-3xl font-normal text-ink mb-8">{t.relatedDossiersTitle}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {otherDossiers.map((item) => (
+        <a
+          href={withBase(localizeRoute(routeKeyMap[item.data.translationKey], lang))}
+          class="group border border-rule p-7 bg-paper hover:bg-surface transition-colors block"
+        >
+          <span
+            class:list={[
+              'block font-mono text-[0.68rem] uppercase tracking-[0.16em] mb-3',
+              item.data.isUrgent ? 'text-accent' : 'text-muted',
+            ]}
+          >
+            {item.data.tag}
+          </span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-normal text-ink mb-2 group-hover:underline">
+            {item.data.title}
+          </h3>
+          <p class="text-sm text-muted leading-relaxed">{item.data.subtitle}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</ArticleLayout>

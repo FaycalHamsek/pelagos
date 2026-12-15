@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import SpeciesFactSheet from '../components/SpeciesFactSheet.astro';
+import { UI } from '../data/ui';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  entry: CollectionEntry<'especes'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const lang: Lang = data.lang;
+const t = UI[lang];
+const oppositeLang = getOppositeLang(lang);
+const speciesBase = localizeRoute('species', lang);
+const newsBase = localizeRoute('news', lang);
+
+const { Content } = await render(entry);
+
+const [sameLangSpecies, oppositeSpecies, relatedDispatches] = await Promise.all([
+  getCollection('especes', (e) => e.data.lang === lang && e.data.slug !== data.slug),
+  getCollection(
+    'especes',
+    (e) => e.data.lang === oppositeLang && e.data.translationKey === data.translationKey
+  ),
+  getCollection(
+    'actualites',
+    (a) => a.data.lang === lang && a.data.speciesSlugs.includes(data.slug)
+  ),
+]);
+
+const altEntry = oppositeSpecies[0];
+const alternateUrl = altEntry
+  ? `${localizeRoute('species', oppositeLang)}/${altEntry.data.slug}`
+  : localizeRoute('species', oppositeLang);
+
+const relatedSpecies = sameLangSpecies
+  .sort((a, b) => {
+    const aSame = a.data.habitatCategory === data.habitatCategory ? 0 : 1;
+    const bSame = b.data.habitatCategory === data.habitatCategory ? 0 : 1;
+    return aSame - bSame || a.data.orderIndex - b.data.orderIndex;
+  })
+  .slice(0, 3);
+---
+
+<ArticleLayout
+  lang={lang}
+  title={data.title}
+  description={data.excerpt}
+  alternateUrl={alternateUrl}
+  tag={`${lang === 'fr' ? 'Fiche Espèce' : 'Species Profile'} • ${data.order}`}
+  subtitle={data.excerpt}
+  author={data.author}
+  readingTimeMinutes={data.readingTimeMinutes}
+  heroImage={data.heroImage}
+  heroAlt={data.heroAlt}
+  heroCredit={data.heroCredit}
+  backHref={speciesBase}
+  backLabel={t.backToSpecies}
+>
+  <SpeciesFactSheet
+    slot="meta-top"
+    lang={lang}
+    scientificName={data.scientificName}
+    order={data.order}
+    family={data.family}
+    iucnCode={data.iucnCode}
+    iucnLabel={data.iucnLabel}
+    maxLengthDisplay={data.maxLengthDisplay}
+    maxDepthDisplay={data.maxDepthDisplay}
+    lifespanDisplay={data.lifespanDisplay}
+    diet={data.diet}
+    distribution={data.distribution}
+  />
+
+  <Content />
+
+  {data.inlineImage && (
+    <figure class="editorial-breakout">
+      <div class="overflow-hidden bg-surface">
+        <Image
+          src={data.inlineImage}
+          alt={data.inlineAlt || data.title}
+          widths={[640, 1024]}
+          sizes="(max-width: 1024px) 100vw, 900px"
+          class="w-full h-auto object-cover"
+        />
+      </div>
+      {data.inlineCaption && (
+        <figcaption class="mt-2.5 text-right font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">
+          {data.inlineCaption}
+        </figcaption>
+      )}
+    </figure>
+  )}
+
+  <div slot="after-body" class="space-y-16">
+    <!-- Recent Scientific Dispatches Mentioning This Species -->
+    {relatedDispatches.length > 0 && (
+      <section class="max-w-4xl mx-auto border border-rule bg-surface p-6 sm:p-8">
+        <h2 class="font-mono text-xs uppercase tracking-[0.18em] text-ink mb-5 pb-3 border-b border-rule-light">
+          {t.mentioningSpeciesTitle}
+        </h2>
+        <div class="divide-y divide-rule-light">
+          {relatedDispatches.map((post) => (
+            <a
+              href={withBase(`${newsBase}/${post.data.slug}`)}
+              class="group block py-4 first:pt-0 last:pb-0"
+            >
+              <div class="flex flex-wrap items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-subtle mb-1">
+                <span>{post.data.sourceName}</span>
+                <span>•</span>
+                <span>{post.data.publishedAt}</span>
+              </div>
+              <h3 class="font-serif text-xl text-ink group-hover:underline">
+                {post.data.title}
+              </h3>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Related Species Strip -->
+    <section class="border-t border-rule pt-12">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <h2 class="font-serif text-3xl font-normal text-ink">{t.relatedSpeciesTitle}</h2>
+        <a
+          href={withBase(speciesBase)}
+          class="font-mono text-xs uppercase tracking-[0.16em] text-ink hover:opacity-60"
+        >
+          {t.viewAllStories} →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {relatedSpecies.map((sp) => (
+          <a href={withBase(`${speciesBase}/${sp.data.slug}`)} class="group block">
+            <div class="aspect-[4/3] overflow-hidden bg-surface mb-4">
+              <Image
+                src={sp.data.cardImage}
+                alt={sp.data.cardAlt}
+                widths={[400, 720]}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </div>
+            <span class="block font-mono text-[0.65rem] uppercase tracking-[0.14em] text-subtle mb-1">
+              {sp.data.habitatLabel} • {sp.data.maxLengthDisplay}
+            </span>
+            <h3 class="font-serif text-2xl font-normal text-ink group-hover:underline">
+              {sp.data.title}
+            </h3>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</ArticleLayout>

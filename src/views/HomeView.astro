@@ -1,0 +1,346 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterSection from '../components/NewsletterSection.astro';
+import { getIucnMeta } from '../data/navigation';
+import { UI } from '../data/ui';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const altUrl = localizeRoute('home', getOppositeLang(lang));
+const speciesBase = localizeRoute('species', lang);
+const newsBase = localizeRoute('news', lang);
+const iucnMeta = getIucnMeta(lang);
+
+const [speciesList, dossiersList, actualitesList] = await Promise.all([
+  getCollection('especes', (e) => e.data.lang === lang),
+  getCollection('dossiers', (e) => e.data.lang === lang),
+  getCollection('actualites', (e) => e.data.lang === lang),
+]);
+
+const sortedSpecies = speciesList.sort((a, b) => a.data.orderIndex - b.data.orderIndex);
+const coverSpecies =
+  sortedSpecies.find((s) => s.data.translationKey === 'great-white') ?? sortedSpecies[0];
+const whaleSpecies = sortedSpecies.find((s) => s.data.translationKey === 'whale-shark');
+const hammerSpecies = sortedSpecies.find((s) => s.data.translationKey === 'scalloped-hammerhead');
+const sortedDossiers = dossiersList.sort((a, b) => a.data.orderIndex - b.data.orderIndex);
+const conservationDossier = sortedDossiers.find((d) => d.data.translationKey === 'conservation');
+const sortedNews = actualitesList.sort((a, b) =>
+  b.data.publishedAt.localeCompare(a.data.publishedAt)
+);
+
+const dossierHref = (key: string) => {
+  if (key === 'biology') return withBase(localizeRoute('biology', lang));
+  if (key === 'conservation') return withBase(localizeRoute('conservation', lang));
+  return withBase(localizeRoute('myths', lang));
+};
+
+const previewSpecies = sortedSpecies.slice(0, 4);
+---
+
+<BaseLayout lang={lang} title={`PELAGOS | ${t.siteTagline}`} alternateUrl={altUrl}>
+  <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 space-y-20 sm:space-y-28">
+    <!-- COVER STORY HERO -->
+    {coverSpecies && (
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-5 order-2 lg:order-1">
+          <span class="block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted mb-4">
+            {t.coverTag} • {coverSpecies.data.order}
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl xl:text-[3.75rem] leading-[1.08] font-normal text-ink mb-6">
+            {lang === 'fr'
+              ? 'Le Grand Requin Blanc : Au-delà du Mythe'
+              : 'The Great White Shark: Beyond the Myth'}
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed mb-8">
+            {coverSpecies.data.excerpt}
+          </p>
+          <div class="flex flex-wrap items-center gap-6">
+            <a
+              href={withBase(`${speciesBase}/${coverSpecies.data.slug}`)}
+              class="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 font-mono text-xs uppercase tracking-[0.16em] hover:opacity-80 transition-opacity"
+            >
+              <span>{t.readFullArticle}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <span class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-subtle">
+              {coverSpecies.data.readingTimeMinutes} {t.readingTimeUnit}
+            </span>
+          </div>
+        </div>
+
+        <a
+          href={withBase(`${speciesBase}/${coverSpecies.data.slug}`)}
+          class="lg:col-span-7 order-1 lg:order-2 group block overflow-hidden bg-surface"
+        >
+          <div class="aspect-[4/3] sm:aspect-[16/11] overflow-hidden">
+            <Image
+              src={coverSpecies.data.heroImage}
+              alt={coverSpecies.data.heroAlt}
+              widths={[640, 1024, 1440]}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              loading="eager"
+            />
+          </div>
+        </a>
+      </section>
+    )}
+
+    <!-- EDITOR'S CHOICES (FULLY LINKED) -->
+    <section>
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4 mb-10">
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">
+          {t.editorsChoices}
+        </h2>
+        <a
+          href={withBase(speciesBase)}
+          class="font-mono text-xs uppercase tracking-[0.16em] font-medium text-ink hover:opacity-60 transition-opacity"
+        >
+          {t.viewAllStories} →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        {whaleSpecies && (
+          <article class="group">
+            <a href={withBase(`${speciesBase}/${whaleSpecies.data.slug}`)} class="block">
+              <div class="aspect-[4/5] overflow-hidden bg-surface mb-5">
+                <Image
+                  src={whaleSpecies.data.cardImage}
+                  alt={whaleSpecies.data.cardAlt}
+                  widths={[480, 800]}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
+              <span class="block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted mb-2">
+                {lang === 'fr' ? 'Biologie' : 'Biology'} • {whaleSpecies.data.maxLengthDisplay}
+              </span>
+              <h3 class="font-serif text-2xl font-normal text-ink leading-snug mb-2.5 group-hover:underline">
+                {lang === 'fr'
+                  ? 'Le doux géant des océans profonds'
+                  : 'The Gentle Giant of the Open Ocean'}
+              </h3>
+              <p class="text-sm text-muted leading-relaxed">{whaleSpecies.data.excerpt}</p>
+            </a>
+          </article>
+        )}
+
+        {hammerSpecies && (
+          <article class="group">
+            <a href={withBase(`${speciesBase}/${hammerSpecies.data.slug}`)} class="block">
+              <div class="aspect-[4/5] overflow-hidden bg-surface mb-5">
+                <Image
+                  src={hammerSpecies.data.heroImage}
+                  alt={hammerSpecies.data.heroAlt}
+                  widths={[480, 800]}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
+              <span class="block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent mb-2">
+                {lang === 'fr' ? 'Évolution' : 'Evolution'} • UICN {hammerSpecies.data.iucnCode}
+              </span>
+              <h3 class="font-serif text-2xl font-normal text-ink leading-snug mb-2.5 group-hover:underline">
+                {lang === 'fr'
+                  ? "L'ingénierie sensorielle à son paroxysme"
+                  : 'Sensory Engineering at Its Peak'}
+              </h3>
+              <p class="text-sm text-muted leading-relaxed">{hammerSpecies.data.excerpt}</p>
+            </a>
+          </article>
+        )}
+
+        {conservationDossier && (
+          <article class="group">
+            <a href={dossierHref('conservation')} class="block">
+              <div class="aspect-[4/5] overflow-hidden bg-surface mb-5">
+                <Image
+                  src={conservationDossier.data.heroImage}
+                  alt={conservationDossier.data.heroAlt}
+                  widths={[480, 800]}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
+              <span class="block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent mb-2">
+                {conservationDossier.data.tag}
+              </span>
+              <h3 class="font-serif text-2xl font-normal text-ink leading-snug mb-2.5 group-hover:underline">
+                {conservationDossier.data.title}
+              </h3>
+              <p class="text-sm text-muted leading-relaxed">
+                {conservationDossier.data.subtitle}
+              </p>
+            </a>
+          </article>
+        )}
+      </div>
+    </section>
+
+    <!-- SCIENCE DISPATCHES STRIP (READY FOR DAILY AUTOMATED SCIENCE POSTS) -->
+    <section class="border-y border-rule py-14 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="block font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted mb-2">
+            {t.dispatchesPageTag}
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">
+            {t.scienceDispatches}
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl">
+            {t.scienceDispatchesSubtitle}
+          </p>
+        </div>
+        <a
+          href={withBase(newsBase)}
+          class="font-mono text-xs uppercase tracking-[0.16em] font-medium text-ink hover:opacity-60 transition-opacity shrink-0"
+        >
+          {t.viewAllDispatches} →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-rule-light">
+        {sortedNews.slice(0, 3).map((post, idx) => (
+          <article class:list={['flex flex-col justify-between', idx > 0 ? 'pt-6 md:pt-0 md:pl-8' : '']}>
+            <div>
+              <div class="flex items-center justify-between gap-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-subtle mb-3">
+                <span>{post.data.topicLabel}</span>
+                <span>{post.data.publishedAt}</span>
+              </div>
+              <a href={withBase(`${newsBase}/${post.data.slug}`)} class="group block">
+                <h3 class="font-serif text-2xl font-normal text-ink leading-snug mb-3 group-hover:underline">
+                  {post.data.title}
+                </h3>
+              </a>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                {post.data.summary}
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-4 border-t border-rule-light font-mono text-[0.66rem] uppercase tracking-[0.12em] text-muted">
+              <span class="truncate">{post.data.sourceName}</span>
+              <a
+                href={withBase(`${newsBase}/${post.data.slug}`)}
+                class="text-ink font-medium shrink-0 hover:underline"
+              >
+                {lang === 'fr' ? 'Lire' : 'Read'} →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- SPECIES INDEX PREVIEW + SIZE COMPARATOR CALLOUT -->
+    <section>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-rule pb-5 mb-10">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">
+            {t.speciesPreviewTitle}
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-2 max-w-xl">
+            {t.speciesPreviewSubtitle}
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href={withBase(`${speciesBase}#comparateur`)}
+            class="font-mono text-xs uppercase tracking-[0.14em] border border-ink px-4 py-2.5 text-ink hover:bg-surface transition-colors"
+          >
+            {t.openComparator}
+          </a>
+          <a
+            href={withBase(speciesBase)}
+            class="font-mono text-xs uppercase tracking-[0.14em] bg-ink text-paper px-4 py-2.5 hover:opacity-80 transition-opacity"
+          >
+            {t.exploreIndex} →
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        {previewSpecies.map((sp) => {
+          const urgent = iucnMeta[sp.data.iucnCode].urgent;
+          return (
+            <a
+              href={withBase(`${speciesBase}/${sp.data.slug}`)}
+              class="group block"
+            >
+              <div class="relative aspect-[3/4] overflow-hidden bg-surface mb-4">
+                <Image
+                  src={sp.data.cardImage}
+                  alt={sp.data.cardAlt}
+                  widths={[400, 720]}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                />
+                <span
+                  class:list={[
+                    'absolute top-3 left-3 px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.14em]',
+                    urgent ? 'bg-accent text-paper' : 'bg-ink text-paper',
+                  ]}
+                >
+                  {sp.data.iucnCode}
+                </span>
+              </div>
+              <span class="block font-mono text-[0.65rem] uppercase tracking-[0.14em] text-subtle mb-1">
+                {sp.data.family} • {sp.data.habitatLabel}
+              </span>
+              <h3 class="font-serif text-xl font-normal text-ink group-hover:underline">
+                {sp.data.title}
+              </h3>
+              <p class="text-xs italic text-muted mt-0.5">{sp.data.scientificName}</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- EDITORIAL DOSSIERS STRIP -->
+    <section>
+      <div class="border-b border-rule pb-4 mb-10">
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">
+          {t.dossiersTitle}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {sortedDossiers.map((dossier, idx) => (
+          <a
+            href={dossierHref(dossier.data.translationKey)}
+            class="group border border-rule p-7 flex flex-col justify-between bg-paper hover:bg-surface transition-colors"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-5 font-mono text-[0.68rem] uppercase tracking-[0.16em]">
+                <span class={dossier.data.isUrgent ? 'text-accent font-medium' : 'text-muted'}>
+                  {dossier.data.tag}
+                </span>
+                <span class="text-subtle">0{idx + 1}</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-normal text-ink mb-3 group-hover:underline">
+                {dossier.data.title}
+              </h3>
+              <p class="text-sm text-muted leading-relaxed mb-6">
+                {dossier.data.subtitle}
+              </p>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-[0.16em] text-ink font-medium">
+              {t.readDossier} →
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <NewsletterSection lang={lang} />
+  </div>
+</BaseLayout>

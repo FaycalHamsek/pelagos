@@ -1,4 +1,5 @@
 import { z } from 'zod';
+export { normalizeText, slugify } from './text';
 
 export const actualiteTopicValues = [
   'biologie',
@@ -22,20 +23,6 @@ export type HabitatCategory = (typeof habitatCategoryValues)[number];
 export const iucnCodeValues = ['CR', 'EN', 'VU', 'NT', 'LC'] as const;
 
 export type IucnCode = (typeof iucnCodeValues)[number];
-
-export function normalizeText(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
-
-export function slugify(text: string): string {
-  return normalizeText(text)
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
 
 export const actualiteInputSchema = z.object({
   title: z.string().min(5),

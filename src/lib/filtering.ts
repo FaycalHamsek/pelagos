@@ -1,9 +1,5 @@
-import {
-  normalizeText,
-  type ActualiteTopic,
-  type HabitatCategory,
-  type IucnCode,
-} from './article-schema';
+import { normalizeText } from './text';
+import type { ActualiteTopic, HabitatCategory, IucnCode } from './article-schema';
 
 export interface SpeciesFilterItem {
   slug: string;

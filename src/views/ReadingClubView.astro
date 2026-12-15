@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BOOKS, BOOK_CATEGORIES } from '../data/books';
+import { UI } from '../data/ui';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const altUrl = localizeRoute('readingClub', getOppositeLang(lang));
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.libraryPageTitle}
+  description={t.libraryPageSubtitle}
+  alternateUrl={altUrl}
+>
+  <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
+    <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+      <span class="block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted mb-4">
+        {t.libraryPageTag}
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
+        {t.libraryPageTitle}
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">
+        {t.libraryPageSubtitle}
+      </p>
+    </header>
+
+    <!-- Category Filter Bar -->
+    <div
+      data-book-filters
+      class="border-y border-rule py-4 mb-14 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
+      role="group"
+    >
+      <button
+        type="button"
+        data-book-cat-btn="tous"
+        aria-pressed="true"
+        class="px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] border-b-2 border-ink text-ink font-medium transition-colors cursor-pointer"
+      >
+        {t.filterAll} (09)
+      </button>
+      {BOOK_CATEGORIES.map((cat) => (
+        <button
+          type="button"
+          data-book-cat-btn={cat.key}
+          aria-pressed="false"
+          class="px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] border-b-2 border-transparent text-muted hover:text-ink transition-colors cursor-pointer"
+        >
+          {cat.label[lang]}
+        </button>
+      ))}
+    </div>
+
+    <div class="space-y-16" data-book-sections>
+      {BOOK_CATEGORIES.map((cat) => {
+        const catBooks = BOOKS.filter((b) => b.category === cat.key);
+        return (
+          <section data-book-section={cat.key}>
+            <div class="flex items-end justify-between border-b border-rule pb-4 mb-10">
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">
+                {cat.label[lang]}
+              </h2>
+              <span class="font-mono text-xs text-subtle">0{catBooks.length}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {catBooks.map((book) => (
+                <article class="border border-rule-light hover:border-ink transition-colors p-7 flex flex-col justify-between bg-paper">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-5 font-mono text-[0.68rem] uppercase tracking-[0.16em]">
+                      <span class="text-subtle">{book.author}</span>
+                      <span class="text-ink font-medium">N° {book.catalogNumber}</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-normal text-ink leading-snug mb-4">
+                      {book.title[lang]}
+                    </h3>
+                    <p class="text-sm text-muted leading-relaxed mb-7">
+                      {book.summary[lang]}
+                    </p>
+                  </div>
+
+                  <a
+                    href={book.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="block text-center border border-ink py-3 px-5 font-mono text-xs uppercase tracking-[0.16em] font-medium text-ink hover:bg-ink hover:text-paper transition-colors"
+                  >
+                    {t.bookConsult} ↗
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  function initBookFilters() {
+    const bar = document.querySelector<HTMLElement>('[data-book-filters]');
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-book-section]'));
+    if (!bar || sections.length === 0) return;
+
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-book-cat-btn]'));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.bookCatBtn || 'tous';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('border-ink', active);
+          b.classList.toggle('text-ink', active);
+          b.classList.toggle('font-medium', active);
+          b.classList.toggle('border-transparent', !active);
+          b.classList.toggle('text-muted', !active);
+        });
+
+        sections.forEach((sec) => {
+          const visible = cat === 'tous' || sec.dataset.bookSection === cat;
+          sec.classList.toggle('hidden', !visible);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initBookFilters);
+</script>

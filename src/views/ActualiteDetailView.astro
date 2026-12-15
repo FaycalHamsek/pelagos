@@ -1,0 +1,107 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import StudyCitationBox from '../components/StudyCitationBox.astro';
+import { UI } from '../data/ui';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  entry: CollectionEntry<'actualites'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const lang: Lang = data.lang;
+const t = UI[lang];
+const oppositeLang = getOppositeLang(lang);
+const newsBase = localizeRoute('news', lang);
+
+const { Content } = await render(entry);
+
+const [allSameLangSpecies, oppositeDispatches, otherDispatches] = await Promise.all([
+  getCollection('especes', (e) => e.data.lang === lang),
+  data.translationKey
+    ? getCollection(
+        'actualites',
+        (a) => a.data.lang === oppositeLang && a.data.translationKey === data.translationKey
+      )
+    : Promise.resolve([]),
+  getCollection('actualites', (a) => a.data.lang === lang && a.data.slug !== data.slug),
+]);
+
+const altEntry = oppositeDispatches[0];
+const alternateUrl = altEntry
+  ? `${localizeRoute('news', oppositeLang)}/${altEntry.data.slug}`
+  : localizeRoute('news', oppositeLang);
+
+const linkedSpecies = data.speciesSlugs
+  .map((slug) => allSameLangSpecies.find((s) => s.data.slug === slug))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s))
+  .map((s) => ({ slug: s.data.slug, title: s.data.title }));
+
+const relatedPosts = otherDispatches
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt))
+  .slice(0, 2);
+---
+
+<ArticleLayout
+  lang={lang}
+  title={data.title}
+  description={data.summary}
+  alternateUrl={alternateUrl}
+  tag={`${t.dispatchesPageTag} • ${data.topicLabel}`}
+  subtitle={data.summary}
+  author={data.author}
+  readingTimeMinutes={data.readingTimeMinutes}
+  publishedDate={data.publishedAt}
+  heroImage={data.heroImage}
+  heroImageUrl={data.heroImageUrl}
+  heroAlt={data.heroAlt}
+  heroCredit={data.heroCredit}
+  backHref={newsBase}
+  backLabel={t.backToDispatches}
+>
+  <StudyCitationBox
+    slot="meta-top"
+    lang={lang}
+    originalStudyTitle={data.originalStudyTitle}
+    sourceName={data.sourceName}
+    sourceUrl={data.sourceUrl}
+    studyYear={data.studyYear}
+    pipelineSource={data.pipelineSource}
+    linkedSpecies={linkedSpecies}
+  />
+
+  <Content />
+
+  {relatedPosts.length > 0 && (
+    <section slot="after-body" class="border-t border-rule pt-12">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <h2 class="font-serif text-3xl font-normal text-ink">{t.relatedDispatchesTitle}</h2>
+        <a
+          href={withBase(newsBase)}
+          class="font-mono text-xs uppercase tracking-[0.16em] text-ink hover:opacity-60"
+        >
+          {t.viewAllDispatches} →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {relatedPosts.map((post) => (
+          <a
+            href={withBase(`${newsBase}/${post.data.slug}`)}
+            class="group border border-rule-light hover:border-ink p-6 transition-colors block"
+          >
+            <span class="block font-mono text-[0.65rem] uppercase tracking-[0.14em] text-subtle mb-2">
+              {post.data.topicLabel} • {post.data.publishedAt} • {post.data.sourceName}
+            </span>
+            <h3 class="font-serif text-2xl font-normal text-ink mb-2 group-hover:underline">
+              {post.data.title}
+            </h3>
+            <p class="text-sm text-muted line-clamp-2">{post.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</ArticleLayout>

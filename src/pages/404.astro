@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { UI } from '../data/ui';
+import { localizeRoute } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+const t = UI.fr;
+---
+
+<BaseLayout lang="fr" title={t.notFoundTitle} alternateUrl="/en/">
+  <section class="w-full max-w-2xl mx-auto px-5 sm:px-8 py-24 text-center">
+    <span class="block font-mono text-xs uppercase tracking-[0.2em] text-accent mb-5">
+      {t.notFoundTag}
+    </span>
+    <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink mb-6 leading-tight">
+      {t.notFoundTitle}
+    </h1>
+    <p class="text-base sm:text-lg text-muted mb-10 leading-relaxed">{t.notFoundBody}</p>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a
+        href={withBase(localizeRoute('home', 'fr'))}
+        class="bg-ink text-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.16em]"
+      >
+        {t.backToHome}
+      </a>
+      <a
+        href={withBase(localizeRoute('home', 'en'))}
+        class="border border-ink text-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.16em]"
+      >
+        English Edition (EN)
+      </a>
+    </div>
+  </section>
+</BaseLayout>

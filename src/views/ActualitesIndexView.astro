@@ -1,0 +1,217 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getActualiteTopics } from '../data/navigation';
+import { UI } from '../data/ui';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const altUrl = localizeRoute('news', getOppositeLang(lang));
+const newsBase = localizeRoute('news', lang);
+const topics = getActualiteTopics(lang);
+
+const dispatches = (await getCollection('actualites', (e) => e.data.lang === lang)).sort((a, b) =>
+  b.data.publishedAt.localeCompare(a.data.publishedAt)
+);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.dispatchesPageTitle}
+  description={t.dispatchesPageSubtitle}
+  alternateUrl={altUrl}
+>
+  <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
+    <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <span class="block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted mb-4">
+        {t.dispatchesPageTag}
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
+        {t.dispatchesPageTitle}
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">
+        {t.dispatchesPageSubtitle}
+      </p>
+    </header>
+
+    <!-- Topic & Search Controls -->
+    <div
+      data-dispatches-controls
+      class="border-y border-rule py-5 mb-12 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+    >
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3" role="group">
+        {topics.map((topic, idx) => (
+          <button
+            type="button"
+            data-topic-btn={topic.value}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer',
+              idx === 0
+                ? 'border-ink text-ink font-medium'
+                : 'border-transparent text-muted hover:text-ink',
+            ]}
+          >
+            {topic.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="w-full lg:w-72">
+        <label for="dispatches-search-input" class="sr-only">{t.dispatchesSearchPlaceholder}</label>
+        <input
+          id="dispatches-search-input"
+          type="search"
+          data-dispatches-query
+          placeholder={t.dispatchesSearchPlaceholder}
+          class="w-full border border-rule-light bg-paper px-3.5 py-2 text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-ink"
+        />
+      </div>
+    </div>
+
+    <!-- Reverse-Chronological Editorial Feed -->
+    <div data-dispatches-list class="divide-y divide-rule">
+      {dispatches.map((post) => (
+        <article
+          data-dispatch-card
+          data-slug={post.data.slug}
+          data-title={post.data.title}
+          data-summary={post.data.summary}
+          data-topic={post.data.topic}
+          data-source={post.data.sourceName}
+          class="py-10 first:pt-0 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
+          <div class:list={[post.data.heroImage || post.data.heroImageUrl ? 'lg:col-span-7' : 'lg:col-span-12']}>
+            <div class="flex flex-wrap items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mb-3">
+              <span class="text-ink font-medium">{post.data.topicLabel}</span>
+              <span>•</span>
+              <span>{post.data.publishedAt}</span>
+              <span>•</span>
+              <span>{post.data.sourceName} ({post.data.studyYear})</span>
+            </div>
+
+            <a href={withBase(`${newsBase}/${post.data.slug}`)} class="group block">
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight mb-4 group-hover:underline">
+                {post.data.title}
+              </h2>
+            </a>
+
+            <p class="text-base text-muted leading-relaxed mb-5 max-w-3xl">
+              {post.data.summary}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-5 font-mono text-xs uppercase tracking-[0.14em]">
+              <a
+                href={withBase(`${newsBase}/${post.data.slug}`)}
+                class="text-ink font-medium underline underline-offset-4 hover:opacity-60"
+              >
+                {t.readFullArticle} →
+              </a>
+              <span class="text-subtle">
+                {post.data.readingTimeMinutes} {t.readingTimeUnit}
+              </span>
+            </div>
+          </div>
+
+          {post.data.heroImage ? (
+            <a
+              href={withBase(`${newsBase}/${post.data.slug}`)}
+              class="lg:col-span-5 block overflow-hidden bg-surface aspect-[16/10] group"
+            >
+              <Image
+                src={post.data.heroImage}
+                alt={post.data.heroAlt || post.data.title}
+                widths={[480, 800]}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </a>
+          ) : post.data.heroImageUrl ? (
+            <a
+              href={withBase(`${newsBase}/${post.data.slug}`)}
+              class="lg:col-span-5 block overflow-hidden bg-surface aspect-[16/10] group"
+            >
+              <img
+                src={post.data.heroImageUrl}
+                alt={post.data.heroAlt || post.data.title}
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </a>
+          ) : null}
+        </article>
+      ))}
+    </div>
+
+    <div
+      data-dispatches-empty
+      class="hidden border border-rule-light bg-surface py-14 px-6 text-center my-8"
+    >
+      <p class="font-serif text-2xl text-ink">{t.noDispatchesMatch}</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { filterActualites, type ActualiteFilterItem } from '../lib/filtering';
+  import type { ActualiteTopic } from '../lib/article-schema';
+
+  function initDispatchesFilter() {
+    const controls = document.querySelector<HTMLElement>('[data-dispatches-controls]');
+    const list = document.querySelector<HTMLElement>('[data-dispatches-list]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-dispatches-empty]');
+    if (!controls || !list) return;
+
+    const topicButtons = Array.from(
+      controls.querySelectorAll<HTMLButtonElement>('[data-topic-btn]')
+    );
+    const queryInput = controls.querySelector<HTMLInputElement>('[data-dispatches-query]');
+    const cards = Array.from(list.querySelectorAll<HTMLElement>('[data-dispatch-card]'));
+
+    const items: ActualiteFilterItem[] = cards.map((card) => ({
+      slug: card.dataset.slug || '',
+      title: card.dataset.title || '',
+      summary: card.dataset.summary || '',
+      topic: (card.dataset.topic || 'biologie') as ActualiteTopic,
+      sourceName: card.dataset.source || '',
+    }));
+
+    let activeTopic: ActualiteTopic | 'tous' = 'tous';
+
+    const apply = () => {
+      const visible = new Set(
+        filterActualites(items, activeTopic, queryInput?.value || '').map((i) => i.slug)
+      );
+      for (const card of cards) {
+        card.classList.toggle('hidden', !visible.has(card.dataset.slug || ''));
+      }
+      emptyEl?.classList.toggle('hidden', visible.size > 0);
+    };
+
+    topicButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTopic = (btn.dataset.topicBtn || 'tous') as ActualiteTopic | 'tous';
+        topicButtons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+          b.classList.toggle('border-ink', isCurrent);
+          b.classList.toggle('text-ink', isCurrent);
+          b.classList.toggle('font-medium', isCurrent);
+          b.classList.toggle('border-transparent', !isCurrent);
+          b.classList.toggle('text-muted', !isCurrent);
+        });
+        apply();
+      });
+    });
+
+    queryInput?.addEventListener('input', apply);
+  }
+
+  document.addEventListener('astro:page-load', initDispatchesFilter);
+</script>
