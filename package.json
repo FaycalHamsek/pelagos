@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "ingest": "tsx scripts/ingest-article.ts"
+    "ingest": "tsx scripts/ingest-article.ts",
+    "scrape:daily": "tsx scripts/fetch-daily-science.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
