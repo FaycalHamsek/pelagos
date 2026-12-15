@@ -82,7 +82,7 @@ const sortedByDepth = [...species].sort((a, b) => {
         type="button"
         data-depth-zone-btn={zone.id}
         aria-pressed="false"
-        class="px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] border border-rule-light bg-paper text-muted hover:border-ink hover:text-ink transition-colors cursor-pointer"
+        class="px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] border border-rule-light bg-paper text-muted hover:border-ink hover:text-ink aria-pressed:hover:text-paper transition-colors cursor-pointer"
       >
         {zone.rangeLabel} • {zone.name[lang].split('(')[0].trim()}
       </button>
@@ -226,6 +226,8 @@ const sortedByDepth = [...species].sort((a, b) => {
           b.classList.toggle('bg-paper', !active);
           b.classList.toggle('text-muted', !active);
           b.classList.toggle('border-rule-light', !active);
+          b.classList.toggle('hover:text-ink', !active);
+          b.classList.toggle('hover:border-ink', !active);
         });
 
         zoneCards.forEach((card) => {

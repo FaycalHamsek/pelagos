@@ -213,11 +213,11 @@ const SILHOUETTES: Record<string, string> = {
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       if (active) {
         btn.classList.add('bg-ink', 'text-paper', 'border-ink');
-        btn.classList.remove('bg-paper', 'text-muted', 'border-rule-light');
+        btn.classList.remove('bg-paper', 'text-muted', 'border-rule-light', 'hover:text-ink', 'hover:border-ink');
         row?.classList.remove('hidden');
       } else {
         btn.classList.remove('bg-ink', 'text-paper', 'border-ink');
-        btn.classList.add('bg-paper', 'text-muted', 'border-rule-light');
+        btn.classList.add('bg-paper', 'text-muted', 'border-rule-light', 'hover:text-ink', 'hover:border-ink');
         row?.classList.add('hidden');
       }
     };

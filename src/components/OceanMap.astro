@@ -75,7 +75,7 @@ const copy =
         type="button"
         data-region-btn={region.id}
         aria-pressed="false"
-        class="px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] border border-rule-light bg-surface text-muted hover:border-ink hover:text-ink transition-colors cursor-pointer"
+        class="px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] border border-rule-light bg-surface text-muted hover:border-ink hover:text-ink aria-pressed:hover:text-paper transition-colors cursor-pointer"
       >
         {region.name[lang]}
       </button>
@@ -254,6 +254,8 @@ const copy =
         btn.classList.toggle('bg-surface', !active);
         btn.classList.toggle('text-muted', !active);
         btn.classList.toggle('border-rule-light', !active);
+        btn.classList.toggle('hover:text-ink', !active);
+        btn.classList.toggle('hover:border-ink', !active);
       });
 
       svgRegions.forEach((g) => {
