@@ -52,6 +52,7 @@ jobs:
             git config user.email "bot@pelagos-journal.org"
             git add src/content/actualites
             git commit -m "content: daily science dispatch $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
             git push
           else
             echo "No new science dispatches today."

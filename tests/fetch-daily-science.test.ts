@@ -6,10 +6,14 @@ import { actualiteInputSchema } from '../src/lib/article-schema';
 import { ingestArticleBatch } from '../scripts/ingest-article';
 import {
   buildDeterministicDispatches,
+  buildSummaryFromAbstract,
+  buildTranslatedDispatches,
+  chunkTextForTranslation,
   mapOpenAlexWorkToCandidate,
   parseLimitArg,
   reconstructAbstract,
   sanitizeMarkdownBody,
+  translateTextEnToFr,
 } from '../scripts/fetch-daily-science';
 
 const tempDirs: string[] = [];
@@ -174,5 +178,277 @@ describe('OpenAlex daily science scraper helpers', () => {
     });
     expect(rawAbstract).not.toContain('<b>');
     expect(rawAbstract).not.toContain('<script>');
+  });
+
+  it('rejects engineering false positives such as shark-fin antennas and biomimetic airfoils', () => {
+    const antennaWork = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W333',
+      doi: 'https://doi.org/10.47495/okufbed.1806804',
+      title:
+        'Shark Fin Antenna with a Novel Triangular Prism Shaped Perforated Reflector for Railway Communication Systems',
+      publication_year: 2026,
+      abstract_inverted_index: {
+        In: [0],
+        this: [1],
+        paper: [2],
+        a: [3],
+        shark: [4],
+        fin: [5],
+        antenna: [6],
+        operates: [7],
+        across: [8],
+        '5G': [9],
+        railway: [10],
+        'bands.': [11],
+      },
+    });
+    expect(antennaWork).toBeNull();
+
+    const airfoilWork = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W444',
+      doi: 'https://doi.org/10.1063/5.example',
+      title:
+        'Aerodynamic and aeroacoustic performance of a biomimetic airfoil with a mako shark-inspired flap',
+      publication_year: 2026,
+      abstract_inverted_index: {
+        Wind: [0],
+        tunnel: [1],
+        simulations: [2],
+        of: [3],
+        a: [4],
+        mako: [5],
+        shark: [6],
+        inspired: [7],
+        airfoil: [8],
+        reduce: [9],
+        drag: [10],
+        in: [11],
+        ocean: [12],
+        'turbines.': [13],
+      },
+    });
+    expect(airfoilWork).toBeNull();
+  });
+
+  it('extracts rich OpenAlex metadata (authors, institutions, keywords, open access)', () => {
+    const candidate = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W4416977723',
+      doi: 'https://doi.org/10.1007/s00227-026-04997-1',
+      title:
+        'Effects of shark removal on spatial partitioning among large mesopredators on coral reefs',
+      publication_year: 2026,
+      publication_date: '2026-12-10',
+      open_access: {
+        is_oa: true,
+        oa_url: 'https://doi.org/10.1007/s00227-026-04997-1',
+      },
+      authorships: [
+        {
+          author: { display_name: 'Laura-Marie Dehne' },
+          institutions: [{ display_name: 'The University of Western Australia' }],
+        },
+        {
+          author: { display_name: 'Conrad W. Speed' },
+          institutions: [{ display_name: 'Australian Institute of Marine Science' }],
+        },
+      ],
+      keywords: [
+        { display_name: 'spatial partitioning' },
+        { display_name: 'grey reef shark' },
+      ],
+      primary_location: {
+        source: { display_name: 'Marine Biology' },
+      },
+      abstract_inverted_index: {
+        Coral: [0],
+        reefs: [1],
+        host: [2],
+        large: [3],
+        grey: [4],
+        reef: [5],
+        sharks: [6],
+        and: [7],
+        mesopredators: [8],
+        across: [9],
+        marine: [10],
+        'habitats.': [11],
+      },
+    })!;
+
+    expect(candidate.authors).toEqual(['Laura-Marie Dehne', 'Conrad W. Speed']);
+    expect(candidate.institutions).toEqual([
+      'The University of Western Australia',
+      'Australian Institute of Marine Science',
+    ]);
+    expect(candidate.keywords).toEqual(['spatial partitioning', 'grey reef shark']);
+    expect(candidate.publicationDate).toBe('2026-12-10');
+    expect(candidate.isOpenAccess).toBe(true);
+    expect(candidate.openAccessUrl).toBe('https://doi.org/10.1007/s00227-026-04997-1');
+  });
+
+  it('preserves the full abstract without 340-char truncation and generates an informative summary', () => {
+    const longAbstract =
+      'Coral reefs host high densities of large mesopredators occupying upper trophic levels across tropical marine ecosystems. ' +
+      'Understanding how these species partition space is essential for revealing underlying ecological dynamics and informing targeted conservation strategies. ' +
+      'Researchers deployed acoustic telemetry receivers around remote atolls to track grey reef sharks (Carcharhinus amblyrhynchos) and red bass (Lutjanus bohar) over three consecutive years. ' +
+      'Our findings demonstrate that localized shark removal triggers measurable vertical and horizontal habitat expansion by competing reef fishes. ' +
+      'These results highlight the irreplaceable regulatory role of reef sharks in maintaining balanced coral reef food webs.';
+
+    const words = longAbstract.split(' ');
+    const invertedIndex: Record<string, number[]> = {};
+    words.forEach((w, idx) => {
+      invertedIndex[w] = invertedIndex[w] ? [...invertedIndex[w], idx] : [idx];
+    });
+
+    const candidate = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W555',
+      doi: 'https://doi.org/10.1007/s00227-026-99999-1',
+      title:
+        'Effects of shark removal on spatial partitioning among large mesopredators on coral reefs',
+      publication_year: 2026,
+      publication_date: '2026-12-10',
+      authorships: [
+        {
+          author: { display_name: 'Laura-Marie Dehne' },
+          institutions: [{ display_name: 'The University of Western Australia' }],
+        },
+      ],
+      keywords: [{ display_name: 'spatial partitioning' }, { display_name: 'coral reefs' }],
+      primary_location: { source: { display_name: 'Marine Biology' } },
+      abstract_inverted_index: invertedIndex,
+    })!;
+
+    const [frDispatch, enDispatch] = buildDeterministicDispatches(candidate, '2026-12-17');
+
+    // Full abstract preserved (well past 340 chars, final sentence intact)
+    expect(enDispatch.body).toContain('irreplaceable regulatory role of reef sharks');
+    expect(enDispatch.body.length).toBeGreaterThan(longAbstract.length + 200);
+    // Informative summary derived from the actual abstract, not generic boilerplate
+    expect(enDispatch.summary).toContain('Coral reefs host high densities');
+    expect(enDispatch.summary).not.toMatch(/Newly indexed research from/);
+    // Clean editorial title without clunky prefix
+    expect(enDispatch.title).not.toMatch(/^Science Watch:/);
+    expect(frDispatch.title).not.toMatch(/^Veille scientifique\s*:/);
+    // Structured metadata & editorial pull-quote present
+    expect(enDispatch.body).toContain('Laura-Marie Dehne');
+    expect(enDispatch.body).toContain('The University of Western Australia');
+    expect(enDispatch.body).toContain('\n> ');
+    // Summary never cuts mid-word
+    const summary = buildSummaryFromAbstract(longAbstract, 220);
+    expect(summary.length).toBeLessThanOrEqual(225);
+    expect(summary).not.toMatch(/\w…$/);
+  });
+
+  it('chunks long texts into byte-safe sentence-aligned segments for free translation APIs', () => {
+    const sentences = Array.from(
+      { length: 8 },
+      (_, i) =>
+        `Sentence number ${i + 1} describes pelagic shark migration corridors across deep ocean basins in detail.`
+    ).join(' ');
+
+    const chunks = chunkTextForTranslation(sentences, 420);
+    expect(chunks.length).toBeGreaterThanOrEqual(2);
+    for (const chunk of chunks) {
+      expect(Buffer.byteLength(chunk, 'utf-8')).toBeLessThanOrEqual(420);
+    }
+    expect(chunks.join(' ')).toBe(sentences);
+  });
+
+  it('translates English text to French via fetch, sanitizes HTML entities/tags, and falls back on errors', async () => {
+    const mockFetch: typeof fetch = async (input) => {
+      const url = new URL(String(input));
+      const q = url.searchParams.get('q') || '';
+      if (q.includes('FAIL_ME')) {
+        return new Response('rate limited', { status: 429 });
+      }
+      return new Response(
+        JSON.stringify({
+          responseStatus: 200,
+          quotaFinished: false,
+          responseData: {
+            translatedText: `<b>Traduit</b> &amp; validé : ${q}`,
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    };
+
+    const ok = await translateTextEnToFr('Whale sharks migrate across oceans.', {
+      fetchImpl: mockFetch,
+    });
+    expect(ok.ok).toBe(true);
+    expect(ok.translated).toBe('Traduit & validé : Whale sharks migrate across oceans.');
+    expect(ok.translated).not.toContain('<b>');
+
+    const fallback = await translateTextEnToFr('FAIL_ME shark study', {
+      fetchImpl: mockFetch,
+    });
+    expect(fallback.ok).toBe(false);
+    expect(fallback.translated).toBe('FAIL_ME shark study');
+  });
+
+  it('builds genuinely French-translated FR dispatches paired with EN dispatches', async () => {
+    const longAbstract =
+      'Whale sharks experience diverse injuries across tropical reefs. ' +
+      'Researchers documented the first confirmed billfish impalement in the Maldives. ' +
+      'These findings shed new light on interspecific marine interactions and conservation monitoring.';
+
+    const words = longAbstract.split(' ');
+    const invertedIndex: Record<string, number[]> = {};
+    words.forEach((w, idx) => {
+      invertedIndex[w] = invertedIndex[w] ? [...invertedIndex[w], idx] : [idx];
+    });
+
+    const candidate = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W777',
+      doi: 'https://doi.org/10.21411/cbm.a.a1ec3ae5',
+      title: 'First documented case of a whale shark impaled by a billfish in the Maldives',
+      publication_year: 2026,
+      primary_location: { source: { display_name: 'Cahiers de biologie marine' } },
+      keywords: [{ display_name: 'whale shark' }, { display_name: 'billfish interaction' }],
+      abstract_inverted_index: invertedIndex,
+    })!;
+
+    const fakeTranslate = async (text: string) => ({
+      ok: true,
+      translated: text
+        .replace(
+          'First documented case of a whale shark impaled by a billfish in the Maldives',
+          "Premier cas documenté d'un requin-baleine empalé par un poisson-épée aux Maldives"
+        )
+        .replace(
+          'Whale sharks experience diverse injuries across tropical reefs.',
+          'Les requins-baleines subissent diverses blessures dans les récifs tropicaux.'
+        )
+        .replace(
+          'Researchers documented the first confirmed billfish impalement in the Maldives.',
+          "Les chercheurs ont documenté le premier cas confirmé d'empalement par un poisson-épée aux Maldives."
+        )
+        .replace(
+          'These findings shed new light on interspecific marine interactions and conservation monitoring.',
+          'Ces résultats apportent un éclairage nouveau sur les interactions marines interspécifiques et le suivi de la conservation.'
+        )
+        .replace('whale shark', 'requin-baleine')
+        .replace('billfish interaction', 'interaction avec un poisson-épée'),
+    });
+
+    const [frDispatch, enDispatch] = await buildTranslatedDispatches(
+      candidate,
+      '2026-12-17',
+      fakeTranslate
+    );
+
+    expect(frDispatch.title).toBe(
+      "Premier cas documenté d'un requin-baleine empalé par un poisson-épée aux Maldives"
+    );
+    expect(frDispatch.summary).toContain('Les requins-baleines subissent diverses blessures');
+    expect(frDispatch.body).toContain(
+      "Les chercheurs ont documenté le premier cas confirmé d'empalement"
+    );
+    expect(frDispatch.body).toContain('interactions marines interspécifiques');
+    expect(frDispatch.body).toContain('interaction avec un poisson-épée');
+    expect(frDispatch.originalStudyTitle).toBe(candidate.originalStudyTitle);
+    expect(frDispatch.translationKey).toBe(enDispatch.translationKey);
+    expect(enDispatch.title).toBe(candidate.originalStudyTitle);
   });
 });
