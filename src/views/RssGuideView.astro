@@ -1,0 +1,308 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const altUrl = localizeRoute('rssPage', getOppositeLang(lang));
+const newsBase = localizeRoute('news', lang);
+
+const rawSiteUrl =
+  import.meta.env.SITE_URL || process.env.SITE_URL || 'https://pelagos-mag.vercel.app';
+const siteUrl = rawSiteUrl.replace(/\/+$/, '');
+
+const frFeedHref = withBase(localizeRoute('rss', 'fr'));
+const enFeedHref = withBase(localizeRoute('rss', 'en'));
+const frFeedFullUrl = `${siteUrl}${frFeedHref}`;
+const enFeedFullUrl = `${siteUrl}${enFeedHref}`;
+
+const [frDispatches, enDispatches] = await Promise.all([
+  getCollection('actualites', (e) => e.data.lang === 'fr'),
+  getCollection('actualites', (e) => e.data.lang === 'en'),
+]);
+
+const currentDispatches = (lang === 'fr' ? frDispatches : enDispatches).sort((a, b) =>
+  b.data.publishedAt.localeCompare(a.data.publishedAt)
+);
+
+const copy =
+  lang === 'fr'
+    ? {
+        tag: 'Syndication & Veille Quotidienne',
+        title: 'Flux RSS PELAGOS',
+        subtitle:
+          'Suivez automatiquement nos chroniques scientifiques quotidiennes sur les requins sans algorithme ni publicité, directement dans votre lecteur RSS favori.',
+        copyLabel: "Copier l'URL",
+        copiedLabel: 'Copié ✓',
+        openXmlLabel: 'Ouvrir le flux XML',
+        frEditionTitle: 'Édition Française (FR)',
+        frEditionDesc:
+          'Toutes les études scientifiques récentes traduites et vulgarisées en français.',
+        enEditionTitle: 'Édition Anglaise (EN)',
+        enEditionDesc:
+          'All recent peer-reviewed shark science dispatches in English.',
+        howToTitle: "Comment s'abonner en 30 secondes",
+        steps: [
+          {
+            num: '01',
+            title: 'Choisissez un lecteur RSS',
+            body: 'Utilisez une application gratuite comme Feedly, NetNewsWire (Mac/iOS), Inoreader, Reeder ou Thunderbird.',
+          },
+          {
+            num: '02',
+            title: "Copiez l'adresse du flux",
+            body: "Cliquez sur « Copier l'URL » ci-dessus pour l'édition française, anglaise, ou les deux.",
+          },
+          {
+            num: '03',
+            title: 'Collez et lisez chaque matin',
+            body: "Dès qu'une nouvelle publication marine est indexée et résumée par PELAGOS, elle apparaît dans votre fil.",
+          },
+        ],
+        previewTitle: 'Contenu actuel du flux',
+        previewCount: `${currentDispatches.length} chroniques incluses`,
+        readArticle: "Lire l'article",
+        allNews: 'Voir toutes les chroniques',
+      }
+    : {
+        tag: 'Daily Science Syndication',
+        title: 'PELAGOS RSS Feeds',
+        subtitle:
+          'Follow our daily popularized shark science dispatches automatically—algorithm-free and ad-free—right inside your favorite RSS reader.',
+        copyLabel: 'Copy feed URL',
+        copiedLabel: 'Copied ✓',
+        openXmlLabel: 'Open XML feed',
+        frEditionTitle: 'French Edition (FR)',
+        frEditionDesc:
+          'All recent peer-reviewed shark studies translated and popularized in French.',
+        enEditionTitle: 'English Edition (EN)',
+        enEditionDesc:
+          'All recent peer-reviewed shark science dispatches published in English.',
+        howToTitle: 'How to subscribe in 30 seconds',
+        steps: [
+          {
+            num: '01',
+            title: 'Pick an RSS reader',
+            body: 'Use any free reader such as Feedly, NetNewsWire (Mac/iOS), Inoreader, Reeder, or Thunderbird.',
+          },
+          {
+            num: '02',
+            title: 'Copy the feed address',
+            body: 'Click "Copy feed URL" above for the English edition, French edition, or both.',
+          },
+          {
+            num: '03',
+            title: 'Read every new study automatically',
+            body: 'As soon as PELAGOS indexes and publishes a new marine science dispatch, it arrives in your feed.',
+          },
+        ],
+        previewTitle: 'Live feed preview',
+        previewCount: `${currentDispatches.length} dispatches included`,
+        readArticle: 'Read dispatch',
+        allNews: 'Browse all dispatches',
+      };
+
+const feeds =
+  lang === 'fr'
+    ? [
+        {
+          badge: 'FR • PRINCIPAL',
+          title: copy.frEditionTitle,
+          desc: copy.frEditionDesc,
+          url: frFeedFullUrl,
+          href: frFeedHref,
+          count: frDispatches.length,
+          primary: true,
+        },
+        {
+          badge: 'EN • INTERNATIONAL',
+          title: copy.enEditionTitle,
+          desc: copy.enEditionDesc,
+          url: enFeedFullUrl,
+          href: enFeedHref,
+          count: enDispatches.length,
+          primary: false,
+        },
+      ]
+    : [
+        {
+          badge: 'EN • PRIMARY',
+          title: copy.enEditionTitle,
+          desc: copy.enEditionDesc,
+          url: enFeedFullUrl,
+          href: enFeedHref,
+          count: enDispatches.length,
+          primary: true,
+        },
+        {
+          badge: 'FR • ÉDITION FRANÇAISE',
+          title: copy.frEditionTitle,
+          desc: copy.frEditionDesc,
+          url: frFeedFullUrl,
+          href: frFeedHref,
+          count: frDispatches.length,
+          primary: false,
+        },
+      ];
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.subtitle}
+  alternateUrl={altUrl}
+>
+  <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
+    <!-- Header -->
+    <header class="text-center max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
+        <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>{copy.tag}</span>
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
+        {copy.title}
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">
+        {copy.subtitle}
+      </p>
+    </header>
+
+    <!-- Feed Subscription Cards -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      {feeds.map((feed) => (
+        <div
+          class:list={[
+            'border p-7 sm:p-8 flex flex-col justify-between bg-surface',
+            feed.primary ? 'border-rule border-t-4 border-t-accent' : 'border-rule-light',
+          ]}
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4 font-mono text-[0.68rem] uppercase tracking-[0.16em]">
+              <span class={feed.primary ? 'text-accent font-medium' : 'text-muted'}>
+                {feed.badge}
+              </span>
+              <span class="text-subtle">{feed.count} articles</span>
+            </div>
+            <h2 class="font-serif text-3xl font-normal text-ink mb-2">{feed.title}</h2>
+            <p class="text-sm text-muted leading-relaxed mb-6">{feed.desc}</p>
+
+            <div class="bg-paper border border-rule-light px-4 py-3 font-mono text-xs text-ink break-all mb-5">
+              {feed.url}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-rss-copy={feed.url}
+              data-label-default={copy.copyLabel}
+              data-label-copied={copy.copiedLabel}
+              class="bg-accent-strong text-white px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] font-medium hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              {copy.copyLabel}
+            </button>
+            <a
+              href={feed.href}
+              data-astro-reload
+              class="border border-ink text-ink px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] hover:border-accent hover:text-accent transition-colors"
+            >
+              {copy.openXmlLabel} ↗
+            </a>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <!-- 3-Step Subscription Guide -->
+    <section class="border-y border-rule py-12">
+      <h2 class="font-serif text-3xl font-normal text-ink mb-8">{copy.howToTitle}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {copy.steps.map((step) => (
+          <div class="border-t border-rule-light pt-5">
+            <span class="block font-mono text-xs uppercase tracking-[0.18em] text-accent font-medium mb-3">
+              {step.num}
+            </span>
+            <h3 class="font-serif text-2xl font-normal text-ink mb-2">{step.title}</h3>
+            <p class="text-sm text-muted leading-relaxed">{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Live Chronological Feed Preview -->
+    <section>
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4 mb-8">
+        <div>
+          <span class="block font-mono text-[0.7rem] uppercase tracking-[0.18em] text-accent font-medium mb-1">
+            {copy.previewCount}
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">{copy.previewTitle}</h2>
+        </div>
+        <a
+          href={withBase(newsBase)}
+          class="font-mono text-xs uppercase tracking-[0.16em] text-ink hover:text-accent transition-colors"
+        >
+          {copy.allNews} →
+        </a>
+      </div>
+
+      <div class="divide-y divide-rule-light">
+        {currentDispatches.map((post) => (
+          <article class="py-7 first:pt-0">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mb-2">
+              <span class="text-accent font-medium">{post.data.topicLabel}</span>
+              <span>•</span>
+              <span>{post.data.publishedAt}</span>
+              <span>•</span>
+              <span>{post.data.sourceName} ({post.data.studyYear})</span>
+            </div>
+            <a href={withBase(`${newsBase}/${post.data.slug}`)} class="group block">
+              <h3 class="font-serif text-2xl sm:text-3xl font-normal text-ink leading-snug mb-2 group-hover:underline">
+                {post.data.title}
+              </h3>
+            </a>
+            <p class="text-sm sm:text-base text-muted leading-relaxed mb-3 max-w-3xl">
+              {post.data.summary}
+            </p>
+            <a
+              href={withBase(`${newsBase}/${post.data.slug}`)}
+              class="font-mono text-xs uppercase tracking-[0.14em] text-accent font-medium hover:underline"
+            >
+              {copy.readArticle} →
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  function initRssCopyButtons() {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-rss-copy]'));
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const url = btn.dataset.rssCopy || '';
+        const defaultLabel = btn.dataset.labelDefault || 'Copy';
+        const copiedLabel = btn.dataset.labelCopied || 'Copied';
+        if (!url) return;
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = copiedLabel;
+          window.setTimeout(() => {
+            btn.textContent = defaultLabel;
+          }, 2200);
+        } catch {
+          window.prompt(defaultLabel, url);
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initRssCopyButtons);
+</script>

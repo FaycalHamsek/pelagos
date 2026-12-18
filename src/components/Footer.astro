@@ -14,7 +14,7 @@ const t = UI[lang];
 ---
 
 <footer class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 mt-20">
-  <div class="border-t border-rule py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
+  <div class="border-t-2 border-rule py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
     {columns.map((col, idx) => (
       <div>
         <h2
@@ -25,7 +25,13 @@ const t = UI[lang];
               : 'font-serif text-xl font-normal',
           ]}
         >
-          {col.heading}
+          {idx === 0 ? (
+            <>
+              {col.heading}<span class="text-accent">.</span>
+            </>
+          ) : (
+            col.heading
+          )}
         </h2>
         {col.description && (
           <p class="text-muted leading-relaxed text-[0.9rem] max-w-[28ch]">{col.description}</p>
@@ -38,7 +44,8 @@ const t = UI[lang];
                   href={link.external ? link.href : withBase(link.href)}
                   target={link.external ? '_blank' : undefined}
                   rel={link.external ? 'noopener noreferrer' : undefined}
-                  class="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5"
+                  data-astro-reload={link.href.endsWith('.xml') ? '' : undefined}
+                  class="text-muted hover:text-accent transition-colors inline-flex items-center gap-1.5"
                 >
                   <span>{link.label}</span>
                   {link.external && <span class="text-xs font-mono" aria-hidden="true">↗</span>}

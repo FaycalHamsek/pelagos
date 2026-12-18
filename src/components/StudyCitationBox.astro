@@ -34,13 +34,13 @@ const speciesBase = localizeRoute('species', lang);
 
 <aside
   aria-label={t.studyBoxTitle}
-  class="max-w-3xl mx-auto mb-14 bg-surface border border-rule p-6 sm:p-8"
+  class="max-w-3xl mx-auto mb-14 bg-surface border border-rule border-l-4 border-l-accent p-6 sm:p-8"
 >
   <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-rule-light">
     <span class="font-mono text-xs uppercase tracking-[0.18em] font-medium text-ink">
       {t.studyBoxTitle}
     </span>
-    <span class="font-mono text-[0.65rem] uppercase tracking-[0.14em] px-2.5 py-0.5 border border-ink text-ink">
+    <span class="font-mono text-[0.65rem] uppercase tracking-[0.14em] px-2.5 py-0.5 border border-accent text-accent font-medium">
       {pipelineSource === 'automated' ? t.studyPipelineAutomated : t.studyPipelineEditorial}
     </span>
   </div>
@@ -66,7 +66,7 @@ const speciesBase = localizeRoute('species', lang);
       href={sourceUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex items-center gap-1.5 bg-ink text-paper px-4 py-2 uppercase tracking-[0.14em] hover:opacity-80 transition-opacity"
+      class="inline-flex items-center gap-1.5 bg-accent-strong text-white px-4 py-2 uppercase tracking-[0.14em] hover:opacity-90 transition-opacity"
     >
       <span>{t.studyReadOriginal}</span>
       <span aria-hidden="true">↗</span>

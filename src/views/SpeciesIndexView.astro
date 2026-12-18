@@ -43,7 +43,7 @@ const comparatorItems = speciesList.map((s) => ({
   <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
     <!-- Page Header -->
     <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-      <span class="inline-block font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted mb-4">
+      <span class="inline-block font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
         {speciesList.length} {t.speciesCountUnit}
       </span>
       <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
@@ -69,8 +69,8 @@ const comparatorItems = speciesList.map((s) => ({
             class:list={[
               'px-3.5 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer',
               idx === 0
-                ? 'border-ink text-ink font-medium'
-                : 'border-transparent text-muted hover:text-ink',
+                ? 'border-accent text-ink font-medium'
+                : 'border-transparent text-muted hover:text-accent',
             ]}
           >
             {f.label}
@@ -267,7 +267,7 @@ const comparatorItems = speciesList.map((s) => ({
         habitatButtons.forEach((b) => {
           const isCurrent = b === btn;
           b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
-          b.classList.toggle('border-ink', isCurrent);
+          b.classList.toggle('border-accent', isCurrent);
           b.classList.toggle('text-ink', isCurrent);
           b.classList.toggle('font-medium', isCurrent);
           b.classList.toggle('border-transparent', !isCurrent);

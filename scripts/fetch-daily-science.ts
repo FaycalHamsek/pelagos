@@ -477,6 +477,84 @@ export function chunkTextForTranslation(
   return chunks;
 }
 
+async function translateChunkWithGoogleGtx(
+  chunk: string,
+  fetchImpl: typeof fetch
+): Promise<string | null> {
+  try {
+    const url =
+      'https://translate.googleapis.com/translate_a/single?' +
+      new URLSearchParams({
+        client: 'gtx',
+        sl: 'en',
+        tl: 'fr',
+        dt: 't',
+        q: chunk,
+      });
+
+    const res = await fetchImpl(url, {
+      headers: { 'User-Agent': 'PELAGOS-ScienceWatch/2.0 (mailto:contact@pelagos-journal.org)' },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as unknown;
+    if (!Array.isArray(data) || !Array.isArray(data[0])) return null;
+
+    const parts: string[] = [];
+    for (const seg of data[0] as unknown[]) {
+      if (Array.isArray(seg) && typeof seg[0] === 'string') {
+        parts.push(seg[0]);
+      }
+    }
+    const joined = sanitizePlainText(parts.join(''));
+    return joined.length > 0 ? joined : null;
+  } catch {
+    return null;
+  }
+}
+
+async function translateChunkWithMyMemory(
+  chunk: string,
+  email: string,
+  fetchImpl: typeof fetch
+): Promise<string | null> {
+  try {
+    const url =
+      'https://api.mymemory.translated.net/get?' +
+      new URLSearchParams({
+        q: chunk,
+        langpair: 'en|fr',
+        de: email,
+      });
+
+    const res = await fetchImpl(url, {
+      headers: { 'User-Agent': 'PELAGOS-ScienceWatch/2.0 (mailto:contact@pelagos-journal.org)' },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as {
+      responseStatus?: number | string;
+      quotaFinished?: boolean;
+      responseData?: { translatedText?: string | null } | null;
+    };
+
+    const status = Number(data.responseStatus);
+    const rawTranslated = data.responseData?.translatedText || '';
+    const isValid =
+      status === 200 &&
+      !data.quotaFinished &&
+      rawTranslated.trim().length > 0 &&
+      !/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(rawTranslated);
+
+    return isValid ? sanitizePlainText(rawTranslated) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function translateTextEnToFr(
   text: string,
   options?: { fetchImpl?: typeof fetch; email?: string; maxBytes?: number }
@@ -492,48 +570,13 @@ export async function translateTextEnToFr(
   let allOk = true;
 
   for (const chunk of chunks) {
-    try {
-      const url =
-        'https://api.mymemory.translated.net/get?' +
-        new URLSearchParams({
-          q: chunk,
-          langpair: 'en|fr',
-          de: email,
-        });
+    const translated =
+      (await translateChunkWithMyMemory(chunk, email, fetchImpl)) ??
+      (await translateChunkWithGoogleGtx(chunk, fetchImpl));
 
-      const res = await fetchImpl(url, {
-        headers: { 'User-Agent': 'PELAGOS-ScienceWatch/2.0 (mailto:contact@pelagos-journal.org)' },
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      });
-
-      if (!res.ok) {
-        allOk = false;
-        translatedChunks.push(chunk);
-        continue;
-      }
-
-      const data = (await res.json()) as {
-        responseStatus?: number | string;
-        quotaFinished?: boolean;
-        responseData?: { translatedText?: string | null } | null;
-      };
-
-      const status = Number(data.responseStatus);
-      const rawTranslated = data.responseData?.translatedText || '';
-      const isValid =
-        status === 200 &&
-        !data.quotaFinished &&
-        rawTranslated.trim().length > 0 &&
-        !/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(rawTranslated);
-
-      if (!isValid) {
-        allOk = false;
-        translatedChunks.push(chunk);
-        continue;
-      }
-
-      translatedChunks.push(sanitizePlainText(rawTranslated));
-    } catch {
+    if (translated) {
+      translatedChunks.push(translated);
+    } else {
       allOk = false;
       translatedChunks.push(chunk);
     }

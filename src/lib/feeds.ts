@@ -34,6 +34,7 @@ export interface RssFeedConfig {
   siteUrl: string;
   feedPath: string;
   lang: Lang;
+  stylesheetPath?: string;
   items: RssFeedItem[];
 }
 
@@ -45,6 +46,7 @@ function toRfc822(dateStr: string): string {
 export function buildRssXml(config: RssFeedConfig): string {
   const base = assertHttpUrl(config.siteUrl, 'siteUrl').replace(/\/+$/, '');
   const selfUrl = `${base}${config.feedPath.startsWith('/') ? config.feedPath : `/${config.feedPath}`}`;
+  const stylesheetHref = config.stylesheetPath ?? '/rss-style.xsl';
 
   const itemXml = config.items
     .map((item) => {
@@ -61,6 +63,7 @@ export function buildRssXml(config: RssFeedConfig): string {
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="${escapeXml(stylesheetHref)}"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(config.title)}</title>

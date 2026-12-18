@@ -29,7 +29,7 @@ const formatFilters: Array<{ value: VideoFormat | 'tous'; label: string }> = [
 >
   <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
     <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-      <span class="block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted mb-4">
+      <span class="block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
         {t.podcastPageTag}
       </span>
       <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
@@ -54,8 +54,8 @@ const formatFilters: Array<{ value: VideoFormat | 'tous'; label: string }> = [
           class:list={[
             'px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer',
             idx === 0
-              ? 'border-ink text-ink font-medium'
-              : 'border-transparent text-muted hover:text-ink',
+              ? 'border-accent text-ink font-medium'
+              : 'border-transparent text-muted hover:text-accent',
           ]}
         >
           {f.label}
@@ -126,7 +126,7 @@ const formatFilters: Array<{ value: VideoFormat | 'tous'; label: string }> = [
         buttons.forEach((b) => {
           const active = b === btn;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('border-ink', active);
+          b.classList.toggle('border-accent', active);
           b.classList.toggle('text-ink', active);
           b.classList.toggle('font-medium', active);
           b.classList.toggle('border-transparent', !active);

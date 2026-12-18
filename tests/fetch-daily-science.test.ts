@@ -387,6 +387,57 @@ describe('OpenAlex daily science scraper helpers', () => {
     expect(fallback.translated).toBe('FAIL_ME shark study');
   });
 
+  it('falls back to secondary translation provider when primary provider returns 429 or quotaFinished', async () => {
+    const mockFetch: typeof fetch = async (input) => {
+      const urlStr = String(input);
+      if (urlStr.includes('translate.googleapis.com')) {
+        return new Response('rate limited', { status: 429 });
+      }
+      if (urlStr.includes('api.mymemory.translated.net')) {
+        return new Response(
+          JSON.stringify({
+            responseStatus: 200,
+            quotaFinished: false,
+            responseData: {
+              translatedText: 'Une interdiction impossible à vérifier',
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response('not found', { status: 404 });
+    };
+
+    const res = await translateTextEnToFr('A Prohibition That Cannot Be Verified', {
+      fetchImpl: mockFetch,
+    });
+    expect(res.ok).toBe(true);
+    expect(res.translated).toBe('Une interdiction impossible à vérifier');
+
+    const reverseFetch: typeof fetch = async (input) => {
+      const urlStr = String(input);
+      if (urlStr.includes('api.mymemory.translated.net')) {
+        return new Response(JSON.stringify({ responseStatus: 200, quotaFinished: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      if (urlStr.includes('translate.googleapis.com')) {
+        return new Response(
+          JSON.stringify([[['Requins des récifs coralliens', 'Coral reef sharks']]]),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response('not found', { status: 404 });
+    };
+
+    const res2 = await translateTextEnToFr('Coral reef sharks', {
+      fetchImpl: reverseFetch,
+    });
+    expect(res2.ok).toBe(true);
+    expect(res2.translated).toBe('Requins des récifs coralliens');
+  });
+
   it('builds genuinely French-translated FR dispatches paired with EN dispatches', async () => {
     const longAbstract =
       'Whale sharks experience diverse injuries across tropical reefs. ' +

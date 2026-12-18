@@ -10,6 +10,7 @@
   --color-rule: var(--pelagos-rule);
   --color-rule-light: var(--pelagos-rule-light);
   --color-accent: var(--pelagos-accent);
+  --color-accent-strong: #c82820;
 
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-display: "Syne", "Arial Black", sans-serif;
@@ -60,8 +61,8 @@
   }
 
   ::selection {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--color-accent-strong);
+    color: #ffffff;
   }
 }
 
@@ -86,7 +87,7 @@
   padding-right: 0.65rem;
   padding-top: 0.25rem;
   font-weight: 500;
-  color: var(--color-ink);
+  color: var(--color-accent);
 }
 
 .editorial-prose h2 {
@@ -129,8 +130,8 @@
   color: var(--color-ink);
   margin: 3.25rem 0;
   padding: 2rem 1.25rem;
-  border-top: 1px solid var(--color-rule);
-  border-bottom: 1px solid var(--color-rule);
+  border-top: 2px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-rule-light);
 }
 
 .editorial-prose blockquote p {
@@ -166,6 +167,10 @@
 
 .editorial-prose li {
   margin-bottom: 0.6rem;
+}
+
+.editorial-prose li::marker {
+  color: var(--color-accent);
 }
 
 .editorial-prose .myth-label {

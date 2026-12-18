@@ -44,6 +44,7 @@ describe('buildRssXml', () => {
     });
 
     expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
+    expect(xml).toContain('<?xml-stylesheet type="text/xsl" href="/rss-style.xsl"?>');
     expect(xml).toContain('<rss version="2.0"');
     expect(xml).toContain('<language>fr</language>');
     expect(xml).toContain('<title>ADN &amp; Longévité &lt;400 ans&gt;</title>');

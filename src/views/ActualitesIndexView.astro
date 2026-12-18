@@ -30,8 +30,9 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
 >
   <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
     <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-      <span class="block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted mb-4">
-        {t.dispatchesPageTag}
+      <span class="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
+        <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>{t.dispatchesPageTag}</span>
       </span>
       <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
         {t.dispatchesPageTitle}
@@ -55,8 +56,8 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
             class:list={[
               'px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer',
               idx === 0
-                ? 'border-ink text-ink font-medium'
-                : 'border-transparent text-muted hover:text-ink',
+                ? 'border-accent text-ink font-medium'
+                : 'border-transparent text-muted hover:text-accent',
             ]}
           >
             {topic.label}
@@ -91,7 +92,7 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
         >
           <div class:list={[post.data.heroImage || post.data.heroImageUrl ? 'lg:col-span-7' : 'lg:col-span-12']}>
             <div class="flex flex-wrap items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mb-3">
-              <span class="text-ink font-medium">{post.data.topicLabel}</span>
+              <span class="text-accent font-medium">{post.data.topicLabel}</span>
               <span>•</span>
               <span>{post.data.publishedAt}</span>
               <span>•</span>
@@ -111,7 +112,7 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
             <div class="flex flex-wrap items-center gap-5 font-mono text-xs uppercase tracking-[0.14em]">
               <a
                 href={withBase(`${newsBase}/${post.data.slug}`)}
-                class="text-ink font-medium underline underline-offset-4 hover:opacity-60"
+                class="text-accent font-medium underline underline-offset-4 hover:opacity-75"
               >
                 {t.readFullArticle} →
               </a>
@@ -202,7 +203,7 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
         topicButtons.forEach((b) => {
           const isCurrent = b === btn;
           b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
-          b.classList.toggle('border-ink', isCurrent);
+          b.classList.toggle('border-accent', isCurrent);
           b.classList.toggle('text-ink', isCurrent);
           b.classList.toggle('font-medium', isCurrent);
           b.classList.toggle('border-transparent', !isCurrent);

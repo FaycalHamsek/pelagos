@@ -54,7 +54,7 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
           { label: 'Ocean Atlas & Depths', href: localizeRoute('atlas', 'en') },
           { label: 'Size Comparator', href: `${localizeRoute('species', 'en')}#comparateur` },
           { label: 'Science Dispatches', href: localizeRoute('news', 'en') },
-          { label: 'RSS Feed', href: localizeRoute('rss', 'en') },
+          { label: 'RSS Feed', href: localizeRoute('rssPage', 'en') },
         ],
       },
       {
@@ -102,7 +102,7 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
         { label: 'Atlas & Profondeurs', href: localizeRoute('atlas', 'fr') },
         { label: 'Comparateur de Tailles', href: `${localizeRoute('species', 'fr')}#comparateur` },
         { label: 'Chroniques Scientifiques', href: localizeRoute('news', 'fr') },
-        { label: 'Flux RSS', href: localizeRoute('rss', 'fr') },
+        { label: 'Flux RSS', href: localizeRoute('rssPage', 'fr') },
       ],
     },
     {

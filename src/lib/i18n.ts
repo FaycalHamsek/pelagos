@@ -11,7 +11,8 @@ export type RouteKey =
   | 'podcast'
   | 'readingClub'
   | 'searchIndex'
-  | 'rss';
+  | 'rss'
+  | 'rssPage';
 
 export const ROUTE_PAIRS: Record<RouteKey, Record<Lang, string>> = {
   home: { fr: '/', en: '/en/' },
@@ -25,6 +26,7 @@ export const ROUTE_PAIRS: Record<RouteKey, Record<Lang, string>> = {
   readingClub: { fr: '/club-de-lecture', en: '/en/reading-club' },
   searchIndex: { fr: '/search.json', en: '/en/search.json' },
   rss: { fr: '/rss.xml', en: '/en/rss.xml' },
+  rssPage: { fr: '/flux-rss', en: '/en/rss-feed' },
 };
 
 export function getOppositeLang(lang: Lang): Lang {

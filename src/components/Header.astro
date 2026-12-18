@@ -20,8 +20,14 @@ const altHref = withBase(alternateUrl);
 <header class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 pt-4 sm:pt-6">
   <!-- Editorial Top Utility Bar -->
   <div class="flex items-center justify-between gap-3 pb-4 border-b border-rule-light text-[0.7rem] font-mono uppercase tracking-[0.14em] text-muted">
-    <span class="hidden sm:inline">{t.issueLabel}</span>
-    <span class="sm:hidden">PELAGOS • 2026</span>
+    <span class="hidden sm:inline-flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+      <span>{t.issueLabel}</span>
+    </span>
+    <span class="sm:hidden inline-flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+      <span>PELAGOS • 2026</span>
+    </span>
 
     <div class="flex items-center gap-2.5 sm:gap-4">
       <button
@@ -59,10 +65,10 @@ const altHref = withBase(alternateUrl);
       <nav aria-label={t.switchLangLabel} class="inline-flex items-center border border-ink">
         {lang === 'fr' ? (
           <>
-            <span class="px-2 py-0.5 bg-ink text-paper font-medium" aria-current="true">FR</span>
+            <span class="px-2 py-0.5 bg-accent-strong text-white font-medium" aria-current="true">FR</span>
             <a
               href={altHref}
-              class="px-2 py-0.5 text-ink hover:bg-surface transition-colors"
+              class="px-2 py-0.5 text-ink hover:bg-surface hover:text-accent transition-colors"
               hreflang="en"
             >
               EN
@@ -72,12 +78,12 @@ const altHref = withBase(alternateUrl);
           <>
             <a
               href={altHref}
-              class="px-2 py-0.5 text-ink hover:bg-surface transition-colors"
+              class="px-2 py-0.5 text-ink hover:bg-surface hover:text-accent transition-colors"
               hreflang="fr"
             >
               FR
             </a>
-            <span class="px-2 py-0.5 bg-ink text-paper font-medium" aria-current="true">EN</span>
+            <span class="px-2 py-0.5 bg-accent-strong text-white font-medium" aria-current="true">EN</span>
           </>
         )}
       </nav>
@@ -99,9 +105,9 @@ const altHref = withBase(alternateUrl);
   <div class="text-center py-7 sm:py-10">
     <a
       href={homeHref}
-      class="inline-block max-w-full font-display text-[2.05rem] sm:text-[4.25rem] md:text-[5rem] font-extrabold leading-none tracking-[0.09em] sm:tracking-[0.14em] uppercase text-ink hover:opacity-75 transition-opacity"
+      class="inline-block max-w-full font-display text-[2.05rem] sm:text-[4.25rem] md:text-[5rem] font-extrabold leading-none tracking-[0.09em] sm:tracking-[0.14em] uppercase text-ink hover:opacity-80 transition-opacity"
     >
-      PELAGOS
+      PELAGOS<span class="text-accent">.</span>
     </a>
     <p class="mt-2.5 text-[0.72rem] sm:text-xs font-mono uppercase tracking-[0.22em] text-muted">
       {t.siteTagline}
@@ -122,10 +128,10 @@ const altHref = withBase(alternateUrl);
               href={withBase(item.href)}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'text-[0.74rem] uppercase tracking-[0.15em] font-semibold pb-1 transition-opacity',
+                'text-[0.74rem] uppercase tracking-[0.15em] font-semibold pb-1 transition-colors',
                 active
-                  ? 'border-b-2 border-ink text-ink'
-                  : 'text-ink-soft hover:opacity-55',
+                  ? 'border-b-2 border-accent text-ink'
+                  : 'text-ink-soft hover:text-accent',
               ]}
             >
               {item.label}
@@ -151,7 +157,7 @@ const altHref = withBase(alternateUrl);
     <div>
       <div class="flex items-center justify-between pb-5 border-b border-rule">
         <a href={homeHref} class="font-display text-2xl font-extrabold tracking-[0.14em] uppercase">
-          PELAGOS
+          PELAGOS<span class="text-accent">.</span>
         </a>
         <button
           type="button"
@@ -172,7 +178,7 @@ const altHref = withBase(alternateUrl);
                 aria-current={active ? 'page' : undefined}
                 class:list={[
                   'font-serif text-2xl block',
-                  active ? 'italic text-ink' : 'text-ink-soft',
+                  active ? 'italic text-accent' : 'text-ink-soft hover:text-accent',
                 ]}
               >
                 {item.label}
