@@ -267,9 +267,10 @@ const MARINE_BIO_CONTEXT_RE =
   /\b(marine|ocean(?:ic)?|sea|reef|pelagic|benthic|fish(?:es|ery|eries)?|species|predator|mesopredator|prey|finning|gill|habitat|migration|telemetry|conservation|ecosystem|trophic|genome|genomic|dna|edna|barcoding|reproduction|denticle|epidermis|arctic|pacific|atlantic|coastal|deep-sea|bycatch|elasmobranch|chondrichthy|ichthyolog|vertebral|isotope|copepod|parasit|billfish|tagging|acoustic|foraging|biodiversity|population|maldives|atoll|estuar)\b/i;
 
 const NON_BIOLOGY_EXCLUSION_RE =
-  /\b(shark[\s-]?fin\s+antenna|antennas?|airfoils?|aerodynamic|aeroacoustic|railway|5g|sub-6\s*ghz|reflectors?|wind\s+turbines?|microstrip|patch\s+antenna|beamforming|autonomous\s+(?:cars?|vehicles?)|road\s+scene|neural\s+network|stock\s+market|loan\s+sharks?|card\s+sharks?|pool\s+sharks?|shark\s+tank|biomimetic\s+(?:airfoil|wing|blade|flap))\b/i;
+  /\b(shark[\s-]?fin\s+antenna|antennas?|airfoils?|aerodynamic|aeroacoustic|railway|5g|sub-6\s*ghz|reflectors?|wind\s+turbines?|microstrip|patch\s+antenna|beamforming|autonomous\s+(?:cars?|vehicles?)|road\s+scene|neural\s+network|stock\s+market|loan\s+sharks?|card\s+sharks?|pool\s+sharks?|shark\s+tank|biomimetic\s+(?:airfoil|wing|blade|flap)|manta\s+ray\s+foraging\s+optimi\w*|sailfish\s+optimi\w*|whale\s+optimi\w*|shark\s+smell\s+optimi\w*|tuna\s+swarm\s+optimi\w*|metaheuristic|tabular\s+data|deepfm|feature\s+fusion|task\s+scheduling|cloud\s+computing|pregnancy\s+status|convolutional\s+neural|support\s+vector)\b/i;
 
 const FETCH_TIMEOUT_MS = 15_000;
+const LLM_TIMEOUT_MS = 35_000;
 const MYMEMORY_MAX_BYTES = 440;
 const MYMEMORY_EMAIL = 'contact@pelagos-journal.org';
 
@@ -988,6 +989,106 @@ function stripJsonFences(raw: string): string {
     .trim();
 }
 
+interface GeminiModelInfo {
+  name?: string;
+  supportedGenerationMethods?: string[];
+}
+
+export function pickBestGeminiModels(models: readonly GeminiModelInfo[]): string[] {
+  const available = models
+    .filter(
+      (m) =>
+        typeof m.name === 'string' &&
+        (m.supportedGenerationMethods ?? []).includes('generateContent')
+    )
+    .map((m) => m.name!.replace(/^models\//, ''))
+    .filter((id) => /^gemini-/i.test(id) && !/embedding|imagen|veo|tts|audio|robotics/i.test(id));
+
+  const score = (id: string): number => {
+    if (id === 'gemini-flash-latest') return 1000;
+    const isFlash = /flash/i.test(id);
+    const isLite = /lite/i.test(id);
+    const isPreview = /preview|exp/i.test(id);
+    const verMatch = id.match(/gemini-(\d+(?:\.\d+)?)/i);
+    const ver = verMatch ? Number.parseFloat(verMatch[1]) : 1;
+    let pts = ver * 100;
+    if (isFlash) pts += 50;
+    if (!isLite) pts += 15;
+    if (!isPreview) pts += 10;
+    return pts;
+  };
+
+  return Array.from(new Set(available)).sort((a, b) => score(b) - score(a));
+}
+
+let cachedGeminiModels: string[] | null = null;
+
+async function resolveGeminiModels(geminiKey: string): Promise<string[]> {
+  if (process.env.GEMINI_MODEL?.trim()) {
+    return [process.env.GEMINI_MODEL.trim()];
+  }
+  if (cachedGeminiModels) return cachedGeminiModels;
+
+  const staticFallbacks = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(geminiKey)}`,
+      { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }
+    );
+    if (res.ok) {
+      const data = (await res.json()) as { models?: GeminiModelInfo[] };
+      const discovered = pickBestGeminiModels(data.models ?? []);
+      if (discovered.length > 0) {
+        cachedGeminiModels = Array.from(new Set([...discovered.slice(0, 4), ...staticFallbacks]));
+        return cachedGeminiModels;
+      }
+    }
+  } catch {
+    // fall back to static list
+  }
+  cachedGeminiModels = staticFallbacks;
+  return cachedGeminiModels;
+}
+
+async function generateWithGemini(geminiKey: string, prompt: string): Promise<string> {
+  const models = await resolveGeminiModels(geminiKey);
+  let lastError = 'Gemini unavailable';
+
+  for (const model of models) {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' },
+        }),
+      }
+    );
+
+    if (res.status === 404) {
+      lastError = `Gemini HTTP 404 (${model})`;
+      continue;
+    }
+    if (!res.ok) {
+      throw new Error(`Gemini HTTP ${res.status} (${model})`);
+    }
+    const data = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (text.trim()) {
+      console.log(`✦ Vulgarisation éditoriale générée via Gemini (${model}).`);
+      return text;
+    }
+    lastError = `Gemini empty response (${model})`;
+  }
+
+  throw new Error(lastError);
+}
+
 async function popularizeWithLlm(
   candidate: ScienceCandidate,
   publishedAt: string
@@ -1011,7 +1112,7 @@ Return ONLY a valid JSON object (no markdown fences, no raw HTML tags) with keys
 - "summary": rich 2-sentence accessible deck (170-290 chars) explaining what the researchers studied and what they discovered
 - "body": thorough popularized science article (450-650 words) in pure Markdown with:
   * an opening lead paragraph mentioning the researchers/institutions and journal,
-  * three "## " subheadings covering (1) context & method, (2) main findings, and (3) why it matters for shark biology/conservation,
+  * three "## " subheadings covering (1) context & method, (2) main findings, and (3) why it matters for marine biology/conservation,
   * one "> " editorial pull-quote highlighting the central insight,
   * a short bulleted "Repères" / "Key Facts" recap faithful to the metadata.
 Stay 100% faithful to the abstract without inventing unsupported numbers or claims.
@@ -1028,23 +1129,7 @@ Abstract: ${candidate.abstractText}
   try {
     let rawJsonText = '';
     if (geminiKey) {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: 'application/json' },
-          }),
-        }
-      );
-      if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
-      const data = (await res.json()) as {
-        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-      };
-      rawJsonText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      rawJsonText = await generateWithGemini(geminiKey, prompt);
     } else if (openaiKey) {
       const res = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
@@ -1052,7 +1137,7 @@ Abstract: ${candidate.abstractText}
           'Content-Type': 'application/json',
           Authorization: `Bearer ${openaiKey}`,
         },
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
         body: JSON.stringify({
           model: 'gpt-4o-mini',
           response_format: { type: 'json_object' },
@@ -1138,7 +1223,7 @@ async function runCli(): Promise<void> {
   );
 
   console.log(`→ Interrogation OpenAlex (limit=${limit}, dryRun=${dryRun})…`);
-  const works = await fetchRecentSharkWorks(Math.max(25, limit * 5));
+  const works = await fetchRecentSharkWorks(Math.max(60, limit * 12));
   const candidates = works
     .map(mapOpenAlexWorkToCandidate)
     .filter((c): c is ScienceCandidate => Boolean(c));

@@ -11,6 +11,7 @@ import {
   chunkTextForTranslation,
   mapOpenAlexWorkToCandidate,
   parseLimitArg,
+  pickBestGeminiModels,
   reconstructAbstract,
   sanitizeMarkdownBody,
   translateTextEnToFr,
@@ -551,5 +552,64 @@ describe('OpenAlex daily science scraper helpers', () => {
     expect(mantaWork).not.toBeNull();
     expect(mantaWork!.speciesFr).toContain('raie-manta-oceanique');
     expect(mantaWork!.speciesEn).toContain('giant-oceanic-manta-ray');
+  });
+
+  it('rejects ML metaheuristic optimization algorithms named after marine species (e.g. MRFO, Sailfish Optimizer)', () => {
+    const mrfoWork = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W990',
+      doi: 'https://doi.org/10.3390/biomimetics11010099',
+      title:
+        'SAINT-DeepFM with Diversity-Feedback-Tuned Gated Feature Fusion and Success-Adaptive Manta Ray Foraging Optimization for Pregnancy Status Classification on Tabular Data',
+      publication_year: 2026,
+      primary_location: { source: { display_name: 'Biomimetics' } },
+      abstract_inverted_index: {
+        Accurate: [0],
+        classification: [1],
+        of: [2],
+        tabular: [3],
+        data: [4],
+        using: [5],
+        manta: [6],
+        ray: [7],
+        foraging: [8],
+        optimization: [9],
+        improves: [10],
+        'species': [11],
+        'habitat.': [12],
+      },
+    });
+    expect(mrfoWork).toBeNull();
+
+    const sfoWork = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W991',
+      doi: 'https://doi.org/10.1000/sfo2026',
+      title: 'Improved Sailfish Optimizer for Cloud Computing Task Scheduling',
+      publication_year: 2026,
+      abstract_inverted_index: {
+        A: [0],
+        metaheuristic: [1],
+        sailfish: [2],
+        optimizer: [3],
+        algorithm: [4],
+        improves: [5],
+        cloud: [6],
+        population: [7],
+        'convergence.': [8],
+      },
+    });
+    expect(sfoWork).toBeNull();
+  });
+
+  it('selects active generateContent-capable Gemini Flash models in priority order', () => {
+    const models = pickBestGeminiModels([
+      { name: 'models/embedding-001', supportedGenerationMethods: ['embedContent'] },
+      { name: 'models/gemini-2.0-flash-lite', supportedGenerationMethods: ['generateContent'] },
+      { name: 'models/gemini-3.5-flash', supportedGenerationMethods: ['generateContent'] },
+      { name: 'models/gemini-2.5-flash', supportedGenerationMethods: ['generateContent'] },
+      { name: 'models/gemini-flash-latest', supportedGenerationMethods: ['generateContent'] },
+    ]);
+    expect(models[0]).toBe('gemini-flash-latest');
+    expect(models).toContain('gemini-3.5-flash');
+    expect(models).not.toContain('embedding-001');
   });
 });

@@ -116,4 +116,21 @@ describe('ingestArticleToDir', () => {
     );
     expect(readFileSync(enRes.filePath, 'utf-8')).toContain('author: "PELAGOS Editorial"');
   });
+
+  it('caps generated slug length cleanly so ultra-long titles never trigger ENAMETOOLONG', () => {
+    const dir = makeTmp();
+    const hugeTitle =
+      'Une etude extremement longue sur la migration transoceanique des grands requins pelagiques et des espadons dans les courants profonds de l ocean Atlantique Nord avec analyse isotopique et telemetrie satellitaire sur quinze annees consecutives en haute mer internationale';
+    const result = ingestArticleToDir(
+      {
+        ...validPayload,
+        title: hugeTitle,
+        sourceUrl: 'https://doi.org/10.1000/ultra-long-slug-test',
+      },
+      dir
+    );
+    expect(result.slug.length).toBeLessThanOrEqual(110);
+    expect(result.slug.endsWith('-')).toBe(false);
+    expect(existsSync(result.filePath)).toBe(true);
+  });
 });

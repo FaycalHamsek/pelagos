@@ -120,7 +120,7 @@ export function ingestArticleBatch(rawItems: unknown[], targetBaseDir: string): 
   // Phase 1: Validate every item & check all duplicates before touching disk
   for (const rawInput of rawItems) {
     const parsed = actualiteInputSchema.parse(rawInput);
-    const slugBase = slugify(parsed.title);
+    const slugBase = slugify(parsed.title).slice(0, 90).replace(/-+$/, '');
     if (!slugBase) {
       throw new Error('Impossible de générer un slug valide depuis le titre.');
     }
