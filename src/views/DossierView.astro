@@ -10,7 +10,7 @@ import { withBase } from '../lib/paths';
 
 interface Props {
   lang: Lang;
-  translationKey: 'biology' | 'conservation' | 'myths';
+  translationKey: 'biology' | 'conservation' | 'myths' | 'pelagics';
 }
 
 const { lang, translationKey } = Astro.props;
@@ -33,6 +33,7 @@ const routeKeyMap: Record<string, RouteKey> = {
   biology: 'biology',
   conservation: 'conservation',
   myths: 'myths',
+  pelagics: 'pelagics',
 };
 
 const alternateUrl = localizeRoute(routeKeyMap[translationKey], oppositeLang);
@@ -95,7 +96,7 @@ const alternateUrl = localizeRoute(routeKeyMap[translationKey], oppositeLang);
   )}
 
   <div slot="after-body" class="space-y-16">
-    <ShareBar lang={lang} title={data.title} />
+    <ShareBar lang={lang} title={data.title} category={data.tag} />
 
     {translationKey === 'myths' && <MythQuiz lang={lang} />}
 

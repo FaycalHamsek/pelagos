@@ -123,7 +123,7 @@ export interface UiDictionary {
 
 export const UI: Record<Lang, UiDictionary> = {
   fr: {
-    siteTagline: "Revue & Encyclopédie des Requins",
+    siteTagline: 'Revue & Encyclopédie • Requins & Grands Pélagiques',
     issueLabel: 'Édition 2026 • Biologie, Science & Océan',
     searchLabel: 'Rechercher',
     searchPlaceholder: 'Rechercher une espèce, une étude, un dossier, un livre…',
@@ -155,8 +155,8 @@ export const UI: Record<Lang, UiDictionary> = {
     viewAllDispatches: 'Toutes les chroniques',
     speciesPreviewTitle: "L'Index des Espèces",
     speciesPreviewSubtitle:
-      'Dix squales emblématiques explorés des récifs coralliens aux abysses arctiques.',
-    exploreIndex: 'Explorer les 10 espèces',
+      'Quatorze requins et quatre grands pélagiques emblématiques, des récifs coralliens aux abysses arctiques.',
+    exploreIndex: "Explorer l'index complet",
     openComparator: 'Comparateur de tailles',
     dossiersTitle: 'Grands Dossiers',
     readDossier: 'Lire le dossier',
@@ -170,7 +170,7 @@ export const UI: Record<Lang, UiDictionary> = {
     newsletterReset: 'Modifier',
     speciesPageTitle: "L'Index des Espèces",
     speciesPageSubtitle:
-      'Dix portraits scientifiques et éditoriaux pour comprendre la diversité extraordinaire des élasmobranches.',
+      'Quatorze requins et quatre grands pélagiques (espadon, voilier, thon rouge, raie manta) pour comprendre la diversité du grand large.',
     speciesCountUnit: 'espèces répertoriées',
     filterAll: 'Tous',
     filterSearchPlaceholder: 'Filtrer par nom, nom latin, famille…',
@@ -226,7 +226,7 @@ export const UI: Record<Lang, UiDictionary> = {
     podcastPageTag: 'Médiathèque',
     podcastPageTitle: 'À Écouter & Regarder',
     podcastPageSubtitle:
-      'Documentaires, reportages et podcasts sélectionnés pour plonger au cœur du monde des squales.',
+      'Documentaires, reportages et conférences sélectionnés pour plonger au cœur des requins et des grands pélagiques.',
     podcastFormatAll: 'Tous les formats',
     podcastFormatDoc: 'Documentaires',
     podcastFormatReport: 'Reportages',
@@ -237,14 +237,14 @@ export const UI: Record<Lang, UiDictionary> = {
     libraryPageTag: 'La Sélection Littéraire',
     libraryPageTitle: 'Club de Lecture',
     libraryPageSubtitle:
-      'Neuf ouvrages essentiels sélectionnés par la rédaction pour approfondir votre regard sur le monde marin.',
+      'Quinze ouvrages essentiels sélectionnés par la rédaction pour approfondir votre regard sur les requins, les grands pélagiques et le monde marin.',
     bookConsult: 'Consulter',
     notFoundTag: 'Erreur 404',
     notFoundTitle: 'Hors des zones cartographiées',
     notFoundBody:
       'La page que vous recherchez semble s’être perdue dans les abysses. Retournez à la surface pour poursuivre votre exploration.',
     footerManifesto:
-      'La revue éditoriale bilingue dédiée à la science, à la démystification et à la beauté des requins.',
+      'La revue éditoriale bilingue dédiée à la science marine, aux requins et aux grands pélagiques du grand large.',
     copyright: 'Copyright © PELAGOS, 2026. Tous droits réservés.',
     searchTypeLabels: {
       espece: 'Espèce',
@@ -255,7 +255,7 @@ export const UI: Record<Lang, UiDictionary> = {
     },
   },
   en: {
-    siteTagline: 'Shark Editorial Journal & Encyclopedia',
+    siteTagline: 'Editorial Journal & Encyclopedia • Sharks & Great Pelagics',
     issueLabel: '2026 Edition • Biology, Science & Ocean',
     searchLabel: 'Search',
     searchPlaceholder: 'Search a species, scientific study, dossier, book…',
@@ -287,8 +287,8 @@ export const UI: Record<Lang, UiDictionary> = {
     viewAllDispatches: 'All science dispatches',
     speciesPreviewTitle: 'The Species Index',
     speciesPreviewSubtitle:
-      'Ten iconic sharks explored from sunlit coral lagoons to the frozen Arctic abyss.',
-    exploreIndex: 'Explore all 10 species',
+      'Fourteen iconic sharks and four great pelagic giants explored from coral lagoons to the Arctic abyss.',
+    exploreIndex: 'Explore full index',
     openComparator: 'Size Comparator',
     dossiersTitle: 'Editorial Dossiers',
     readDossier: 'Read dossier',
@@ -302,7 +302,7 @@ export const UI: Record<Lang, UiDictionary> = {
     newsletterReset: 'Change',
     speciesPageTitle: 'The Species Index',
     speciesPageSubtitle:
-      'Ten scientific and editorial profiles revealing the remarkable diversity of elasmobranchs.',
+      'Fourteen sharks and four great pelagics (swordfish, sailfish, bluefin tuna, manta ray) revealing the diversity of open-ocean giants.',
     speciesCountUnit: 'catalogued species',
     filterAll: 'All',
     filterSearchPlaceholder: 'Filter by name, Latin name, family…',
@@ -358,7 +358,7 @@ export const UI: Record<Lang, UiDictionary> = {
     podcastPageTag: 'Media Library',
     podcastPageTitle: 'Listen & Watch',
     podcastPageSubtitle:
-      'Curated documentaries, field reports, and audio episodes exploring the world of sharks.',
+      'Curated documentaries, field reports, and talks exploring sharks and great pelagic ocean giants.',
     podcastFormatAll: 'All formats',
     podcastFormatDoc: 'Documentaries',
     podcastFormatReport: 'Reports',
@@ -369,14 +369,14 @@ export const UI: Record<Lang, UiDictionary> = {
     libraryPageTag: 'The Reading List',
     libraryPageTitle: 'PELAGOS Library',
     libraryPageSubtitle:
-      'Nine essential books selected by our editors to deepen your understanding of the underwater world.',
+      'Fifteen essential books selected by our editors to deepen your understanding of sharks, great pelagics, and the living ocean.',
     bookConsult: 'View book',
     notFoundTag: 'Error 404',
     notFoundTitle: 'Beyond charted waters',
     notFoundBody:
       'The page you are looking for appears to have drifted into the abyss. Return to the surface to continue exploring.',
     footerManifesto:
-      'The bilingual editorial journal dedicated to marine science, demystification, and the beauty of sharks.',
+      'The bilingual editorial journal dedicated to marine science, sharks, and great pelagic ocean giants.',
     copyright: 'Copyright © PELAGOS, 2026. All rights reserved.',
     searchTypeLabels: {
       espece: 'Species',

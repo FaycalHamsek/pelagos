@@ -108,7 +108,7 @@ const relatedSpecies = sameLangSpecies
   )}
 
   <div slot="after-body" class="space-y-16">
-    <ShareBar lang={lang} title={data.title} />
+    <ShareBar lang={lang} title={data.title} category={data.speciesGroup === 'pelagiques' ? (lang === 'fr' ? 'Grand Pélagique' : 'Great Pelagic') : (lang === 'fr' ? 'Espèce' : 'Species')} />
 
     <!-- Recent Scientific Dispatches Mentioning This Species -->
     {relatedDispatches.length > 0 && (

@@ -46,7 +46,30 @@ const altHref = withBase(alternateUrl);
 
       <span class="h-3 w-px bg-rule-light" aria-hidden="true"></span>
 
+      <button
+        type="button"
+        data-bookmarks-open
+        class="inline-flex items-center gap-1.5 text-ink hover:text-accent transition-colors cursor-pointer"
+        aria-label={lang === 'fr' ? 'Ma liste de lecture' : 'My reading list'}
+      >
+        <span aria-hidden="true">★</span>
+        <span class="hidden lg:inline">{lang === 'fr' ? 'Favoris' : 'Saved'}</span>
+        <span
+          data-bookmarks-count
+          class="hidden px-1.5 py-0.5 bg-accent-strong text-white text-[0.6rem] leading-none font-medium"
+        >0</span>
+      </button>
+
+      <span class="h-3 w-px bg-rule-light" aria-hidden="true"></span>
+
       <!-- Editorial Theme Toggle -->
+      <button
+        type="button"
+        data-bookmarks-open
+        class="font-mono text-xs uppercase tracking-[0.14em] border border-ink px-3.5 py-2.5 cursor-pointer"
+      >
+        ★ {lang === 'fr' ? 'Favoris' : 'Saved'}
+      </button>
       <button
         type="button"
         data-theme-toggle
@@ -199,6 +222,13 @@ const altHref = withBase(alternateUrl);
       </button>
       <button
         type="button"
+        data-bookmarks-open
+        class="font-mono text-xs uppercase tracking-[0.14em] border border-ink px-3.5 py-2.5 cursor-pointer"
+      >
+        ★ {lang === 'fr' ? 'Favoris' : 'Saved'}
+      </button>
+      <button
+        type="button"
         data-theme-toggle
         data-label-dark={t.themeDarkLabel}
         data-label-light={t.themeLightLabel}
@@ -273,7 +303,7 @@ const altHref = withBase(alternateUrl);
     toggleBtn?.addEventListener('click', openDrawer);
     closeBtn?.addEventListener('click', closeDrawer);
 
-    drawer?.querySelectorAll('a, [data-search-open]').forEach((el) => {
+    drawer?.querySelectorAll('a, [data-search-open], [data-bookmarks-open]').forEach((el) => {
       el.addEventListener('click', closeDrawer);
     });
 

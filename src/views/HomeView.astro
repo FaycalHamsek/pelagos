@@ -87,11 +87,11 @@ const coverSlides = coverDefinitions
   .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
 const whaleSpecies = findByKey('whale-shark');
-const hammerSpecies = findByKey('scalloped-hammerhead');
+const sailfishSpecies = findByKey('sailfish');
 const pelagicBranchSpecies = sortedSpecies.filter((s) => s.data.speciesGroup === 'pelagiques');
 const sharksCount = sortedSpecies.filter((s) => s.data.speciesGroup !== 'pelagiques').length;
 const sortedDossiers = dossiersList.sort((a, b) => a.data.orderIndex - b.data.orderIndex);
-const conservationDossier = sortedDossiers.find((d) => d.data.translationKey === 'conservation');
+const pelagicsDossier = sortedDossiers.find((d) => d.data.translationKey === 'pelagics');
 const sortedNews = actualitesList.sort((a, b) =>
   b.data.publishedAt.localeCompare(a.data.publishedAt)
 );
@@ -99,6 +99,7 @@ const sortedNews = actualitesList.sort((a, b) =>
 const dossierHref = (key: string) => {
   if (key === 'biology') return withBase(localizeRoute('biology', lang));
   if (key === 'conservation') return withBase(localizeRoute('conservation', lang));
+  if (key === 'pelagics') return withBase(localizeRoute('pelagics', lang));
   return withBase(localizeRoute('myths', lang));
 };
 
@@ -258,51 +259,51 @@ const previewSpecies = [
           </article>
         )}
 
-        {hammerSpecies && (
+        {sailfishSpecies && (
           <article class="group">
-            <a href={withBase(`${speciesBase}/${hammerSpecies.data.slug}`)} class="block">
+            <a href={withBase(`${speciesBase}/${sailfishSpecies.data.slug}`)} class="block">
               <div class="aspect-[4/5] overflow-hidden bg-surface mb-5">
                 <Image
-                  src={hammerSpecies.data.heroImage}
-                  alt={hammerSpecies.data.heroAlt}
+                  src={sailfishSpecies.data.heroImage}
+                  alt={sailfishSpecies.data.heroAlt}
                   widths={[480, 800]}
                   sizes="(max-width: 768px) 100vw, 33vw"
                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
               </div>
               <span class="block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent mb-2">
-                {lang === 'fr' ? 'Évolution • UICN' : 'Evolution • IUCN'} {hammerSpecies.data.iucnCode}
+                {lang === 'fr' ? 'Grands Pélagiques • 110 km/h' : 'Great Pelagics • 110 km/h'}
               </span>
               <h3 class="font-serif text-2xl font-normal text-ink leading-snug mb-2.5 group-hover:underline">
                 {lang === 'fr'
-                  ? "L'ingénierie sensorielle à son paroxysme"
-                  : 'Sensory Engineering at Its Peak'}
+                  ? 'Le voilier, sprinter aux signaux électriques'
+                  : 'The Sailfish: Electric-Blue Sprinter'}
               </h3>
-              <p class="text-sm text-muted leading-relaxed">{hammerSpecies.data.excerpt}</p>
+              <p class="text-sm text-muted leading-relaxed">{sailfishSpecies.data.excerpt}</p>
             </a>
           </article>
         )}
 
-        {conservationDossier && (
+        {pelagicsDossier && (
           <article class="group">
-            <a href={dossierHref('conservation')} class="block">
+            <a href={dossierHref('pelagics')} class="block">
               <div class="aspect-[4/5] overflow-hidden bg-surface mb-5">
                 <Image
-                  src={conservationDossier.data.heroImage}
-                  alt={conservationDossier.data.heroAlt}
+                  src={pelagicsDossier.data.heroImage}
+                  alt={pelagicsDossier.data.heroAlt}
                   widths={[480, 800]}
                   sizes="(max-width: 768px) 100vw, 33vw"
                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
               </div>
               <span class="block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent mb-2">
-                {conservationDossier.data.tag}
+                {pelagicsDossier.data.tag}
               </span>
               <h3 class="font-serif text-2xl font-normal text-ink leading-snug mb-2.5 group-hover:underline">
-                {conservationDossier.data.title}
+                {pelagicsDossier.data.title}
               </h3>
               <p class="text-sm text-muted leading-relaxed">
-                {conservationDossier.data.subtitle}
+                {pelagicsDossier.data.subtitle}
               </p>
             </a>
           </article>
@@ -391,6 +392,12 @@ const previewSpecies = [
             {t.atlasCtaLabel}
           </a>
           <a
+            href={withBase(`${speciesBase}#duel`)}
+            class="font-mono text-xs uppercase tracking-[0.14em] border border-ink px-4 py-2.5 text-ink hover:border-accent hover:text-accent transition-colors"
+          >
+            {lang === 'fr' ? 'Duel 1v1' : '1v1 Duel'}
+          </a>
+          <a
             href={withBase(`${speciesBase}#comparateur`)}
             class="font-mono text-xs uppercase tracking-[0.14em] border border-ink px-4 py-2.5 text-ink hover:bg-surface transition-colors"
           >
@@ -445,13 +452,19 @@ const previewSpecies = [
 
     <!-- EDITORIAL DOSSIERS STRIP -->
     <section>
-      <div class="border-b border-rule pb-4 mb-10">
+      <div class="border-b border-rule pb-4 mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">
           {t.dossiersTitle}
         </h2>
+        <a
+          href={withBase(localizeRoute('glossary', lang))}
+          class="font-mono text-xs uppercase tracking-[0.16em] font-medium text-ink hover:text-accent transition-colors"
+        >
+          {lang === 'fr' ? 'Glossaire Marin (20)' : 'Marine Glossary (20)'} <span class="text-accent" aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
         {sortedDossiers.map((dossier, idx) => (
           <a
             href={dossierHref(dossier.data.translationKey)}

@@ -47,6 +47,10 @@ describe('i18n static route mapping', () => {
     expect(localizeRoute('rssPage', 'en')).toBe('/en/rss-feed');
     expect(localizeRoute('about', 'fr')).toBe('/a-propos');
     expect(localizeRoute('about', 'en')).toBe('/en/about');
+    expect(localizeRoute('pelagics', 'fr')).toBe('/pelagiques');
+    expect(localizeRoute('pelagics', 'en')).toBe('/en/pelagics');
+    expect(localizeRoute('glossary', 'fr')).toBe('/glossaire');
+    expect(localizeRoute('glossary', 'en')).toBe('/en/glossary');
   });
 
   it('maps static paths bidirectionally between FR and EN', () => {
@@ -64,5 +68,9 @@ describe('i18n static route mapping', () => {
     expect(getAlternateStaticPath('/en/rss-feed', 'fr')).toBe('/flux-rss');
     expect(getAlternateStaticPath('/a-propos', 'en')).toBe('/en/about');
     expect(getAlternateStaticPath('/en/about', 'fr')).toBe('/a-propos');
+    expect(getAlternateStaticPath('/pelagiques', 'en')).toBe('/en/pelagics');
+    expect(getAlternateStaticPath('/en/pelagics', 'fr')).toBe('/pelagiques');
+    expect(getAlternateStaticPath('/glossaire', 'en')).toBe('/en/glossary');
+    expect(getAlternateStaticPath('/en/glossary', 'fr')).toBe('/glossaire');
   });
 });

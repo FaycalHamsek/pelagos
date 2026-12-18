@@ -4,15 +4,18 @@ import type { Lang } from '../lib/i18n';
 interface Props {
   lang: Lang;
   title: string;
+  category?: string;
   citation?: string;
 }
 
-const { lang, title, citation } = Astro.props;
+const { lang, title, category, citation } = Astro.props;
 
 const copy =
   lang === 'fr'
     ? {
-        label: 'Partager cet article',
+        label: 'Partager & Sauvegarder',
+        save: 'Sauvegarder',
+        saved: 'Enregistré ★',
         copyLink: 'Copier le lien',
         copied: 'Lien copié ✓',
         share: 'Partager',
@@ -20,7 +23,9 @@ const copy =
         citationCopied: 'Référence copiée ✓',
       }
     : {
-        label: 'Share this piece',
+        label: 'Share & Save',
+        save: 'Save',
+        saved: 'Saved ★',
         copyLink: 'Copy link',
         copied: 'Link copied ✓',
         share: 'Share',
@@ -32,6 +37,7 @@ const copy =
 <div
   data-share-bar
   data-share-title={title}
+  data-share-category={category || (lang === 'fr' ? 'Article' : 'Story')}
   class="max-w-[68ch] mx-auto pt-6 pb-2 border-t border-rule-light flex flex-wrap items-center justify-between gap-4"
 >
   <span class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-subtle">
@@ -39,6 +45,17 @@ const copy =
   </span>
 
   <div class="flex flex-wrap items-center gap-2.5">
+    <button
+      type="button"
+      data-bookmark-toggle
+      data-label-save={copy.save}
+      data-label-saved={copy.saved}
+      aria-pressed="false"
+      class="border border-rule-light hover:border-accent hover:text-accent px-3.5 py-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink transition-colors cursor-pointer"
+    >
+      ☆ {copy.save}
+    </button>
+
     <button
       type="button"
       data-share-copy-link
@@ -74,12 +91,74 @@ const copy =
 </div>
 
 <script>
+  const BOOKMARKS_KEY = 'pelagos_bookmarks_v1';
+
+  interface SavedItem {
+    url: string;
+    title: string;
+    category: string;
+  }
+
+  function loadSaved(): SavedItem[] {
+    try {
+      const raw = localStorage.getItem(BOOKMARKS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
   function initShareBars() {
     document.querySelectorAll<HTMLElement>('[data-share-bar]').forEach((bar) => {
       const shareTitle = bar.dataset.shareTitle || document.title;
+      const shareCategory = bar.dataset.shareCategory || 'PELAGOS';
+      const bookmarkBtn = bar.querySelector<HTMLButtonElement>('[data-bookmark-toggle]');
       const copyLinkBtn = bar.querySelector<HTMLButtonElement>('[data-share-copy-link]');
       const copyCiteBtn = bar.querySelector<HTMLButtonElement>('[data-share-copy-citation]');
       const nativeBtn = bar.querySelector<HTMLButtonElement>('[data-share-native]');
+
+      const syncBookmarkBtn = () => {
+        if (!bookmarkBtn) return;
+        const currentUrl = window.location.pathname;
+        const isSaved = loadSaved().some((b) => b.url === currentUrl);
+        bookmarkBtn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+        bookmarkBtn.textContent = isSaved
+          ? bookmarkBtn.dataset.labelSaved || 'Saved ★'
+          : `☆ ${bookmarkBtn.dataset.labelSave || 'Save'}`;
+        bookmarkBtn.classList.toggle('border-accent', isSaved);
+        bookmarkBtn.classList.toggle('text-accent', isSaved);
+        bookmarkBtn.classList.toggle('font-medium', isSaved);
+        bookmarkBtn.classList.toggle('border-rule-light', !isSaved);
+        bookmarkBtn.classList.toggle('text-ink', !isSaved);
+      };
+
+      bookmarkBtn?.addEventListener('click', () => {
+        const currentUrl = window.location.pathname;
+        const current = loadSaved();
+        const exists = current.some((b) => b.url === currentUrl);
+        const next = exists
+          ? current.filter((b) => b.url !== currentUrl)
+          : [{ url: currentUrl, title: shareTitle, category: shareCategory }, ...current];
+        try {
+          localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(next));
+        } catch {
+          // ignore storage errors
+        }
+        window.dispatchEvent(new CustomEvent('pelagos:bookmarks-changed'));
+        syncBookmarkBtn();
+      });
+
+      window.addEventListener('pelagos:bookmarks-changed', syncBookmarkBtn);
+      syncBookmarkBtn();
+
+      document.addEventListener(
+        'astro:before-swap',
+        () => {
+          window.removeEventListener('pelagos:bookmarks-changed', syncBookmarkBtn);
+        },
+        { once: true }
+      );
 
       const flashLabel = (btn: HTMLButtonElement, copiedText: string, defaultText: string) => {
         btn.textContent = copiedText;

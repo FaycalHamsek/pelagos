@@ -261,7 +261,7 @@ const TOPIC_TAKEAWAYS_EN: Record<ActualiteTopic, string> = {
 };
 
 const SHARK_TERMS_RE =
-  /\b(sharks?|elasmobranchs?|chondrichthy(?:es|ans?)|selachimorpha|carcharodon|sphyrna|rhincodon|galeocerdo|isurus|somniosus|mitsukurina|stegostoma|ginglymostoma|carcharhinus|prionace|squalus|rhizoprionodon)\b/i;
+  /\b(sharks?|elasmobranchs?|chondrichthy(?:es|ans?)|selachimorpha|carcharodon|sphyrna|rhincodon|galeocerdo|isurus|somniosus|mitsukurina|stegostoma|ginglymostoma|carcharhinus|prionace|squalus|rhizoprionodon|alopias|cetorhinus|swordfish|xiphias|sailfish|istiophorus|bluefin\s+tuna|thunnus\s+thynnus|manta\s+rays?|mobula)\b/i;
 
 const MARINE_BIO_CONTEXT_RE =
   /\b(marine|ocean(?:ic)?|sea|reef|pelagic|benthic|fish(?:es|ery|eries)?|species|predator|mesopredator|prey|finning|gill|habitat|migration|telemetry|conservation|ecosystem|trophic|genome|genomic|dna|edna|barcoding|reproduction|denticle|epidermis|arctic|pacific|atlantic|coastal|deep-sea|bycatch|elasmobranch|chondrichthy|ichthyolog|vertebral|isotope|copepod|parasit|billfish|tagging|acoustic|foraging|biodiversity|population|maldives|atoll|estuar)\b/i;
@@ -1112,7 +1112,7 @@ export async function fetchRecentSharkWorks(perPage = 25): Promise<OpenAlexWork[
     'https://api.openalex.org/works?' +
     new URLSearchParams({
       filter:
-        'title_and_abstract.search:shark|elasmobranch|selachimorpha,has_abstract:true,type:article',
+        'title_and_abstract.search:shark|elasmobranch|selachimorpha|swordfish|sailfish|"bluefin tuna"|mobula|"manta ray",has_abstract:true,type:article',
       sort: 'publication_date:desc',
       'per-page': String(safePerPage),
     });

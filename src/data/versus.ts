@@ -1,0 +1,221 @@
+import type { Lang } from '../lib/i18n';
+
+export interface SpeciesVersusMetrics {
+  maxSpeedKmh: number;
+  speedDisplay: Record<Lang, string>;
+  maxDepthMeters: number;
+  maxLifespanYears: number;
+  superpower: Record<Lang, string>;
+}
+
+export const SPECIES_VERSUS_META: Record<string, SpeciesVersusMetrics> = {
+  'great-white': {
+    maxSpeedKmh: 56,
+    speedDisplay: { fr: '56 km/h', en: '56 km/h' },
+    maxDepthMeters: 1200,
+    maxLifespanYears: 70,
+    superpower: {
+      fr: 'Endothermie régionale (+14 °C) et attaques verticales depuis les abysses.',
+      en: 'Regional endothermy (+14 °C) and breaching ambush strikes from deep water.',
+    },
+  },
+  'scalloped-hammerhead': {
+    maxSpeedKmh: 40,
+    speedDisplay: { fr: '40 km/h', en: '40 km/h' },
+    maxDepthMeters: 1000,
+    maxLifespanYears: 35,
+    superpower: {
+      fr: 'Céphalofoil à vision 360° et plongées en apnée volontaire à 800 m.',
+      en: '360° stereoscopic cephalofoil and breath-holding dives down to 800 m.',
+    },
+  },
+  'whale-shark': {
+    maxSpeedKmh: 5,
+    speedDisplay: { fr: '5 km/h', en: '5 km/h' },
+    maxDepthMeters: 1928,
+    maxLifespanYears: 100,
+    superpower: {
+      fr: 'Plus grand poisson vivant sur Terre (18 m) capable de plonger à près de 2 000 m.',
+      en: 'Largest living fish on Earth (18 m) capable of diving nearly 2,000 m deep.',
+    },
+  },
+  'tiger-shark': {
+    maxSpeedKmh: 32,
+    speedDisplay: { fr: '32 km/h', en: '32 km/h' },
+    maxDepthMeters: 1136,
+    maxLifespanYears: 50,
+    superpower: {
+      fr: 'Dents crénelées en ouvre-boîte capables de briser la carapace des tortues.',
+      en: 'Serrated notched teeth engineered to shear straight through sea turtle shells.',
+    },
+  },
+  'nurse-shark': {
+    maxSpeedKmh: 25,
+    speedDisplay: { fr: '25 km/h', en: '25 km/h' },
+    maxDepthMeters: 130,
+    maxLifespanYears: 30,
+    superpower: {
+      fr: 'Pompage buccal permettant de respirer immobile et aspiration éclair des proies.',
+      en: 'Buccal pumping for motionless breathing and explosive suction feeding.',
+    },
+  },
+  'greenland-shark': {
+    maxSpeedKmh: 3,
+    speedDisplay: { fr: '3 km/h', en: '3 km/h' },
+    maxDepthMeters: 2200,
+    maxLifespanYears: 400,
+    superpower: {
+      fr: 'Record absolu de longévité vertébrée (jusqu’à 400 ans) dans les eaux arctiques.',
+      en: 'Longest-lived vertebrate known on Earth (up to 400 years) in Arctic waters.',
+    },
+  },
+  'shortfin-mako': {
+    maxSpeedKmh: 74,
+    speedDisplay: { fr: '74 km/h', en: '74 km/h' },
+    maxDepthMeters: 740,
+    maxLifespanYears: 35,
+    superpower: {
+      fr: 'Requin le plus rapide au monde avec denticules micro-flexibles anti-traînée.',
+      en: 'Fastest shark on Earth with flexible micro-denticles that suppress drag.',
+    },
+  },
+  'blacktip-reef': {
+    maxSpeedKmh: 35,
+    speedDisplay: { fr: '35 km/h', en: '35 km/h' },
+    maxDepthMeters: 75,
+    maxLifespanYears: 25,
+    superpower: {
+      fr: 'Agilité chirurgicale dans 30 cm d’eau sur les platiers coralliens.',
+      en: 'Pinpoint agility hunting across shallow coral flats barely 30 cm deep.',
+    },
+  },
+  'zebra-shark': {
+    maxSpeedKmh: 18,
+    speedDisplay: { fr: '18 km/h', en: '18 km/h' },
+    maxDepthMeters: 90,
+    maxLifespanYears: 30,
+    superpower: {
+      fr: 'Métamorphose complète des rayures en taches et capacité de parthénogenèse.',
+      en: 'Complete juvenile-to-adult pattern shift and documented parthenogenesis.',
+    },
+  },
+  'goblin-shark': {
+    maxSpeedKmh: 12,
+    speedDisplay: { fr: '12 km/h', en: '12 km/h' },
+    maxDepthMeters: 1300,
+    maxLifespanYears: 60,
+    superpower: {
+      fr: 'Mâchoire catapulte projetée à 3 m/s dans l’obscurité totale des abysses.',
+      en: 'Slingshot jaw projection firing at 3 m/s in pitch-black abyssal depths.',
+    },
+  },
+  'pelagic-thresher': {
+    maxSpeedKmh: 45,
+    speedDisplay: { fr: '45 km/h (queue 80 km/h)', en: '45 km/h (whip 80 km/h)' },
+    maxDepthMeters: 300,
+    maxLifespanYears: 29,
+    superpower: {
+      fr: 'Coup de fouet caudal supersonique créant une onde de choc qui assomme les bancs.',
+      en: 'Overhead tail-whip generating shockwaves that stun schooling sardines.',
+    },
+  },
+  'blue-shark': {
+    maxSpeedKmh: 39,
+    speedDisplay: { fr: '39 km/h', en: '39 km/h' },
+    maxDepthMeters: 1000,
+    maxLifespanYears: 20,
+    superpower: {
+      fr: 'Planeur transocéanique bouclant jusqu’à 9 000 km en exploitant les gyres marins.',
+      en: 'Transoceanic glider cruising up to 9,000 km along warm ocean gyres.',
+    },
+  },
+  'bull-shark': {
+    maxSpeedKmh: 40,
+    speedDisplay: { fr: '40 km/h', en: '40 km/h' },
+    maxDepthMeters: 150,
+    maxLifespanYears: 32,
+    superpower: {
+      fr: 'Osmorégulation rénale unique permettant de remonter l’Amazone sur 3 700 km.',
+      en: 'Kidney osmoregulation enabling 3,700 km journeys up freshwater rivers.',
+    },
+  },
+  'basking-shark': {
+    maxSpeedKmh: 18,
+    speedDisplay: { fr: '18 km/h (sauts rapides)', en: '18 km/h (breaching)' },
+    maxDepthMeters: 1200,
+    maxLifespanYears: 50,
+    superpower: {
+      fr: 'Filtre jusqu’à 2 millions de litres d’eau par heure tout en pouvant sauter hors de l’eau.',
+      en: 'Filters 2 million liters of seawater per hour yet breaches fully airborne.',
+    },
+  },
+  swordfish: {
+    maxSpeedKmh: 97,
+    speedDisplay: { fr: '97 km/h', en: '97 km/h' },
+    maxDepthMeters: 900,
+    maxLifespanYears: 20,
+    superpower: {
+      fr: 'Organe chauffant cérébral (+15 °C) multipliant par 10 la vitesse de vision abyssale.',
+      en: 'Biological brain heater (+15 °C) boosting deep-sea visual speed tenfold.',
+    },
+  },
+  sailfish: {
+    maxSpeedKmh: 110,
+    speedDisplay: { fr: '110 km/h (pointe)', en: '110 km/h (burst)' },
+    maxDepthMeters: 200,
+    maxLifespanYears: 15,
+    superpower: {
+      fr: 'Poisson le plus rapide de la planète, capable d’allumer des flashs bleu électrique en chasse.',
+      en: 'Fastest fish in the ocean, flashing electric-blue stripes during group hunts.',
+    },
+  },
+  'bluefin-tuna': {
+    maxSpeedKmh: 70,
+    speedDisplay: { fr: '70 km/h', en: '70 km/h' },
+    maxDepthMeters: 1000,
+    maxLifespanYears: 40,
+    superpower: {
+      fr: 'Muscles chauffés à +20 °C traversant l’Atlantique entier en moins de 60 jours.',
+      en: 'Warm-blooded muscles (+20 °C) crossing the entire Atlantic in under 60 days.',
+    },
+  },
+  'manta-ray': {
+    maxSpeedKmh: 35,
+    speedDisplay: { fr: '35 km/h', en: '35 km/h' },
+    maxDepthMeters: 1200,
+    maxLifespanYears: 45,
+    superpower: {
+      fr: 'Plus grand ratio cerveau/masse de tous les poissons et envergure géante de 7 m.',
+      en: 'Highest brain-to-body ratio of any fish on a monumental 7 m wingspan.',
+    },
+  },
+};
+
+export interface FeaturedDuel {
+  leftKey: string;
+  rightKey: string;
+  label: Record<Lang, string>;
+}
+
+export const FEATURED_DUELS: FeaturedDuel[] = [
+  {
+    leftKey: 'shortfin-mako',
+    rightKey: 'swordfish',
+    label: { fr: 'Mako vs Espadon', en: 'Mako vs Swordfish' },
+  },
+  {
+    leftKey: 'sailfish',
+    rightKey: 'bluefin-tuna',
+    label: { fr: 'Voilier vs Thon Rouge', en: 'Sailfish vs Bluefin Tuna' },
+  },
+  {
+    leftKey: 'whale-shark',
+    rightKey: 'manta-ray',
+    label: { fr: 'Requin-Baleine vs Raie Manta', en: 'Whale Shark vs Manta Ray' },
+  },
+  {
+    leftKey: 'great-white',
+    rightKey: 'tiger-shark',
+    label: { fr: 'Grand Blanc vs Requin-Tigre', en: 'Great White vs Tiger Shark' },
+  },
+];

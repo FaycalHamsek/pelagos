@@ -87,7 +87,7 @@ const academicCitation = `${data.originalStudyTitle} — ${data.sourceName} (${d
   <Content />
 
   <div slot="after-body" class="space-y-14">
-    <ShareBar lang={lang} title={data.title} citation={academicCitation} />
+    <ShareBar lang={lang} title={data.title} category={data.topicLabel} citation={academicCitation} />
 
     {relatedPosts.length > 0 && (
       <section class="border-t border-rule pt-12">

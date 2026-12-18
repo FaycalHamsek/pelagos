@@ -45,14 +45,14 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
       {
         heading: 'PELAGOS',
         description:
-          'The bilingual editorial journal dedicated to marine science, demystification, and the beauty of sharks.',
+          'The bilingual editorial journal dedicated to marine science, sharks, and great pelagic ocean giants.',
       },
       {
         heading: 'Explore',
         links: [
           { label: 'The Species Index (18)', href: localizeRoute('species', 'en') },
+          { label: '1v1 Species Duel', href: `${localizeRoute('species', 'en')}#duel` },
           { label: 'Ocean Atlas & Depths', href: localizeRoute('atlas', 'en') },
-          { label: 'Size Comparator', href: `${localizeRoute('species', 'en')}#comparateur` },
           { label: 'Science Dispatches', href: localizeRoute('news', 'en') },
           { label: 'RSS Feed', href: localizeRoute('rssPage', 'en') },
           { label: 'About & Methodology', href: localizeRoute('about', 'en') },
@@ -62,8 +62,10 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
         heading: 'Dossiers & Library',
         links: [
           { label: 'Biology & Anatomy', href: localizeRoute('biology', 'en') },
+          { label: 'Great Pelagics & Speed', href: localizeRoute('pelagics', 'en') },
           { label: 'Conservation & Stakes', href: localizeRoute('conservation', 'en') },
           { label: 'Myths & Realities', href: localizeRoute('myths', 'en') },
+          { label: 'Marine Glossary', href: localizeRoute('glossary', 'en') },
           { label: 'PELAGOS Library', href: localizeRoute('readingClub', 'en') },
         ],
       },
@@ -94,14 +96,14 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
     {
       heading: 'PELAGOS',
       description:
-        'La revue éditoriale bilingue dédiée à la science, à la démystification et à la beauté des requins.',
+        'La revue éditoriale bilingue dédiée à la science marine, aux requins et aux grands pélagiques du grand large.',
     },
     {
       heading: 'Explorer',
       links: [
         { label: "L'Index des Espèces (18)", href: localizeRoute('species', 'fr') },
+        { label: "Duel d'Espèces (1v1)", href: `${localizeRoute('species', 'fr')}#duel` },
         { label: 'Atlas & Profondeurs', href: localizeRoute('atlas', 'fr') },
-        { label: 'Comparateur de Tailles', href: `${localizeRoute('species', 'fr')}#comparateur` },
         { label: 'Chroniques Scientifiques', href: localizeRoute('news', 'fr') },
         { label: 'Flux RSS', href: localizeRoute('rssPage', 'fr') },
         { label: 'À propos & Sources', href: localizeRoute('about', 'fr') },
@@ -111,8 +113,10 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
       heading: 'Dossiers & Lectures',
       links: [
         { label: 'Biologie & Anatomie', href: localizeRoute('biology', 'fr') },
+        { label: 'Grands Pélagiques', href: localizeRoute('pelagics', 'fr') },
         { label: 'Conservation & Enjeux', href: localizeRoute('conservation', 'fr') },
         { label: 'Mythes & Réalités', href: localizeRoute('myths', 'fr') },
+        { label: 'Glossaire Marin', href: localizeRoute('glossary', 'fr') },
         { label: 'Club de Lecture', href: localizeRoute('readingClub', 'fr') },
       ],
     },

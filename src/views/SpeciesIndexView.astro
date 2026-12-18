@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SizeComparator from '../components/SizeComparator.astro';
+import SpeciesVersus from '../components/SpeciesVersus.astro';
 import { getHabitatFilters, getIucnMeta } from '../data/navigation';
 import { UI } from '../data/ui';
 import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
@@ -49,6 +50,23 @@ const comparatorItems = speciesList.map((s) => ({
   maxLengthDisplay: s.data.maxLengthDisplay,
   habitatLabel: s.data.habitatLabel,
   silhouetteKey: s.data.silhouetteKey,
+}));
+
+const versusItems = speciesList.map((s) => ({
+  slug: s.data.slug,
+  translationKey: s.data.translationKey,
+  title: s.data.title,
+  scientificName: s.data.scientificName,
+  speciesGroup: s.data.speciesGroup,
+  habitatLabel: s.data.habitatLabel,
+  iucnCode: s.data.iucnCode,
+  iucnLabel: s.data.iucnLabel,
+  maxLengthMeters: s.data.maxLengthMeters,
+  maxLengthDisplay: s.data.maxLengthDisplay,
+  maxDepthDisplay: s.data.maxDepthDisplay,
+  lifespanDisplay: s.data.lifespanDisplay,
+  diet: s.data.diet,
+  imageSrc: s.data.cardImage.src,
 }));
 ---
 
@@ -237,7 +255,10 @@ const comparatorItems = speciesList.map((s) => ({
       </button>
     </div>
 
-    <!-- Interactive 10-Species Size Comparator -->
+    <!-- Interactive 1v1 Head-to-Head Species Duel -->
+    <SpeciesVersus lang={lang} species={versusItems} />
+
+    <!-- Interactive 18-Species Size Comparator -->
     <SizeComparator lang={lang} species={comparatorItems} />
   </div>
 </BaseLayout>

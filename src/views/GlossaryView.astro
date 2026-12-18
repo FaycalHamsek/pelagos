@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GLOSSARY_CATEGORIES, GLOSSARY_TERMS } from '../data/glossary';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const altUrl = localizeRoute('glossary', getOppositeLang(lang));
+
+const sortedTerms = [...GLOSSARY_TERMS].sort((a, b) =>
+  a.term[lang].localeCompare(b.term[lang], lang)
+);
+
+const categoryLabelMap = Object.fromEntries(
+  GLOSSARY_CATEGORIES.map((c) => [c.key, c.label[lang]])
+);
+
+const copy =
+  lang === 'fr'
+    ? {
+        tag: 'Lexique Scientifique',
+        title: 'Glossaire Marin PELAGOS',
+        subtitle:
+          'Vingt notions essentielles de biologie marine, d’écologie pélagique et de conservation pour lire nos chroniques scientifiques sans jargon opaque.',
+        searchPlaceholder: 'Rechercher un terme (ex. ADNe, rete mirabile, UICN)…',
+        examplePrefix: 'Exemple :',
+        emptyState: 'Aucun terme ne correspond à votre recherche.',
+        ctaNews: 'Lire les chroniques scientifiques',
+      }
+    : {
+        tag: 'Scientific Lexicon',
+        title: 'PELAGOS Marine Glossary',
+        subtitle:
+          'Twenty essential terms in marine biology, pelagic ecology, and conservation so every science dispatch reads clearly without academic jargon.',
+        searchPlaceholder: 'Search a term (e.g. eDNA, rete mirabile, IUCN)…',
+        examplePrefix: 'Example:',
+        emptyState: 'No glossary term matches your query.',
+        ctaNews: 'Read science dispatches',
+      };
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.subtitle}
+  alternateUrl={altUrl}
+>
+  <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
+    <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+      <span class="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>{copy.tag} • {sortedTerms.length}</span>
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
+        {copy.title}
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">
+        {copy.subtitle}
+      </p>
+    </header>
+
+    <!-- Category & Search Bar -->
+    <div
+      data-glossary-controls
+      class="border-y border-rule py-5 mb-12 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+    >
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3" role="group">
+        {GLOSSARY_CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            data-glossary-cat-btn={cat.key}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer',
+              idx === 0
+                ? 'border-accent text-ink font-medium'
+                : 'border-transparent text-muted hover:text-accent',
+            ]}
+          >
+            {cat.label[lang]}
+          </button>
+        ))}
+      </div>
+
+      <div class="w-full lg:w-80">
+        <label for="glossary-search-input" class="sr-only">{copy.searchPlaceholder}</label>
+        <input
+          id="glossary-search-input"
+          type="search"
+          data-glossary-query
+          placeholder={copy.searchPlaceholder}
+          class="w-full border border-rule-light bg-paper px-3.5 py-2 text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-ink"
+        />
+      </div>
+    </div>
+
+    <!-- Glossary Entries Grid -->
+    <div data-glossary-grid class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+      {sortedTerms.map((item) => (
+        <article
+          id={item.id}
+          data-glossary-card
+          data-category={item.category}
+          data-search={`${item.term.fr} ${item.term.en} ${item.definition[lang]} ${item.exampleSpecies?.[lang] ?? ''}`}
+          class="border border-rule-light hover:border-ink bg-surface p-6 sm:p-7 transition-colors scroll-mt-10"
+        >
+          <span class="block font-mono text-[0.65rem] uppercase tracking-[0.16em] text-accent font-medium mb-2">
+            {categoryLabelMap[item.category]}
+          </span>
+          <h2 class="font-serif text-2xl font-normal text-ink leading-snug mb-3">
+            {item.term[lang]}
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            {item.definition[lang]}
+          </p>
+          {item.exampleSpecies && (
+            <p class="mt-4 pt-3 border-t border-rule-light font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">
+              <strong class="text-ink">{copy.examplePrefix}</strong> {item.exampleSpecies[lang]}
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <div
+      data-glossary-empty
+      class="hidden border border-rule-light bg-surface py-14 px-6 text-center my-8"
+    >
+      <p class="font-serif text-2xl text-ink">{copy.emptyState}</p>
+    </div>
+
+    <div class="text-center pt-4">
+      <a
+        href={withBase(localizeRoute('news', lang))}
+        class="inline-flex items-center gap-2 bg-accent-strong text-white px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] font-medium hover:opacity-90 transition-opacity"
+      >
+        <span>{copy.ctaNews}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { normalizeSearchText, tokenizeSearch } from '../lib/text';
+
+  function initGlossary() {
+    const controls = document.querySelector<HTMLElement>('[data-glossary-controls]');
+    const grid = document.querySelector<HTMLElement>('[data-glossary-grid]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-glossary-empty]');
+    if (!controls || !grid) return;
+
+    const buttons = Array.from(
+      controls.querySelectorAll<HTMLButtonElement>('[data-glossary-cat-btn]')
+    );
+    const input = controls.querySelector<HTMLInputElement>('[data-glossary-query]');
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-glossary-card]'));
+
+    let activeCat = 'tous';
+
+    const apply = () => {
+      const tokens = tokenizeSearch(input?.value || '');
+      let visibleCount = 0;
+
+      for (const card of cards) {
+        const catOk = activeCat === 'tous' || card.dataset.category === activeCat;
+        const hay = normalizeSearchText(card.dataset.search || '');
+        const textOk = tokens.length === 0 || tokens.every((t) => hay.includes(t));
+        const show = catOk && textOk;
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      }
+
+      emptyEl?.classList.toggle('hidden', visibleCount > 0);
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.glossaryCatBtn || 'tous';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('border-accent', active);
+          b.classList.toggle('text-ink', active);
+          b.classList.toggle('font-medium', active);
+          b.classList.toggle('border-transparent', !active);
+          b.classList.toggle('text-muted', !active);
+        });
+        apply();
+      });
+    });
+
+    input?.addEventListener('input', apply);
+  }
+
+  document.addEventListener('astro:page-load', initGlossary);
+</script>

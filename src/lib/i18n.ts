@@ -8,6 +8,8 @@ export type RouteKey =
   | 'biology'
   | 'conservation'
   | 'myths'
+  | 'pelagics'
+  | 'glossary'
   | 'podcast'
   | 'readingClub'
   | 'searchIndex'
@@ -23,6 +25,8 @@ export const ROUTE_PAIRS: Record<RouteKey, Record<Lang, string>> = {
   biology: { fr: '/biologie', en: '/en/biology' },
   conservation: { fr: '/conservation', en: '/en/conservation' },
   myths: { fr: '/mythes', en: '/en/myths' },
+  pelagics: { fr: '/pelagiques', en: '/en/pelagics' },
+  glossary: { fr: '/glossaire', en: '/en/glossary' },
   podcast: { fr: '/podcast', en: '/en/podcast' },
   readingClub: { fr: '/club-de-lecture', en: '/en/reading-club' },
   searchIndex: { fr: '/search.json', en: '/en/search.json' },

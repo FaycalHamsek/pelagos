@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { BOOKS, BOOK_CATEGORIES } from '../data/books';
+import { GLOSSARY_TERMS } from '../data/glossary';
 import { UI } from '../data/ui';
 import { VIDEOS } from '../data/videos';
 import type { SearchDocument } from '../lib/filtering';
@@ -43,6 +44,7 @@ export async function buildSearchDocuments(lang: Lang): Promise<SearchDocument[]
     biology: localizeRoute('biology', lang),
     conservation: localizeRoute('conservation', lang),
     myths: localizeRoute('myths', lang),
+    pelagics: localizeRoute('pelagics', lang),
   };
 
   for (const d of dossiersAll) {
@@ -124,6 +126,17 @@ export async function buildSearchDocuments(lang: Lang): Promise<SearchDocument[]
       subtitle: `${b.author} — ${b.summary[lang]}`,
       url: withBase(localizeRoute('readingClub', lang)),
       keywords: `${b.author} ${b.category} ${bookCatLabelMap[b.category] ?? ''}`,
+    });
+  }
+
+  for (const g of GLOSSARY_TERMS) {
+    docs.push({
+      type: 'dossier',
+      typeLabel: lang === 'fr' ? 'Glossaire' : 'Glossary',
+      title: g.term[lang],
+      subtitle: g.definition[lang],
+      url: withBase(`${localizeRoute('glossary', lang)}#${g.id}`),
+      keywords: `${g.term.fr} ${g.term.en} ${g.category} ${g.exampleSpecies?.[lang] ?? ''}`,
     });
   }
 

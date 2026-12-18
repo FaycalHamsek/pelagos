@@ -1,0 +1,407 @@
+---
+import { FEATURED_DUELS, SPECIES_VERSUS_META } from '../data/versus';
+import { localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+export interface VersusSpeciesInput {
+  slug: string;
+  translationKey: string;
+  title: string;
+  scientificName: string;
+  speciesGroup: 'requins' | 'pelagiques';
+  habitatLabel: string;
+  iucnCode: string;
+  iucnLabel: string;
+  maxLengthMeters: number;
+  maxLengthDisplay: string;
+  maxDepthDisplay: string;
+  lifespanDisplay: string;
+  diet: string;
+  imageSrc: string;
+}
+
+interface Props {
+  lang: Lang;
+  species: VersusSpeciesInput[];
+}
+
+const { lang, species } = Astro.props;
+const speciesBase = localizeRoute('species', lang);
+
+const payload = species.map((sp) => {
+  const m = SPECIES_VERSUS_META[sp.translationKey] ?? {
+    maxSpeedKmh: 30,
+    speedDisplay: { fr: '30 km/h', en: '30 km/h' },
+    maxDepthMeters: 300,
+    maxLifespanYears: 30,
+    superpower: { fr: sp.habitatLabel, en: sp.habitatLabel },
+  };
+  return {
+    slug: sp.slug,
+    key: sp.translationKey,
+    href: withBase(`${speciesBase}/${sp.slug}`),
+    title: sp.title,
+    scientificName: sp.scientificName,
+    groupLabel:
+      sp.speciesGroup === 'pelagiques'
+        ? lang === 'fr'
+          ? 'Grand Pélagique'
+          : 'Great Pelagic'
+        : lang === 'fr'
+          ? 'Requin'
+          : 'Shark',
+    iucn: `${sp.iucnCode} • ${sp.iucnLabel}`,
+    imageSrc: sp.imageSrc,
+    lengthVal: sp.maxLengthMeters,
+    lengthDisplay: sp.maxLengthDisplay,
+    speedVal: m.maxSpeedKmh,
+    speedDisplay: m.speedDisplay[lang],
+    depthVal: m.maxDepthMeters,
+    depthDisplay: sp.maxDepthDisplay,
+    lifeVal: m.maxLifespanYears,
+    lifeDisplay: sp.lifespanDisplay,
+    diet: sp.diet,
+    superpower: m.superpower[lang],
+  };
+});
+
+const defaultLeft = payload.find((p) => p.key === 'shortfin-mako') ?? payload[0];
+const defaultRight = payload.find((p) => p.key === 'swordfish') ?? payload[1] ?? payload[0];
+
+const copy =
+  lang === 'fr'
+    ? {
+        tag: 'Face-à-Face • 1 contre 1',
+        title: 'Duel d’Espèces Marines',
+        subtitle:
+          'Comparez côte à côte n’importe lequel de nos 14 requins et 4 grands pélagiques : vitesse, taille, plongée, longévité et avantage évolutif.',
+        featuredLabel: 'Duels populaires :',
+        leftLabel: 'Espèce A',
+        rightLabel: 'Espèce B',
+        metrics: {
+          length: 'Longueur max.',
+          speed: 'Vitesse de pointe',
+          depth: 'Profondeur max.',
+          life: 'Longévité estimée',
+        },
+        dietLabel: 'Régime',
+        superpowerLabel: 'Atout biologique',
+        readProfile: 'Lire la fiche →',
+      }
+    : {
+        tag: 'Head-to-Head • 1 vs 1',
+        title: 'Ocean Species Duel',
+        subtitle:
+          'Compare any two of our 14 sharks and 4 great pelagics side by side across top speed, maximum length, diving depth, lifespan, and evolutionary edge.',
+        featuredLabel: 'Featured duels:',
+        leftLabel: 'Species A',
+        rightLabel: 'Species B',
+        metrics: {
+          length: 'Max length',
+          speed: 'Top speed',
+          depth: 'Max depth',
+          life: 'Est. lifespan',
+        },
+        dietLabel: 'Diet',
+        superpowerLabel: 'Biological edge',
+        readProfile: 'Read full profile →',
+      };
+---
+
+<section
+  id="duel"
+  data-species-versus
+  class="border border-rule bg-paper p-6 sm:p-10 mt-16 scroll-mt-10"
+>
+  <script
+    type="application/json"
+    data-versus-payload
+    set:html={JSON.stringify(payload).replace(/</g, '\\u003c')}
+  />
+
+  <div class="pb-7 border-b border-rule mb-7">
+    <span class="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent font-medium mb-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+      <span>{copy.tag}</span>
+    </span>
+    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink mb-2">
+      {copy.title}
+    </h2>
+    <p class="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+      {copy.subtitle}
+    </p>
+  </div>
+
+  <!-- Featured Quick-Pick Duels -->
+  <div class="flex flex-wrap items-center gap-2 mb-7">
+    <span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mr-1">
+      {copy.featuredLabel}
+    </span>
+    {FEATURED_DUELS.map((duel, idx) => (
+      <button
+        type="button"
+        data-duel-preset-left={duel.leftKey}
+        data-duel-preset-right={duel.rightKey}
+        class:list={[
+          'px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] border transition-colors cursor-pointer',
+          idx === 0
+            ? 'border-accent text-accent bg-surface font-medium'
+            : 'border-rule-light text-muted hover:border-ink hover:text-ink bg-paper',
+        ]}
+      >
+        {duel.label[lang]}
+      </button>
+    ))}
+  </div>
+
+  <!-- Selectors -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+    <div>
+      <label for="versus-select-left" class="block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mb-1.5">
+        {copy.leftLabel}
+      </label>
+      <select
+        id="versus-select-left"
+        data-versus-left
+        class="w-full border border-rule bg-surface px-4 py-2.5 font-serif text-lg text-ink focus:outline-none focus:border-accent"
+      >
+        {payload.map((sp) => (
+          <option value={sp.key} selected={sp.key === defaultLeft.key}>
+            {sp.title} ({sp.groupLabel})
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <div>
+      <label for="versus-select-right" class="block font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mb-1.5">
+        {copy.rightLabel}
+      </label>
+      <select
+        id="versus-select-right"
+        data-versus-right
+        class="w-full border border-rule bg-surface px-4 py-2.5 font-serif text-lg text-ink focus:outline-none focus:border-accent"
+      >
+        {payload.map((sp) => (
+          <option value={sp.key} selected={sp.key === defaultRight.key}>
+            {sp.title} ({sp.groupLabel})
+          </option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Identity Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    {[
+      { side: 'left', item: defaultLeft },
+      { side: 'right', item: defaultRight },
+    ].map(({ side, item }) => (
+      <div data-versus-card={side} class="border border-rule-light bg-surface overflow-hidden">
+        <div class="aspect-[16/9] overflow-hidden bg-paper">
+          <img
+            data-v-img
+            src={item.imageSrc}
+            alt={item.title}
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] mb-2">
+            <span data-v-group class="text-accent font-medium">{item.groupLabel}</span>
+            <span data-v-iucn class="text-subtle">{item.iucn}</span>
+          </div>
+          <h3 data-v-title class="font-serif text-2xl font-normal text-ink leading-snug">
+            {item.title}
+          </h3>
+          <p data-v-sci class="text-xs italic text-muted mb-4">{item.scientificName}</p>
+          <p class="text-xs text-muted mb-2">
+            <strong class="font-mono uppercase tracking-[0.1em] text-ink">{copy.dietLabel} :</strong>{' '}
+            <span data-v-diet>{item.diet}</span>
+          </p>
+          <p class="text-sm text-ink-soft leading-relaxed mb-4 border-l-2 border-accent pl-3">
+            <strong class="block font-mono text-[0.64rem] uppercase tracking-[0.14em] text-accent mb-0.5">
+              {copy.superpowerLabel}
+            </strong>
+            <span data-v-power>{item.superpower}</span>
+          </p>
+          <a
+            data-v-link
+            href={item.href}
+            class="font-mono text-xs uppercase tracking-[0.14em] text-accent font-medium hover:underline"
+          >
+            {copy.readProfile}
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Head-to-Head Metric Bars -->
+  <div class="border-t border-rule pt-6 space-y-5">
+    {[
+      { key: 'speed', label: copy.metrics.speed, left: defaultLeft.speedDisplay, right: defaultRight.speedDisplay },
+      { key: 'length', label: copy.metrics.length, left: defaultLeft.lengthDisplay, right: defaultRight.lengthDisplay },
+      { key: 'depth', label: copy.metrics.depth, left: defaultLeft.depthDisplay, right: defaultRight.depthDisplay },
+      { key: 'life', label: copy.metrics.life, left: defaultLeft.lifeDisplay, right: defaultRight.lifeDisplay },
+    ].map((row) => (
+      <div data-metric-row={row.key}>
+        <div class="grid grid-cols-3 items-baseline gap-2 mb-1.5 font-mono text-xs">
+          <span data-m-left-val class="text-ink font-medium">{row.left}</span>
+          <span class="text-center text-[0.68rem] uppercase tracking-[0.14em] text-subtle">
+            {row.label}
+          </span>
+          <span data-m-right-val class="text-right text-ink font-medium">{row.right}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="h-2 bg-surface border border-rule-light flex justify-end overflow-hidden">
+            <div data-m-left-bar class="h-full bg-ink transition-[width] duration-300" style="width: 50%"></div>
+          </div>
+          <div class="h-2 bg-surface border border-rule-light overflow-hidden">
+            <div data-m-right-bar class="h-full bg-accent-strong transition-[width] duration-300" style="width: 50%"></div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  interface VersusItem {
+    key: string;
+    href: string;
+    title: string;
+    scientificName: string;
+    groupLabel: string;
+    iucn: string;
+    imageSrc: string;
+    lengthVal: number;
+    lengthDisplay: string;
+    speedVal: number;
+    speedDisplay: string;
+    depthVal: number;
+    depthDisplay: string;
+    lifeVal: number;
+    lifeDisplay: string;
+    diet: string;
+    superpower: string;
+  }
+
+  function initSpeciesVersus() {
+    const root = document.querySelector<HTMLElement>('[data-species-versus]');
+    if (!root) return;
+    const rawJson = root.querySelector<HTMLScriptElement>('[data-versus-payload]')?.textContent;
+    if (!rawJson) return;
+
+    const items = JSON.parse(rawJson) as VersusItem[];
+    const byKey = new Map(items.map((i) => [i.key, i]));
+
+    const leftSel = root.querySelector<HTMLSelectElement>('[data-versus-left]');
+    const rightSel = root.querySelector<HTMLSelectElement>('[data-versus-right]');
+    const presetBtns = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[data-duel-preset-left]')
+    );
+
+    const updateCard = (side: 'left' | 'right', sp: VersusItem) => {
+      const card = root.querySelector<HTMLElement>(`[data-versus-card="${side}"]`);
+      if (!card) return;
+      const img = card.querySelector<HTMLImageElement>('[data-v-img]');
+      if (img) {
+        img.src = sp.imageSrc;
+        img.alt = sp.title;
+      }
+      const setText = (sel: string, val: string) => {
+        const el = card.querySelector<HTMLElement>(sel);
+        if (el) el.textContent = val;
+      };
+      setText('[data-v-group]', sp.groupLabel);
+      setText('[data-v-iucn]', sp.iucn);
+      setText('[data-v-title]', sp.title);
+      setText('[data-v-sci]', sp.scientificName);
+      setText('[data-v-diet]', sp.diet);
+      setText('[data-v-power]', sp.superpower);
+      const link = card.querySelector<HTMLAnchorElement>('[data-v-link]');
+      if (link) link.href = sp.href;
+    };
+
+    const updateMetric = (
+      rowKey: string,
+      lVal: number,
+      lText: string,
+      rVal: number,
+      rText: string
+    ) => {
+      const row = root.querySelector<HTMLElement>(`[data-metric-row="${rowKey}"]`);
+      if (!row) return;
+      const max = Math.max(lVal, rVal, 1);
+      const lPct = Math.max(8, Math.round((lVal / max) * 100));
+      const rPct = Math.max(8, Math.round((rVal / max) * 100));
+
+      const lEl = row.querySelector<HTMLElement>('[data-m-left-val]');
+      const rEl = row.querySelector<HTMLElement>('[data-m-right-val]');
+      const lBar = row.querySelector<HTMLElement>('[data-m-left-bar]');
+      const rBar = row.querySelector<HTMLElement>('[data-m-right-bar]');
+
+      if (lEl) {
+        lEl.textContent = lText;
+        lEl.classList.toggle('text-accent', lVal > rVal);
+        lEl.classList.toggle('text-ink', lVal <= rVal);
+      }
+      if (rEl) {
+        rEl.textContent = rText;
+        rEl.classList.toggle('text-accent', rVal > lVal);
+        rEl.classList.toggle('text-ink', rVal <= lVal);
+      }
+      if (lBar) {
+        lBar.style.width = `${lPct}%`;
+        lBar.classList.toggle('bg-accent-strong', lVal > rVal);
+        lBar.classList.toggle('bg-ink', lVal <= rVal);
+      }
+      if (rBar) {
+        rBar.style.width = `${rPct}%`;
+        rBar.classList.toggle('bg-accent-strong', rVal > lVal);
+        rBar.classList.toggle('bg-ink', rVal <= lVal);
+      }
+    };
+
+    const render = () => {
+      const left = byKey.get(leftSel?.value || '') ?? items[0];
+      const right = byKey.get(rightSel?.value || '') ?? items[1] ?? items[0];
+      if (!left || !right) return;
+
+      updateCard('left', left);
+      updateCard('right', right);
+      updateMetric('speed', left.speedVal, left.speedDisplay, right.speedVal, right.speedDisplay);
+      updateMetric('length', left.lengthVal, left.lengthDisplay, right.lengthVal, right.lengthDisplay);
+      updateMetric('depth', left.depthVal, left.depthDisplay, right.depthVal, right.depthDisplay);
+      updateMetric('life', left.lifeVal, left.lifeDisplay, right.lifeVal, right.lifeDisplay);
+
+      presetBtns.forEach((btn) => {
+        const match =
+          btn.dataset.duelPresetLeft === left.key && btn.dataset.duelPresetRight === right.key;
+        btn.classList.toggle('border-accent', match);
+        btn.classList.toggle('text-accent', match);
+        btn.classList.toggle('bg-surface', match);
+        btn.classList.toggle('font-medium', match);
+        btn.classList.toggle('border-rule-light', !match);
+        btn.classList.toggle('text-muted', !match);
+        btn.classList.toggle('bg-paper', !match);
+      });
+    };
+
+    leftSel?.addEventListener('change', render);
+    rightSel?.addEventListener('change', render);
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (leftSel && btn.dataset.duelPresetLeft) leftSel.value = btn.dataset.duelPresetLeft;
+        if (rightSel && btn.dataset.duelPresetRight) rightSel.value = btn.dataset.duelPresetRight;
+        render();
+      });
+    });
+
+    render();
+  }
+
+  document.addEventListener('astro:page-load', initSpeciesVersus);
+</script>

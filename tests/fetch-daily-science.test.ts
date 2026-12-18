@@ -505,4 +505,51 @@ describe('OpenAlex daily science scraper helpers', () => {
     expect(frDispatch.translationKey).toBe(enDispatch.translationKey);
     expect(enDispatch.title).toBe(candidate.originalStudyTitle);
   });
+
+  it('accepts peer-reviewed studies on Great Pelagics (swordfish, sailfish, bluefin tuna, manta ray)', () => {
+    const swordfishWork = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W888',
+      doi: 'https://doi.org/10.1093/icesjms/swordfish2026',
+      title: 'Vertical migration and thermal ecology of swordfish (Xiphias gladius) in the Atlantic Ocean',
+      publication_year: 2026,
+      primary_location: { source: { display_name: 'ICES Journal of Marine Science' } },
+      abstract_inverted_index: {
+        Satellite: [0],
+        telemetry: [1],
+        tracks: [2],
+        pelagic: [3],
+        swordfish: [4],
+        diving: [5],
+        across: [6],
+        oceanic: [7],
+        'habitats.': [8],
+      },
+    });
+    expect(swordfishWork).not.toBeNull();
+    expect(swordfishWork!.speciesFr).toContain('espadon');
+    expect(swordfishWork!.speciesEn).toContain('swordfish');
+
+    const mantaWork = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W889',
+      doi: 'https://doi.org/10.1007/manta2026',
+      title: 'Conservation corridors for giant oceanic manta rays (Mobula birostris) across reef sanctuaries',
+      publication_year: 2026,
+      primary_location: { source: { display_name: 'Marine Ecology Progress Series' } },
+      abstract_inverted_index: {
+        Acoustic: [0],
+        tracking: [1],
+        reveals: [2],
+        critical: [3],
+        marine: [4],
+        sanctuary: [5],
+        habitats: [6],
+        for: [7],
+        manta: [8],
+        'rays.': [9],
+      },
+    });
+    expect(mantaWork).not.toBeNull();
+    expect(mantaWork!.speciesFr).toContain('raie-manta-oceanique');
+    expect(mantaWork!.speciesEn).toContain('giant-oceanic-manta-ray');
+  });
 });

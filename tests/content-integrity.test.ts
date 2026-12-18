@@ -56,12 +56,12 @@ describe('bilingual content collections integrity', () => {
     expect(pelagics).toHaveLength(4);
   });
 
-  it('has 3 FR and 3 EN dossiers with paired translationKeys', () => {
+  it('has 4 FR and 4 EN dossiers with paired translationKeys', () => {
     const frFiles = listMdFiles(join(CONTENT_DIR, 'dossiers', 'fr'));
     const enFiles = listMdFiles(join(CONTENT_DIR, 'dossiers', 'en'));
 
-    expect(frFiles).toHaveLength(3);
-    expect(enFiles).toHaveLength(3);
+    expect(frFiles).toHaveLength(4);
+    expect(enFiles).toHaveLength(4);
 
     const frKeys = frFiles.map((f) => extractFrontmatterField(readFileSync(f, 'utf-8'), 'translationKey')).sort();
     const enKeys = enFiles.map((f) => extractFrontmatterField(readFileSync(f, 'utf-8'), 'translationKey')).sort();

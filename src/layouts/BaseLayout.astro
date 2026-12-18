@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
+import BookmarksDrawer from '../components/BookmarksDrawer.astro';
 import defaultOgHero from '../assets/images/grand-requin-blanc-hero.jpg';
 import { UI } from '../data/ui';
 import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
@@ -147,5 +148,14 @@ const jsonLd =
     </main>
     <Footer lang={lang} />
     <SearchModal lang={lang} />
+    <BookmarksDrawer lang={lang} />
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline>
+          window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        </script>
+        <script defer src="/_vercel/insights/script.js"></script>
+      </>
+    )}
   </body>
 </html>

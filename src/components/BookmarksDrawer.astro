@@ -1,0 +1,223 @@
+---
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy =
+  lang === 'fr'
+    ? {
+        title: 'Ma Liste de Lecture',
+        subtitle: 'Articles et fiches sauvegardés localement dans votre navigateur.',
+        empty:
+          'Aucun favori pour le moment. Cliquez sur « Sauvegarder » en bas d’un article ou d’une fiche espèce pour le retrouver ici.',
+        clearAll: 'Tout effacer',
+        remove: 'Retirer',
+        close: 'Fermer',
+      }
+    : {
+        title: 'My Reading List',
+        subtitle: 'Articles and species profiles saved locally in your browser.',
+        empty:
+          'No saved items yet. Click "Save" at the end of any dispatch, dossier, or species profile to keep it here.',
+        clearAll: 'Clear all',
+        remove: 'Remove',
+        close: 'Close',
+      };
+---
+
+<div
+  id="pelagos-bookmarks-drawer"
+  data-bookmarks-drawer
+  data-empty-text={copy.empty}
+  data-remove-label={copy.remove}
+  class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex justify-end"
+  role="dialog"
+  aria-modal="true"
+  aria-label={copy.title}
+>
+  <div class="w-full max-w-md bg-paper border-l border-rule h-full flex flex-col justify-between p-6 overflow-y-auto shadow-2xl">
+    <div>
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-rule mb-6">
+        <div>
+          <span class="block font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent font-medium mb-1">
+            PELAGOS
+          </span>
+          <h2 class="font-serif text-2xl font-normal text-ink">{copy.title}</h2>
+          <p class="text-xs text-muted mt-1">{copy.subtitle}</p>
+        </div>
+        <button
+          type="button"
+          data-bookmarks-close
+          class="font-mono text-xs uppercase tracking-[0.14em] border border-ink px-3 py-1.5 text-ink hover:border-accent hover:text-accent cursor-pointer shrink-0"
+        >
+          {copy.close} ✕
+        </button>
+      </div>
+
+      <div data-bookmarks-list class="divide-y divide-rule-light"></div>
+    </div>
+
+    <div class="pt-5 border-t border-rule-light flex items-center justify-between gap-3">
+      <span data-bookmarks-drawer-count class="font-mono text-xs text-subtle">0</span>
+      <button
+        type="button"
+        data-bookmarks-clear
+        class="hidden font-mono text-xs uppercase tracking-[0.14em] text-accent hover:underline cursor-pointer"
+      >
+        {copy.clearAll}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const BOOKMARKS_KEY = 'pelagos_bookmarks_v1';
+
+  interface BookmarkEntry {
+    url: string;
+    title: string;
+    category: string;
+  }
+
+  function readBookmarks(): BookmarkEntry[] {
+    try {
+      const raw = localStorage.getItem(BOOKMARKS_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeBookmarks(items: BookmarkEntry[]) {
+    try {
+      localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(items));
+    } catch {
+      // ignore storage errors
+    }
+    window.dispatchEvent(new CustomEvent('pelagos:bookmarks-changed'));
+  }
+
+  function initBookmarksDrawer() {
+    const drawer = document.querySelector<HTMLElement>('[data-bookmarks-drawer]');
+    if (!drawer) return;
+
+    const listEl = drawer.querySelector<HTMLElement>('[data-bookmarks-list]');
+    const countEl = drawer.querySelector<HTMLElement>('[data-bookmarks-drawer-count]');
+    const clearBtn = drawer.querySelector<HTMLButtonElement>('[data-bookmarks-clear]');
+    const closeBtn = drawer.querySelector<HTMLButtonElement>('[data-bookmarks-close]');
+    const emptyText = drawer.dataset.emptyText || '';
+    const removeLabel = drawer.dataset.removeLabel || 'Remove';
+
+    const syncBadgesAndList = () => {
+      const items = readBookmarks();
+
+      document.querySelectorAll<HTMLElement>('[data-bookmarks-count]').forEach((badge) => {
+        badge.textContent = String(items.length);
+        badge.classList.toggle('hidden', items.length === 0);
+      });
+
+      if (countEl) {
+        countEl.textContent = `${items.length}`;
+      }
+      clearBtn?.classList.toggle('hidden', items.length === 0);
+
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      if (items.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'py-8 text-sm text-muted leading-relaxed';
+        p.textContent = emptyText;
+        listEl.appendChild(p);
+        return;
+      }
+
+      for (const item of items) {
+        const row = document.createElement('div');
+        row.className = 'py-4 flex items-start justify-between gap-3';
+
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.className = 'group block min-w-0';
+        link.addEventListener('click', closeDrawer);
+
+        const cat = document.createElement('span');
+        cat.className =
+          'block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-accent font-medium mb-1';
+        cat.textContent = item.category || 'PELAGOS';
+
+        const title = document.createElement('span');
+        title.className = 'font-serif text-lg text-ink group-hover:underline block leading-snug';
+        title.textContent = item.title;
+
+        link.append(cat, title);
+
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.className =
+          'font-mono text-[0.68rem] uppercase text-subtle hover:text-accent cursor-pointer shrink-0 pt-1';
+        rmBtn.setAttribute('aria-label', `${removeLabel}: ${item.title}`);
+        rmBtn.textContent = '✕';
+        rmBtn.addEventListener('click', () => {
+          writeBookmarks(readBookmarks().filter((b) => b.url !== item.url));
+        });
+
+        row.append(link, rmBtn);
+        listEl.appendChild(row);
+      }
+    };
+
+    const openDrawer = () => {
+      syncBadgesAndList();
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    };
+
+    const closeDrawer = () => {
+      drawer.classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-bookmarks-open]').forEach((btn) => {
+      btn.addEventListener('click', openDrawer);
+    });
+
+    closeBtn?.addEventListener('click', closeDrawer);
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) closeDrawer();
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      writeBookmarks([]);
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+        closeDrawer();
+      }
+    };
+
+    window.addEventListener('pelagos:bookmarks-changed', syncBadgesAndList);
+    document.addEventListener('keydown', onKeyDown);
+    syncBadgesAndList();
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        window.removeEventListener('pelagos:bookmarks-changed', syncBadgesAndList);
+        document.removeEventListener('keydown', onKeyDown);
+        document.body.style.overflow = '';
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener('astro:page-load', initBookmarksDrawer);
+</script>
