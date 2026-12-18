@@ -4,6 +4,7 @@ import {
   actualiteTopicValues,
   habitatCategoryValues,
   iucnCodeValues,
+  speciesGroupValues,
 } from './lib/article-schema';
 
 const especes = defineCollection({
@@ -21,6 +22,7 @@ const especes = defineCollection({
       scientificName: z.string().min(2),
       order: z.string().min(2),
       family: z.string().min(2),
+      speciesGroup: z.enum(speciesGroupValues).default('requins'),
       habitatCategory: z.enum(habitatCategoryValues),
       habitatLabel: z.string().min(2),
       iucnCode: z.enum(iucnCodeValues),

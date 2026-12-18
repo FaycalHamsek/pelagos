@@ -1,11 +1,12 @@
 import { normalizeSearchText, tokenizeSearch } from './text';
-import type { ActualiteTopic, HabitatCategory, IucnCode } from './article-schema';
+import type { ActualiteTopic, HabitatCategory, IucnCode, SpeciesGroup } from './article-schema';
 
 export interface SpeciesFilterItem {
   slug: string;
   title: string;
   scientificName: string;
   family: string;
+  speciesGroup?: SpeciesGroup;
   habitatCategory: HabitatCategory;
   habitatLabel?: string;
   iucnCode: IucnCode;
@@ -16,6 +17,7 @@ export interface SpeciesFilterItem {
 export type SpeciesSortOption = 'name' | 'length-desc' | 'length-asc' | 'threat-desc';
 
 export interface SpeciesFilterState {
+  group?: SpeciesGroup | 'tous';
   habitat: HabitatCategory | 'tous';
   iucn: IucnCode | 'tous';
   query: string;
@@ -37,6 +39,10 @@ export function filterAndSortSpecies<T extends SpeciesFilterItem>(
   const tokens = tokenizeSearch(state.query);
 
   const filtered = items.filter((item) => {
+    const itemGroup = item.speciesGroup ?? 'requins';
+    if (state.group && state.group !== 'tous' && itemGroup !== state.group) {
+      return false;
+    }
     if (state.habitat !== 'tous' && item.habitatCategory !== state.habitat) {
       return false;
     }

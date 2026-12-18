@@ -13,6 +13,14 @@ import makoImg from '../assets/images/requin-mako-hero.jpg';
 import blacktipImg from '../assets/images/requin-pointes-noires-hero.jpg';
 import zebraImg from '../assets/images/requin-zebre-hero.png';
 import goblinImg from '../assets/images/requin-lutin-hero.jpg';
+import thresherImg from '../assets/images/requin-renard-hero.jpg';
+import blueSharkImg from '../assets/images/requin-bleu-hero.jpg';
+import bullSharkImg from '../assets/images/requin-bouledogue-hero.jpg';
+import baskingSharkImg from '../assets/images/requin-pelerin-hero.jpg';
+import swordfishImg from '../assets/images/espadon-hero.jpg';
+import sailfishImg from '../assets/images/voilier-hero.jpg';
+import bluefinImg from '../assets/images/thon-rouge-hero.jpg';
+import mantaImg from '../assets/images/raie-manta-hero.jpg';
 import conservationImg from '../assets/images/conservation-hero.jpg';
 import biologyImg from '../assets/images/biologie-hero.jpg';
 import biologyGillsImg from '../assets/images/biologie-gills.jpg';
@@ -108,6 +116,70 @@ const VISUAL_MAP: Record<
       en: 'Deep-sea goblin shark specimen',
     },
     credit: 'Wikimedia Commons / PELAGOS Archive',
+  },
+  'thresher-shark': {
+    image: thresherImg,
+    alt: {
+      fr: 'Requin-renard pélagique dans le bleu océanique',
+      en: 'Pelagic thresher shark in open ocean',
+    },
+    credit: 'Wikimedia Commons / PELAGOS Archive',
+  },
+  'blue-shark': {
+    image: blueSharkImg,
+    alt: {
+      fr: 'Requin peau bleue au large des Açores',
+      en: 'Blue shark swimming in the North Atlantic',
+    },
+    credit: 'Diego Delso / Wikimedia Commons (CC BY-SA 4.0)',
+  },
+  'bull-shark': {
+    image: bullSharkImg,
+    alt: {
+      fr: 'Requin-bouledogue en eaux côtières',
+      en: 'Bull shark patrolling coastal waters',
+    },
+    credit: 'Wikimedia Commons / PELAGOS Archive',
+  },
+  'basking-shark': {
+    image: baskingSharkImg,
+    alt: {
+      fr: 'Requin-pèlerin filtrant le zooplancton',
+      en: 'Basking shark filter-feeding near the surface',
+    },
+    credit: 'Greg Skomal / NOAA / Wikimedia Commons',
+  },
+  swordfish: {
+    image: swordfishImg,
+    alt: {
+      fr: 'Espadon évoluant dans les eaux pélagiques',
+      en: 'Swordfish gliding through pelagic waters',
+    },
+    credit: 'Wikimedia Commons / PELAGOS Archive',
+  },
+  sailfish: {
+    image: sailfishImg,
+    alt: {
+      fr: 'Voilier de l’Indo-Pacifique déployant sa dorsale',
+      en: 'Indo-Pacific sailfish flaring its dorsal sail',
+    },
+    credit: 'Ifremer / Wikimedia Commons (CC BY 4.0)',
+  },
+  'bluefin-tuna': {
+    image: bluefinImg,
+    alt: {
+      fr: 'Banc de thons rouges de l’Atlantique',
+      en: 'School of Atlantic bluefin tuna in open sea',
+    },
+    credit: 'Wikimedia Commons / PELAGOS Archive',
+  },
+  'manta-ray': {
+    image: mantaImg,
+    alt: {
+      fr: 'Raie manta océanique géante en plein vol pélagique',
+      en: 'Giant oceanic manta ray gliding through open water',
+    },
+    credit: 'Arturo de Frias Marques / Wikimedia Commons (CC BY-SA 4.0)',
   },
   conservation: {
     image: conservationImg,

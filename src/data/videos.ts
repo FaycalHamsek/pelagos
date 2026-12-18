@@ -6,6 +6,7 @@ export interface VideoItem {
   id: string;
   source: string;
   format: VideoFormat;
+  featured?: boolean;
   title: Record<Lang, string>;
   duration: Record<Lang, string>;
   description: Record<Lang, string>;
@@ -14,6 +15,23 @@ export interface VideoItem {
 }
 
 export const VIDEOS: VideoItem[] = [
+  {
+    id: 'rGlb2qbPDrc',
+    source: 'Nat Geo Wild',
+    format: 'documentaire',
+    featured: true,
+    title: {
+      fr: 'Requins contre le reste du monde (Documentaire complet)',
+      en: 'Sharks vs. The World (Full Episode)',
+    },
+    duration: { fr: '44 min', en: '44 min' },
+    description: {
+      fr: 'Plongée grand format au cœur des stratégies de chasse, des migrations et des interactions entre requins et grands prédateurs marins.',
+      en: 'A full-length documentary investigating shark hunting tactics, oceanic migrations, and clashes with rival marine apex predators.',
+    },
+    thumbnailUrl: 'https://i.ytimg.com/vi/rGlb2qbPDrc/hqdefault.jpg',
+    embeddable: true,
+  },
   {
     id: 'UKDJ3QaVRvM',
     source: 'ARTE',
@@ -28,6 +46,54 @@ export const VIDEOS: VideoItem[] = [
       en: 'How sunken vessels become thriving artificial reefs sheltering sharks, rays, and pelagic biodiversity.',
     },
     thumbnailUrl: 'https://i.ytimg.com/vi/UKDJ3QaVRvM/hqdefault.jpg',
+    embeddable: true,
+  },
+  {
+    id: 'rAUxjX23euE',
+    source: 'Moth Light Media',
+    format: 'documentaire',
+    title: {
+      fr: 'La vie extrême de l’espadon dans les courants profonds',
+      en: 'The Ridiculously Extreme Lives of Swordfish',
+    },
+    duration: { fr: '14 min', en: '14 min' },
+    description: {
+      fr: 'Anatomie, chauffage cérébral et plongées crépusculaires de Xiphias gladius, le gladiateur solitaire du grand large.',
+      en: 'Anatomy, brain-heating optics, and twilight-zone dives of Xiphias gladius, the solitary gladiator of the open sea.',
+    },
+    thumbnailUrl: 'https://i.ytimg.com/vi/rAUxjX23euE/hqdefault.jpg',
+    embeddable: true,
+  },
+  {
+    id: 'pRyFGSTaQ_Y',
+    source: 'BBC Earth',
+    format: 'reportage',
+    title: {
+      fr: 'Le voilier, maître chasseur en haute mer | Planet Earth',
+      en: 'Sailfish Are Master Hunters | Planet Earth',
+    },
+    duration: { fr: '5 min', en: '5 min' },
+    description: {
+      fr: 'Images haute vitesse d’un banc de voiliers encerclant des sardines grâce à leurs dorsales déployées et leurs flashs électriques.',
+      en: 'High-speed sequences of sailfish coordinating baitball hunts with flared dorsal sails and flashing cobalt stripes.',
+    },
+    thumbnailUrl: 'https://i.ytimg.com/vi/pRyFGSTaQ_Y/hqdefault.jpg',
+    embeddable: true,
+  },
+  {
+    id: 'rMtumsxoT8c',
+    source: 'BBC Earth',
+    format: 'reportage',
+    title: {
+      fr: 'Sur la piste du thon rouge de l’Atlantique | A Perfect Planet',
+      en: 'Tracking Bluefin Tuna | A Perfect Planet',
+    },
+    duration: { fr: '6 min', en: '6 min' },
+    description: {
+      fr: 'Comment les balises scientifiques révèlent les traversées transocéaniques et la renaissance du thon rouge.',
+      en: 'How scientific satellite tracking reveals the epic ocean crossings and ecological recovery of bluefin tuna.',
+    },
+    thumbnailUrl: 'https://i.ytimg.com/vi/rMtumsxoT8c/hqdefault.jpg',
     embeddable: true,
   },
   {
@@ -92,6 +158,38 @@ export const VIDEOS: VideoItem[] = [
       en: 'Awareness campaign highlighting the ecological cost of industrial shark finning.',
     },
     thumbnailUrl: 'https://i.ytimg.com/vi/ngAdoFz5y8c/hqdefault.jpg',
+    embeddable: true,
+  },
+  {
+    id: 'svlEfxTyJQE',
+    source: 'TED-Ed',
+    format: 'podcast',
+    title: {
+      fr: 'CONFÉRENCE — Pourquoi les requins sont-ils si extraordinaires ? (Tierney Thys)',
+      en: 'TALK — Why Are Sharks So Awesome? (Tierney Thys)',
+    },
+    duration: { fr: 'Talk • 5 min', en: 'Talk • 5 min' },
+    description: {
+      fr: 'La biologiste marine Tierney Thys décrypte 450 millions d’années d’innovations sensorielles et évolutives chez les squales.',
+      en: 'Marine biologist Tierney Thys explores 450 million years of sensory and evolutionary breakthroughs in sharks.',
+    },
+    thumbnailUrl: 'https://i.ytimg.com/vi/svlEfxTyJQE/hqdefault.jpg',
+    embeddable: true,
+  },
+  {
+    id: 'lo_nApYawZk',
+    source: 'TEDx Talks',
+    format: 'podcast',
+    title: {
+      fr: 'CONFÉRENCE — Requins : pas des monstres, mais des chefs-d’œuvre (Emer Shovlin)',
+      en: 'TALK — Sharks: Not Monsters, But Masterpieces (Emer Shovlin)',
+    },
+    duration: { fr: 'Talk • 12 min', en: 'Talk • 12 min' },
+    description: {
+      fr: 'Un plaidoyer éclairé pour remplacer la peur médiatique par la compréhension écologique des grands prédateurs marins.',
+      en: 'A compelling talk replacing cinematic fear with ecological appreciation for oceanic apex predators.',
+    },
+    thumbnailUrl: 'https://i.ytimg.com/vi/lo_nApYawZk/hqdefault.jpg',
     embeddable: true,
   },
   {

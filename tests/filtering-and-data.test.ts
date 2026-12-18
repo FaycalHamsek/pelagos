@@ -170,6 +170,42 @@ describe('filterAndSortSpecies', () => {
       })[0].slug
     ).toBe('requin-marteau-halicorne');
   });
+
+  it('filters cleanly by taxonomic branch (requins vs pelagiques)', () => {
+    const mixed = [
+      ...sample,
+      {
+        slug: 'espadon',
+        title: "L'Espadon",
+        scientificName: 'Xiphias gladius',
+        family: 'Xiphiidae',
+        speciesGroup: 'pelagiques' as const,
+        habitatCategory: 'pelagique' as const,
+        iucnCode: 'NT' as const,
+        maxLengthMeters: 4.5,
+      },
+    ];
+
+    expect(
+      filterAndSortSpecies(mixed, {
+        group: 'pelagiques',
+        habitat: 'tous',
+        iucn: 'tous',
+        query: '',
+        sort: 'name',
+      }).map((s) => s.slug)
+    ).toEqual(['espadon']);
+
+    expect(
+      filterAndSortSpecies(mixed, {
+        group: 'requins',
+        habitat: 'tous',
+        iucn: 'tous',
+        query: '',
+        sort: 'name',
+      }).map((s) => s.slug)
+    ).toHaveLength(3);
+  });
 });
 
 describe('filterActualites and searchSiteIndex', () => {
@@ -232,8 +268,8 @@ describe('bilingual static data integrity', () => {
     expect(Object.keys(getIucnMeta('en'))).toEqual(['CR', 'EN', 'VU', 'NT', 'LC']);
   });
 
-  it('has 6 curated videos, 9 numbered books across 3 categories, and full FR/EN UI parity', () => {
-    expect(VIDEOS).toHaveLength(6);
+  it('has 12 curated videos, 15 numbered books across 4 categories, and full FR/EN UI parity', () => {
+    expect(VIDEOS).toHaveLength(12);
     expect(
       VIDEOS.every(
         (v) =>
@@ -244,8 +280,8 @@ describe('bilingual static data integrity', () => {
       )
     ).toBe(true);
 
-    expect(BOOK_CATEGORIES).toHaveLength(3);
-    expect(BOOKS).toHaveLength(9);
+    expect(BOOK_CATEGORIES).toHaveLength(4);
+    expect(BOOKS).toHaveLength(15);
     expect(BOOKS.map((b) => b.catalogNumber)).toEqual([
       '01',
       '02',
@@ -256,6 +292,12 @@ describe('bilingual static data integrity', () => {
       '07',
       '08',
       '09',
+      '10',
+      '11',
+      '12',
+      '13',
+      '14',
+      '15',
     ]);
     expect(BOOKS.every((b) => b.summary.fr.length > 0 && b.summary.en.length > 0)).toBe(true);
 

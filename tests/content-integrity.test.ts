@@ -33,12 +33,12 @@ function extractFrontmatterList(raw: string, field: string): string[] {
 }
 
 describe('bilingual content collections integrity', () => {
-  it('has 10 FR and 10 EN species covering all 4 habitats with paired translationKeys', () => {
+  it('has 18 FR and 18 EN species (sharks + great pelagics) covering all 4 habitats with paired translationKeys', () => {
     const frFiles = listMdFiles(join(CONTENT_DIR, 'especes', 'fr'));
     const enFiles = listMdFiles(join(CONTENT_DIR, 'especes', 'en'));
 
-    expect(frFiles).toHaveLength(10);
-    expect(enFiles).toHaveLength(10);
+    expect(frFiles).toHaveLength(18);
+    expect(enFiles).toHaveLength(18);
 
     const frKeys = frFiles.map((f) => extractFrontmatterField(readFileSync(f, 'utf-8'), 'translationKey')).sort();
     const enKeys = enFiles.map((f) => extractFrontmatterField(readFileSync(f, 'utf-8'), 'translationKey')).sort();
@@ -49,6 +49,11 @@ describe('bilingual content collections integrity', () => {
       frFiles.map((f) => extractFrontmatterField(readFileSync(f, 'utf-8'), 'habitatCategory'))
     );
     expect(habitats).toEqual(new Set(['pelagique', 'recifal', 'benthique', 'profondes']));
+
+    const pelagics = frFiles.filter(
+      (f) => extractFrontmatterField(readFileSync(f, 'utf-8'), 'speciesGroup') === 'pelagiques'
+    );
+    expect(pelagics).toHaveLength(4);
   });
 
   it('has 3 FR and 3 EN dossiers with paired translationKeys', () => {

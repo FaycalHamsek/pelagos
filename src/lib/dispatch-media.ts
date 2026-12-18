@@ -11,6 +11,14 @@ export type DispatchMediaKey =
   | 'blacktip-reef'
   | 'zebra-shark'
   | 'goblin-shark'
+  | 'thresher-shark'
+  | 'blue-shark'
+  | 'bull-shark'
+  | 'basking-shark'
+  | 'swordfish'
+  | 'sailfish'
+  | 'bluefin-tuna'
+  | 'manta-ray'
   | 'conservation'
   | 'biology'
   | 'biology-gills'
@@ -38,6 +46,22 @@ const SPECIES_SLUG_TO_MEDIA: Record<string, DispatchMediaKey> = {
   'zebra-shark': 'zebra-shark',
   'requin-lutin': 'goblin-shark',
   'goblin-shark': 'goblin-shark',
+  'requin-renard-pelagique': 'thresher-shark',
+  'pelagic-thresher-shark': 'thresher-shark',
+  'requin-peau-bleue': 'blue-shark',
+  'blue-shark': 'blue-shark',
+  'requin-bouledogue': 'bull-shark',
+  'bull-shark': 'bull-shark',
+  'requin-pelerin': 'basking-shark',
+  'basking-shark': 'basking-shark',
+  espadon: 'swordfish',
+  swordfish: 'swordfish',
+  'voilier-indo-pacifique': 'sailfish',
+  'indo-pacific-sailfish': 'sailfish',
+  'thon-rouge-atlantique': 'bluefin-tuna',
+  'atlantic-bluefin-tuna': 'bluefin-tuna',
+  'raie-manta-oceanique': 'manta-ray',
+  'giant-oceanic-manta-ray': 'manta-ray',
 };
 
 const TOPIC_TO_MEDIA: Record<ActualiteTopic, DispatchMediaKey> = {

@@ -50,7 +50,7 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
       {
         heading: 'Explore',
         links: [
-          { label: 'The Species Index (10)', href: localizeRoute('species', 'en') },
+          { label: 'The Species Index (18)', href: localizeRoute('species', 'en') },
           { label: 'Ocean Atlas & Depths', href: localizeRoute('atlas', 'en') },
           { label: 'Size Comparator', href: `${localizeRoute('species', 'en')}#comparateur` },
           { label: 'Science Dispatches', href: localizeRoute('news', 'en') },
@@ -99,7 +99,7 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
     {
       heading: 'Explorer',
       links: [
-        { label: "L'Index des Espèces (10)", href: localizeRoute('species', 'fr') },
+        { label: "L'Index des Espèces (18)", href: localizeRoute('species', 'fr') },
         { label: 'Atlas & Profondeurs', href: localizeRoute('atlas', 'fr') },
         { label: 'Comparateur de Tailles', href: `${localizeRoute('species', 'fr')}#comparateur` },
         { label: 'Chroniques Scientifiques', href: localizeRoute('news', 'fr') },

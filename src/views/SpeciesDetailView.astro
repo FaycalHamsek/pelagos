@@ -53,7 +53,15 @@ const relatedSpecies = sameLangSpecies
   title={data.title}
   description={data.excerpt}
   alternateUrl={alternateUrl}
-  tag={`${lang === 'fr' ? 'Fiche Espèce' : 'Species Profile'} • ${data.order}`}
+  tag={`${
+    data.speciesGroup === 'pelagiques'
+      ? lang === 'fr'
+        ? 'Grand Pélagique'
+        : 'Great Pelagic'
+      : lang === 'fr'
+        ? 'Fiche Espèce'
+        : 'Species Profile'
+  } • ${data.order}`}
   subtitle={data.excerpt}
   author={data.author}
   readingTimeMinutes={data.readingTimeMinutes}

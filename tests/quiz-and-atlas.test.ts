@@ -37,11 +37,11 @@ describe('Myths vs Science quiz data and scoring', () => {
 });
 
 describe('Ocean Atlas depth zones, regions, and sanctuaries', () => {
-  it('covers all 10 species across 3 depth zones, 5 ocean regions, and 4 sanctuaries', () => {
+  it('covers all 18 species across 3 depth zones, 5 ocean regions, and 4 sanctuaries', () => {
     expect(DEPTH_ZONES).toHaveLength(3);
     expect(OCEAN_REGIONS).toHaveLength(5);
     expect(SHARK_SANCTUARIES).toHaveLength(4);
-    expect(Object.keys(SPECIES_ATLAS_META)).toHaveLength(10);
+    expect(Object.keys(SPECIES_ATLAS_META)).toHaveLength(18);
   });
 
   it('filters species accurately by depth zone and ocean region', () => {
@@ -55,6 +55,6 @@ describe('Ocean Atlas depth zones, regions, and sanctuaries', () => {
     expect(arcticSpecies).not.toContain('blacktip-reef');
 
     const allDepth = filterSpeciesByDepthZone('all');
-    expect(allDepth).toHaveLength(10);
+    expect(allDepth).toHaveLength(18);
   });
 });

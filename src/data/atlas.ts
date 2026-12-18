@@ -260,6 +260,54 @@ export const SPECIES_ATLAS_META: Record<string, SpeciesAtlasEntry> = {
     depthZones: ['mesopelagic', 'bathypelagic'],
     regions: ['global-pelagic', 'indo-pacific', 'arctic-north-atlantic'],
   },
+  'pelagic-thresher': {
+    minDepthMeters: 0,
+    maxDepthMeters: 300,
+    depthZones: ['epipelagic', 'mesopelagic'],
+    regions: ['indo-pacific', 'polynesia-pacific'],
+  },
+  'blue-shark': {
+    minDepthMeters: 0,
+    maxDepthMeters: 1000,
+    depthZones: ['epipelagic', 'mesopelagic'],
+    regions: ['arctic-north-atlantic', 'tropical-atlantic', 'global-pelagic'],
+  },
+  'bull-shark': {
+    minDepthMeters: 0,
+    maxDepthMeters: 150,
+    depthZones: ['epipelagic'],
+    regions: ['tropical-atlantic', 'indo-pacific', 'polynesia-pacific'],
+  },
+  'basking-shark': {
+    minDepthMeters: 0,
+    maxDepthMeters: 1200,
+    depthZones: ['epipelagic', 'mesopelagic', 'bathypelagic'],
+    regions: ['arctic-north-atlantic', 'global-pelagic'],
+  },
+  swordfish: {
+    minDepthMeters: 0,
+    maxDepthMeters: 900,
+    depthZones: ['epipelagic', 'mesopelagic'],
+    regions: ['tropical-atlantic', 'indo-pacific', 'polynesia-pacific', 'global-pelagic'],
+  },
+  sailfish: {
+    minDepthMeters: 0,
+    maxDepthMeters: 200,
+    depthZones: ['epipelagic'],
+    regions: ['indo-pacific', 'polynesia-pacific'],
+  },
+  'bluefin-tuna': {
+    minDepthMeters: 0,
+    maxDepthMeters: 1000,
+    depthZones: ['epipelagic', 'mesopelagic'],
+    regions: ['arctic-north-atlantic', 'tropical-atlantic', 'global-pelagic'],
+  },
+  'manta-ray': {
+    minDepthMeters: 0,
+    maxDepthMeters: 1200,
+    depthZones: ['epipelagic', 'mesopelagic', 'bathypelagic'],
+    regions: ['tropical-atlantic', 'indo-pacific', 'polynesia-pacific', 'global-pelagic'],
+  },
 };
 
 export function filterSpeciesByDepthZone(zone: DepthZoneId | 'all'): string[] {

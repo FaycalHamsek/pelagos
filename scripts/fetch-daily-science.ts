@@ -120,6 +120,46 @@ const SPECIES_MATCHERS: Array<{ fr: string; en: string; patterns: string[] }> = 
     en: 'goblin-shark',
     patterns: ['mitsukurina owstoni', 'goblin shark'],
   },
+  {
+    fr: 'requin-renard-pelagique',
+    en: 'pelagic-thresher-shark',
+    patterns: ['alopias pelagicus', 'thresher shark', 'pelagic thresher'],
+  },
+  {
+    fr: 'requin-peau-bleue',
+    en: 'blue-shark',
+    patterns: ['prionace glauca', 'blue shark'],
+  },
+  {
+    fr: 'requin-bouledogue',
+    en: 'bull-shark',
+    patterns: ['carcharhinus leucas', 'bull shark'],
+  },
+  {
+    fr: 'requin-pelerin',
+    en: 'basking-shark',
+    patterns: ['cetorhinus maximus', 'basking shark'],
+  },
+  {
+    fr: 'espadon',
+    en: 'swordfish',
+    patterns: ['xiphias gladius', 'swordfish'],
+  },
+  {
+    fr: 'voilier-indo-pacifique',
+    en: 'indo-pacific-sailfish',
+    patterns: ['istiophorus platypterus', 'sailfish'],
+  },
+  {
+    fr: 'thon-rouge-atlantique',
+    en: 'atlantic-bluefin-tuna',
+    patterns: ['thunnus thynnus', 'bluefin tuna'],
+  },
+  {
+    fr: 'raie-manta-oceanique',
+    en: 'giant-oceanic-manta-ray',
+    patterns: ['mobula birostris', 'manta birostris', 'manta ray'],
+  },
 ];
 
 const TOPIC_RULES: Array<{

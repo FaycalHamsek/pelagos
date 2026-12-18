@@ -11,6 +11,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI[lang];
 const altUrl = localizeRoute('readingClub', getOppositeLang(lang));
+const editorsPickLabel = lang === 'fr' ? 'Coup de cœur' : "Editor's Pick";
 ---
 
 <BaseLayout
@@ -21,8 +22,9 @@ const altUrl = localizeRoute('readingClub', getOppositeLang(lang));
 >
   <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8">
     <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-      <span class="block font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
-        {t.libraryPageTag}
+      <span class="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>{t.libraryPageTag} • {BOOKS.length}</span>
       </span>
       <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
         {t.libraryPageTitle}
@@ -44,18 +46,21 @@ const altUrl = localizeRoute('readingClub', getOppositeLang(lang));
         aria-pressed="true"
         class="px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] border-b-2 border-accent text-ink font-medium transition-colors cursor-pointer"
       >
-        {t.filterAll} (09)
+        {t.filterAll} ({String(BOOKS.length).padStart(2, '0')})
       </button>
-      {BOOK_CATEGORIES.map((cat) => (
-        <button
-          type="button"
-          data-book-cat-btn={cat.key}
-          aria-pressed="false"
-          class="px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] border-b-2 border-transparent text-muted hover:text-accent transition-colors cursor-pointer"
-        >
-          {cat.label[lang]}
-        </button>
-      ))}
+      {BOOK_CATEGORIES.map((cat) => {
+        const count = BOOKS.filter((b) => b.category === cat.key).length;
+        return (
+          <button
+            type="button"
+            data-book-cat-btn={cat.key}
+            aria-pressed="false"
+            class="px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] border-b-2 border-transparent text-muted hover:text-accent transition-colors cursor-pointer"
+          >
+            {cat.label[lang]} ({String(count).padStart(2, '0')})
+          </button>
+        );
+      })}
     </div>
 
     <div class="space-y-16" data-book-sections>
@@ -67,16 +72,31 @@ const altUrl = localizeRoute('readingClub', getOppositeLang(lang));
               <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">
                 {cat.label[lang]}
               </h2>
-              <span class="font-mono text-xs text-subtle">0{catBooks.length}</span>
+              <span class="font-mono text-xs text-accent font-medium">
+                {String(catBooks.length).padStart(2, '0')}
+              </span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
               {catBooks.map((book) => (
-                <article class="border border-rule-light hover:border-ink transition-colors p-7 flex flex-col justify-between bg-paper">
+                <article
+                  class:list={[
+                    'border hover:border-ink transition-colors p-7 flex flex-col justify-between bg-paper',
+                    book.editorsPick ? 'border-rule border-t-2 border-t-accent' : 'border-rule-light',
+                  ]}
+                >
                   <div>
-                    <div class="flex items-center justify-between gap-2 mb-5 font-mono text-[0.68rem] uppercase tracking-[0.16em]">
-                      <span class="text-subtle">{book.author}</span>
-                      <span class="text-accent font-medium">N° {book.catalogNumber}</span>
+                    <div class="flex items-center justify-between gap-2 mb-3 font-mono text-[0.68rem] uppercase tracking-[0.16em]">
+                      <span class="text-subtle truncate">{book.author}</span>
+                      <span class="text-accent font-medium shrink-0">N° {book.catalogNumber}</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 mb-4 font-mono text-[0.62rem] uppercase tracking-[0.12em]">
+                      <span class="text-subtle">{book.publisher} • {book.year}</span>
+                      {book.editorsPick && (
+                        <span class="px-2 py-0.5 border border-accent text-accent font-medium">
+                          {editorsPickLabel}
+                        </span>
+                      )}
                     </div>
                     <h3 class="font-serif text-2xl font-normal text-ink leading-snug mb-4">
                       {book.title[lang]}

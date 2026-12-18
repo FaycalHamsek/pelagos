@@ -26,10 +26,70 @@ const [speciesList, dossiersList, actualitesList] = await Promise.all([
 ]);
 
 const sortedSpecies = speciesList.sort((a, b) => a.data.orderIndex - b.data.orderIndex);
-const coverSpecies =
-  sortedSpecies.find((s) => s.data.translationKey === 'great-white') ?? sortedSpecies[0];
-const whaleSpecies = sortedSpecies.find((s) => s.data.translationKey === 'whale-shark');
-const hammerSpecies = sortedSpecies.find((s) => s.data.translationKey === 'scalloped-hammerhead');
+const findByKey = (key: string) => sortedSpecies.find((s) => s.data.translationKey === key);
+
+const coverDefinitions: Array<{
+  key: string;
+  headline: Record<Lang, string>;
+  kicker?: Record<Lang, string>;
+}> = [
+  {
+    key: 'great-white',
+    headline: {
+      fr: 'Le Grand Requin Blanc : Au-delà du Mythe',
+      en: 'The Great White Shark: Beyond the Myth',
+    },
+  },
+  {
+    key: 'swordfish',
+    headline: {
+      fr: "L'Espadon : Gladiateur des Courants Profonds",
+      en: 'The Swordfish: Gladiator of Deep Currents',
+    },
+    kicker: { fr: 'Grands Pélagiques', en: 'Great Pelagics' },
+  },
+  {
+    key: 'pelagic-thresher',
+    headline: {
+      fr: "Le Requin-Renard : L'Art Balistique du Coup de Fouet",
+      en: 'The Pelagic Thresher: Art of the Underwater Whip',
+    },
+  },
+  {
+    key: 'sailfish',
+    headline: {
+      fr: 'Le Voilier : Le Sprinter aux Signaux Électriques',
+      en: 'The Sailfish: Electric-Blue Ocean Sprinter',
+    },
+    kicker: { fr: 'Grands Pélagiques', en: 'Great Pelagics' },
+  },
+  {
+    key: 'manta-ray',
+    headline: {
+      fr: 'La Raie Manta Géante : Intelligence du Grand Large',
+      en: 'The Giant Manta Ray: Intelligence of the Open Sea',
+    },
+    kicker: { fr: 'Grands Pélagiques', en: 'Great Pelagics' },
+  },
+];
+
+const coverSlides = coverDefinitions
+  .map((def) => {
+    const entry = findByKey(def.key);
+    if (!entry) return null;
+    return {
+      entry,
+      headline: def.headline[lang],
+      kicker: def.kicker ? def.kicker[lang] : t.coverTag,
+      shortTitle: entry.data.title.replace(/^(?:Le |La |L'|The )/, ''),
+    };
+  })
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const whaleSpecies = findByKey('whale-shark');
+const hammerSpecies = findByKey('scalloped-hammerhead');
+const pelagicBranchSpecies = sortedSpecies.filter((s) => s.data.speciesGroup === 'pelagiques');
+const sharksCount = sortedSpecies.filter((s) => s.data.speciesGroup !== 'pelagiques').length;
 const sortedDossiers = dossiersList.sort((a, b) => a.data.orderIndex - b.data.orderIndex);
 const conservationDossier = sortedDossiers.find((d) => d.data.translationKey === 'conservation');
 const sortedNews = actualitesList.sort((a, b) =>
@@ -42,56 +102,119 @@ const dossierHref = (key: string) => {
   return withBase(localizeRoute('myths', lang));
 };
 
-const previewSpecies = sortedSpecies.slice(0, 4);
+const previewSpecies = [
+  findByKey('great-white'),
+  findByKey('pelagic-thresher'),
+  findByKey('swordfish'),
+  findByKey('sailfish'),
+].filter((s): s is NonNullable<typeof s> => Boolean(s));
 ---
 
 <BaseLayout lang={lang} title={`PELAGOS | ${t.siteTagline}`} alternateUrl={altUrl}>
   <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 space-y-20 sm:space-y-28">
-    <!-- COVER STORY HERO -->
-    {coverSpecies && (
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div class="lg:col-span-5 order-2 lg:order-1">
-          <span class="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
-            <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-            <span>{t.coverTag} • {coverSpecies.data.order}</span>
-          </span>
-          <h1 class="font-serif text-4xl sm:text-5xl xl:text-[3.75rem] leading-[1.08] font-normal text-ink mb-6">
-            {lang === 'fr'
-              ? 'Le Grand Requin Blanc : Au-delà du Mythe'
-              : 'The Great White Shark: Beyond the Myth'}
-          </h1>
-          <p class="text-base sm:text-lg text-muted leading-relaxed mb-8">
-            {coverSpecies.data.excerpt}
-          </p>
-          <div class="flex flex-wrap items-center gap-6">
-            <a
-              href={withBase(`${speciesBase}/${coverSpecies.data.slug}`)}
-              class="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 font-mono text-xs uppercase tracking-[0.16em] hover:bg-accent-strong hover:text-white transition-colors"
+    <!-- ROTATING COVER STORY HERO (5 CURATED MAGAZINE COVERS) -->
+    {coverSlides.length > 0 && (
+      <section data-cover-carousel aria-label={t.coverTag} class="space-y-6">
+        <div class="relative">
+          {coverSlides.map((slide, idx) => (
+            <div
+              data-cover-slide={String(idx)}
+              class:list={[
+                'grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center transition-opacity duration-300',
+                idx === 0 ? '' : 'hidden',
+              ]}
             >
-              <span>{t.readFullArticle}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <span class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-subtle">
-              {coverSpecies.data.readingTimeMinutes} {t.readingTimeUnit}
-            </span>
-          </div>
+              <div class="lg:col-span-5 order-2 lg:order-1">
+                <span class="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span>{slide.kicker} • {slide.entry.data.order}</span>
+                </span>
+                {idx === 0 ? (
+                  <h1 class="font-serif text-4xl sm:text-5xl xl:text-[3.65rem] leading-[1.08] font-normal text-ink mb-6">
+                    {slide.headline}
+                  </h1>
+                ) : (
+                  <h2 class="font-serif text-4xl sm:text-5xl xl:text-[3.65rem] leading-[1.08] font-normal text-ink mb-6">
+                    {slide.headline}
+                  </h2>
+                )}
+                <p class="text-base sm:text-lg text-muted leading-relaxed mb-8">
+                  {slide.entry.data.excerpt}
+                </p>
+                <div class="flex flex-wrap items-center gap-6">
+                  <a
+                    href={withBase(`${speciesBase}/${slide.entry.data.slug}`)}
+                    class="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 font-mono text-xs uppercase tracking-[0.16em] hover:bg-accent-strong hover:text-white transition-colors"
+                  >
+                    <span>{t.readFullArticle}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <span class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-subtle">
+                    {slide.entry.data.readingTimeMinutes} {t.readingTimeUnit}
+                  </span>
+                </div>
+              </div>
+
+              <a
+                href={withBase(`${speciesBase}/${slide.entry.data.slug}`)}
+                class="lg:col-span-7 order-1 lg:order-2 group block overflow-hidden bg-surface"
+              >
+                <div class="aspect-[4/3] sm:aspect-[16/11] overflow-hidden">
+                  <Image
+                    src={slide.entry.data.heroImage}
+                    alt={slide.entry.data.heroAlt}
+                    widths={[640, 1024, 1440]}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                  />
+                </div>
+              </a>
+            </div>
+          ))}
         </div>
 
-        <a
-          href={withBase(`${speciesBase}/${coverSpecies.data.slug}`)}
-          class="lg:col-span-7 order-1 lg:order-2 group block overflow-hidden bg-surface"
-        >
-          <div class="aspect-[4/3] sm:aspect-[16/11] overflow-hidden">
-            <Image
-              src={coverSpecies.data.heroImage}
-              alt={coverSpecies.data.heroAlt}
-              widths={[640, 1024, 1440]}
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-              loading="eager"
-            />
+        <!-- Editorial Cover Switcher Controls -->
+        <div class="border-t border-rule-light pt-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-4" role="tablist" aria-label={lang === 'fr' ? 'Choisir la couverture' : 'Select cover story'}>
+            {coverSlides.map((slide, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-cover-dot={String(idx)}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'inline-flex items-center gap-2 pb-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer',
+                  idx === 0
+                    ? 'border-accent text-ink font-medium'
+                    : 'border-transparent text-subtle hover:text-ink',
+                ]}
+              >
+                <span class="text-accent">0{idx + 1}</span>
+                <span class="hidden sm:inline">{slide.shortTitle}</span>
+              </button>
+            ))}
           </div>
-        </a>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              data-cover-prev
+              aria-label={lang === 'fr' ? 'Couverture précédente' : 'Previous cover'}
+              class="w-9 h-9 border border-rule-light hover:border-accent hover:text-accent text-ink font-mono text-sm transition-colors cursor-pointer"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              data-cover-next
+              aria-label={lang === 'fr' ? 'Couverture suivante' : 'Next cover'}
+              class="w-9 h-9 border border-rule-light hover:border-accent hover:text-accent text-ink font-mono text-sm transition-colors cursor-pointer"
+            >
+              →
+            </button>
+          </div>
+        </div>
       </section>
     )}
 
@@ -254,6 +377,14 @@ const previewSpecies = sortedSpecies.slice(0, 4);
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
           <a
+            href={withBase(`${speciesBase}?groupe=pelagiques`)}
+            class="font-mono text-xs uppercase tracking-[0.14em] border border-accent text-accent px-4 py-2.5 hover:bg-accent-strong hover:text-white transition-colors"
+          >
+            {lang === 'fr'
+              ? `Grands Pélagiques (${pelagicBranchSpecies.length})`
+              : `Great Pelagics (${pelagicBranchSpecies.length})`}
+          </a>
+          <a
             href={withBase(localizeRoute('atlas', lang))}
             class="font-mono text-xs uppercase tracking-[0.14em] border border-ink px-4 py-2.5 text-ink hover:bg-surface transition-colors"
           >
@@ -269,7 +400,7 @@ const previewSpecies = sortedSpecies.slice(0, 4);
             href={withBase(speciesBase)}
             class="font-mono text-xs uppercase tracking-[0.14em] bg-accent-strong text-white px-4 py-2.5 hover:opacity-90 transition-opacity"
           >
-            {t.exploreIndex} →
+            {t.exploreIndex} ({sharksCount + pelagicBranchSpecies.length}) →
           </a>
         </div>
       </div>
@@ -352,3 +483,83 @@ const previewSpecies = sortedSpecies.slice(0, 4);
     <NewsletterSection lang={lang} />
   </div>
 </BaseLayout>
+
+<script>
+  function initCoverCarousel() {
+    const root = document.querySelector<HTMLElement>('[data-cover-carousel]');
+    if (!root) return;
+
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-cover-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cover-dot]'));
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-cover-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-cover-next]');
+    if (slides.length <= 1) return;
+
+    let current = new Date().getDate() % slides.length;
+    let timerId = 0;
+
+    const render = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('hidden', i !== current);
+      });
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        dot.classList.toggle('border-accent', active);
+        dot.classList.toggle('text-ink', active);
+        dot.classList.toggle('font-medium', active);
+        dot.classList.toggle('border-transparent', !active);
+        dot.classList.toggle('text-subtle', !active);
+      });
+    };
+
+    const stopTimer = () => {
+      if (timerId) {
+        window.clearInterval(timerId);
+        timerId = 0;
+      }
+    };
+
+    const startTimer = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      stopTimer();
+      timerId = window.setInterval(() => render(current + 1), 6500);
+    };
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        render(i);
+        startTimer();
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      render(current - 1);
+      startTimer();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      render(current + 1);
+      startTimer();
+    });
+
+    root.addEventListener('mouseenter', stopTimer);
+    root.addEventListener('mouseleave', startTimer);
+    root.addEventListener('focusin', stopTimer);
+    root.addEventListener('focusout', startTimer);
+
+    render(current);
+    startTimer();
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        stopTimer();
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener('astro:page-load', initCoverCarousel);
+</script>

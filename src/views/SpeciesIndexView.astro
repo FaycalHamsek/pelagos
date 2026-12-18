@@ -23,6 +23,24 @@ const speciesList = (await getCollection('especes', (e) => e.data.lang === lang)
   (a, b) => a.data.orderIndex - b.data.orderIndex
 );
 
+const sharksCount = speciesList.filter((s) => s.data.speciesGroup !== 'pelagiques').length;
+const pelagicsCount = speciesList.filter((s) => s.data.speciesGroup === 'pelagiques').length;
+
+const groupTabs =
+  lang === 'fr'
+    ? [
+        { value: 'tous', label: `Toutes les espèces (${speciesList.length})` },
+        { value: 'requins', label: `Requins (${sharksCount})` },
+        { value: 'pelagiques', label: `Grands Pélagiques (${pelagicsCount})` },
+      ]
+    : [
+        { value: 'tous', label: `All Species (${speciesList.length})` },
+        { value: 'requins', label: `Sharks (${sharksCount})` },
+        { value: 'pelagiques', label: `Great Pelagics (${pelagicsCount})` },
+      ];
+
+const pelagicBadgeLabel = lang === 'fr' ? 'Grand Pélagique' : 'Great Pelagic';
+
 const comparatorItems = speciesList.map((s) => ({
   slug: s.data.slug,
   title: s.data.title,
@@ -59,8 +77,27 @@ const comparatorItems = speciesList.map((s) => ({
       data-species-controls
       class="border-y border-rule py-5 mb-12 space-y-5"
     >
+      <!-- Taxonomic Branch Switcher (Sharks vs Great Pelagics) -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" role="group" aria-label={lang === 'fr' ? 'Branches taxonomiques' : 'Taxonomic branches'}>
+        {groupTabs.map((g, idx) => (
+          <button
+            type="button"
+            data-group-btn={g.value}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] border transition-colors cursor-pointer',
+              idx === 0
+                ? 'bg-accent-strong text-white border-accent-strong font-medium'
+                : 'bg-surface text-muted border-rule-light hover:border-ink hover:text-ink',
+            ]}
+          >
+            {g.label}
+          </button>
+        ))}
+      </div>
+
       <!-- Habitat Filter Pills -->
-      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" role="group">
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-3 border-t border-rule-light" role="group">
         {habitatFilters.map((f, idx) => (
           <button
             type="button"
@@ -138,6 +175,7 @@ const comparatorItems = speciesList.map((s) => ({
             data-title={sp.data.title}
             data-scientific={sp.data.scientificName}
             data-family={sp.data.family}
+            data-group={sp.data.speciesGroup}
             data-habitat={sp.data.habitatCategory}
             data-habitat-label={sp.data.habitatLabel}
             data-iucn={sp.data.iucnCode}
@@ -164,6 +202,11 @@ const comparatorItems = speciesList.map((s) => ({
               <span class="absolute bottom-3 right-3 bg-paper/90 text-ink px-2 py-0.5 font-mono text-[0.65rem]">
                 {sp.data.maxLengthDisplay}
               </span>
+              {sp.data.speciesGroup === 'pelagiques' && (
+                <span class="absolute bottom-3 left-3 bg-ink/85 text-paper px-2 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.12em]">
+                  {pelagicBadgeLabel}
+                </span>
+              )}
             </div>
 
             <span class="block font-mono text-[0.65rem] uppercase tracking-[0.14em] text-subtle mb-1">
@@ -205,7 +248,7 @@ const comparatorItems = speciesList.map((s) => ({
     type SpeciesFilterItem,
     type SpeciesSortOption,
   } from '../lib/filtering';
-  import type { HabitatCategory, IucnCode } from '../lib/article-schema';
+  import type { HabitatCategory, IucnCode, SpeciesGroup } from '../lib/article-schema';
 
   function initSpeciesIndex() {
     const controls = document.querySelector<HTMLElement>('[data-species-controls]');
@@ -213,6 +256,9 @@ const comparatorItems = speciesList.map((s) => ({
     const emptyEl = document.querySelector<HTMLElement>('[data-species-empty]');
     if (!controls || !grid) return;
 
+    const groupButtons = Array.from(
+      controls.querySelectorAll<HTMLButtonElement>('[data-group-btn]')
+    );
     const habitatButtons = Array.from(
       controls.querySelectorAll<HTMLButtonElement>('[data-habitat-btn]')
     );
@@ -231,6 +277,7 @@ const comparatorItems = speciesList.map((s) => ({
         title: card.dataset.title || '',
         scientificName: card.dataset.scientific || '',
         family: card.dataset.family || '',
+        speciesGroup: (card.dataset.group || 'requins') as SpeciesGroup,
         habitatCategory: (card.dataset.habitat || 'pelagique') as HabitatCategory,
         habitatLabel: card.dataset.habitatLabel || '',
         iucnCode: (card.dataset.iucn || 'VU') as IucnCode,
@@ -239,10 +286,12 @@ const comparatorItems = speciesList.map((s) => ({
       };
     });
 
+    let activeGroup: SpeciesGroup | 'tous' = 'tous';
     let activeHabitat: HabitatCategory | 'tous' = 'tous';
 
     const applyFilters = () => {
       const result = filterAndSortSpecies(items, {
+        group: activeGroup,
         habitat: activeHabitat,
         iucn: (iucnSelect?.value || 'tous') as IucnCode | 'tous',
         query: queryInput?.value || '',
@@ -260,6 +309,30 @@ const comparatorItems = speciesList.map((s) => ({
 
       emptyEl?.classList.toggle('hidden', result.length > 0);
     };
+
+    const setActiveGroup = (group: SpeciesGroup | 'tous') => {
+      activeGroup = group;
+      groupButtons.forEach((b) => {
+        const isCurrent = (b.dataset.groupBtn || 'tous') === group;
+        b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        b.classList.toggle('bg-accent-strong', isCurrent);
+        b.classList.toggle('text-white', isCurrent);
+        b.classList.toggle('border-accent-strong', isCurrent);
+        b.classList.toggle('font-medium', isCurrent);
+        b.classList.toggle('bg-surface', !isCurrent);
+        b.classList.toggle('text-muted', !isCurrent);
+        b.classList.toggle('border-rule-light', !isCurrent);
+        b.classList.toggle('hover:border-ink', !isCurrent);
+        b.classList.toggle('hover:text-ink', !isCurrent);
+      });
+      applyFilters();
+    };
+
+    groupButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setActiveGroup((btn.dataset.groupBtn || 'tous') as SpeciesGroup | 'tous');
+      });
+    });
 
     habitatButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -285,8 +358,16 @@ const comparatorItems = speciesList.map((s) => ({
       if (queryInput) queryInput.value = '';
       if (iucnSelect) iucnSelect.value = 'tous';
       if (sortSelect) sortSelect.value = 'name';
+      setActiveGroup('tous');
       habitatButtons[0]?.click();
     });
+
+    // Support direct deep links like /especes?groupe=pelagiques
+    const params = new URLSearchParams(window.location.search);
+    const initialGroup = params.get('groupe') || params.get('group');
+    if (initialGroup === 'requins' || initialGroup === 'pelagiques') {
+      setActiveGroup(initialGroup);
+    }
   }
 
   document.addEventListener('astro:page-load', initSpeciesIndex);

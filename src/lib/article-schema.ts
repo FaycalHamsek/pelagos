@@ -24,6 +24,10 @@ export const iucnCodeValues = ['CR', 'EN', 'VU', 'NT', 'LC'] as const;
 
 export type IucnCode = (typeof iucnCodeValues)[number];
 
+export const speciesGroupValues = ['requins', 'pelagiques'] as const;
+
+export type SpeciesGroup = (typeof speciesGroupValues)[number];
+
 export const httpUrlSchema = z
   .string()
   .url()
