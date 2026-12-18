@@ -333,6 +333,9 @@ describe('OpenAlex daily science scraper helpers', () => {
     expect(enDispatch.body).toContain('Laura-Marie Dehne');
     expect(enDispatch.body).toContain('The University of Western Australia');
     expect(enDispatch.body).toContain('\n> ');
+    // Promoted pull-quote sentence should appear once (inside the blockquote), not duplicated verbatim
+    const quoteCount = enDispatch.body.split('irreplaceable regulatory role of reef sharks').length - 1;
+    expect(quoteCount).toBe(1);
     // Summary never cuts mid-word
     const summary = buildSummaryFromAbstract(longAbstract, 220);
     expect(summary.length).toBeLessThanOrEqual(225);

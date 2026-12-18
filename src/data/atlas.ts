@@ -90,7 +90,7 @@ export const OCEAN_REGIONS: OceanRegionMeta[] = [
       fr: 'Récifs coralliens, herbiers et sanctuaires historiques tels que les Bahamas.',
       en: 'Warm coral shelves, seagrass beds, and pioneering sanctuaries such as the Bahamas.',
     },
-    svgCoords: { cx: 300, cy: 215, rx: 72, ry: 48 },
+    svgCoords: { cx: 342, cy: 202, rx: 64, ry: 42 },
   },
   {
     id: 'indo-pacific',
@@ -108,7 +108,7 @@ export const OCEAN_REGIONS: OceanRegionMeta[] = [
       fr: 'Atolls préservés, monts sous-marins (Cocos, Galápagos) et plus grands sanctuaires marins au monde.',
       en: 'Pristine atolls, seamount highways (Cocos, Galápagos), and Earth’s largest shark sanctuaries.',
     },
-    svgCoords: { cx: 130, cy: 255, rx: 95, ry: 55 },
+    svgCoords: { cx: 108, cy: 256, rx: 82, ry: 50 },
   },
   {
     id: 'global-pelagic',
@@ -141,8 +141,8 @@ export const SHARK_SANCTUARIES: SharkSanctuary[] = [
     yearEstablished: 2011,
     areaDisplay: { fr: '630 000 km²', en: '630,000 km²' },
     regionId: 'tropical-atlantic',
-    x: 242,
-    y: 196,
+    x: 272,
+    y: 174,
     highlight: {
       fr: 'Interdiction totale de la pêche commerciale aux requins ; modèle mondial d’écotourisme durable.',
       en: 'Full commercial shark fishing ban; global blueprint for sustainable marine ecotourism.',
@@ -183,8 +183,8 @@ export const SHARK_SANCTUARIES: SharkSanctuary[] = [
     yearEstablished: 2010,
     areaDisplay: { fr: '900 000 km²', en: '900,000 km²' },
     regionId: 'indo-pacific',
-    x: 590,
-    y: 230,
+    x: 582,
+    y: 224,
     highlight: {
       fr: 'Protection intégrale des récifs et passes océaniques pour les requins gris, baleines et marteaux.',
       en: 'Comprehensive reef and channel protection sheltering reef sharks, whale sharks, and hammerheads.',

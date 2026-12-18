@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import MythQuiz from '../components/MythQuiz.astro';
+import ShareBar from '../components/ShareBar.astro';
 import { UI } from '../data/ui';
 import { getOppositeLang, localizeRoute, type Lang, type RouteKey } from '../lib/i18n';
 import { withBase } from '../lib/paths';
@@ -94,6 +95,8 @@ const alternateUrl = localizeRoute(routeKeyMap[translationKey], oppositeLang);
   )}
 
   <div slot="after-body" class="space-y-16">
+    <ShareBar lang={lang} title={data.title} />
+
     {translationKey === 'myths' && <MythQuiz lang={lang} />}
 
     <section class="border-t border-rule pt-12">

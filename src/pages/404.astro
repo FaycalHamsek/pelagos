@@ -4,31 +4,96 @@ import { UI } from '../data/ui';
 import { localizeRoute } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 
-const t = UI.fr;
+const tFr = UI.fr;
+const tEn = UI.en;
 ---
 
-<BaseLayout lang="fr" title={t.notFoundTitle} alternateUrl="/en/">
-  <section class="w-full max-w-2xl mx-auto px-5 sm:px-8 py-24 text-center">
-    <span class="block font-mono text-xs uppercase tracking-[0.2em] text-accent mb-5">
-      {t.notFoundTag}
-    </span>
-    <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink mb-6 leading-tight">
-      {t.notFoundTitle}
-    </h1>
-    <p class="text-base sm:text-lg text-muted mb-10 leading-relaxed">{t.notFoundBody}</p>
-    <div class="flex flex-wrap items-center justify-center gap-4">
-      <a
-        href={withBase(localizeRoute('home', 'fr'))}
-        class="bg-ink text-paper px-6 py-3 font-mono text-xs uppercase tracking-[0.16em]"
-      >
-        {t.backToHome}
-      </a>
-      <a
-        href={withBase(localizeRoute('home', 'en'))}
-        class="border border-ink text-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.16em]"
-      >
-        English Edition (EN)
-      </a>
+<BaseLayout lang="fr" title={tFr.notFoundTitle} alternateUrl="/en/">
+  <section class="w-full max-w-2xl mx-auto px-5 sm:px-8 py-20 sm:py-24 text-center">
+    <div data-404-fr>
+      <span class="block font-mono text-xs uppercase tracking-[0.2em] text-accent font-medium mb-5">
+        {tFr.notFoundTag}
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink mb-6 leading-tight">
+        {tFr.notFoundTitle}
+      </h1>
+      <p class="text-base sm:text-lg text-muted mb-10 leading-relaxed">{tFr.notFoundBody}</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={withBase(localizeRoute('home', 'fr'))}
+          class="bg-accent-strong text-white px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:opacity-90 transition-opacity"
+        >
+          {tFr.backToHome}
+        </a>
+        <a
+          href={withBase(localizeRoute('species', 'fr'))}
+          class="border border-ink text-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:border-accent hover:text-accent transition-colors"
+        >
+          Espèces
+        </a>
+        <a
+          href={withBase(localizeRoute('news', 'fr'))}
+          class="border border-ink text-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:border-accent hover:text-accent transition-colors"
+        >
+          Actualités
+        </a>
+        <a
+          href={withBase(localizeRoute('home', 'en'))}
+          class="border border-rule-light text-muted px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:border-ink hover:text-ink transition-colors"
+        >
+          English (EN)
+        </a>
+      </div>
+    </div>
+
+    <div data-404-en class="hidden">
+      <span class="block font-mono text-xs uppercase tracking-[0.2em] text-accent font-medium mb-5">
+        {tEn.notFoundTag}
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink mb-6 leading-tight">
+        {tEn.notFoundTitle}
+      </h1>
+      <p class="text-base sm:text-lg text-muted mb-10 leading-relaxed">{tEn.notFoundBody}</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={withBase(localizeRoute('home', 'en'))}
+          class="bg-accent-strong text-white px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:opacity-90 transition-opacity"
+        >
+          {tEn.backToHome}
+        </a>
+        <a
+          href={withBase(localizeRoute('species', 'en'))}
+          class="border border-ink text-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:border-accent hover:text-accent transition-colors"
+        >
+          Species
+        </a>
+        <a
+          href={withBase(localizeRoute('news', 'en'))}
+          class="border border-ink text-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:border-accent hover:text-accent transition-colors"
+        >
+          Dispatches
+        </a>
+        <a
+          href={withBase(localizeRoute('home', 'fr'))}
+          class="border border-rule-light text-muted px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] hover:border-ink hover:text-ink transition-colors"
+        >
+          Français (FR)
+        </a>
+      </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      if (window.location.pathname.startsWith('/en')) {
+        var fr = document.querySelector('[data-404-fr]');
+        var en = document.querySelector('[data-404-en]');
+        if (fr && en) {
+          fr.classList.add('hidden');
+          en.classList.remove('hidden');
+          document.documentElement.lang = 'en';
+        }
+      }
+    })();
+  </script>
 </BaseLayout>

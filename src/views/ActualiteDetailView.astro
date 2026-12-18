@@ -1,8 +1,10 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ShareBar from '../components/ShareBar.astro';
 import StudyCitationBox from '../components/StudyCitationBox.astro';
 import { UI } from '../data/ui';
+import { resolveDispatchVisual } from '../lib/dispatch-images';
 import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 
@@ -43,6 +45,15 @@ const linkedSpecies = data.speciesSlugs
 const relatedPosts = otherDispatches
   .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt))
   .slice(0, 2);
+
+const fallbackVisual =
+  !data.heroImage && !data.heroImageUrl
+    ? resolveDispatchVisual(data.speciesSlugs, data.topic, lang)
+    : null;
+const resolvedHeroImage = data.heroImage ?? fallbackVisual?.image;
+const resolvedHeroAlt = data.heroAlt || fallbackVisual?.alt || data.title;
+const resolvedHeroCredit = data.heroCredit || fallbackVisual?.credit;
+const academicCitation = `${data.originalStudyTitle} — ${data.sourceName} (${data.studyYear}) ${data.sourceUrl}`;
 ---
 
 <ArticleLayout
@@ -55,10 +66,10 @@ const relatedPosts = otherDispatches
   author={data.author}
   readingTimeMinutes={data.readingTimeMinutes}
   publishedDate={data.publishedAt}
-  heroImage={data.heroImage}
+  heroImage={resolvedHeroImage}
   heroImageUrl={data.heroImageUrl}
-  heroAlt={data.heroAlt}
-  heroCredit={data.heroCredit}
+  heroAlt={resolvedHeroAlt}
+  heroCredit={resolvedHeroCredit}
   backHref={newsBase}
   backLabel={t.backToDispatches}
 >
@@ -75,8 +86,11 @@ const relatedPosts = otherDispatches
 
   <Content />
 
-  {relatedPosts.length > 0 && (
-    <section slot="after-body" class="border-t border-rule pt-12">
+  <div slot="after-body" class="space-y-14">
+    <ShareBar lang={lang} title={data.title} citation={academicCitation} />
+
+    {relatedPosts.length > 0 && (
+      <section class="border-t border-rule pt-12">
       <div class="flex items-end justify-between gap-4 mb-8">
         <h2 class="font-serif text-3xl font-normal text-ink">{t.relatedDispatchesTitle}</h2>
         <a
@@ -103,5 +117,6 @@ const relatedPosts = otherDispatches
         ))}
       </div>
     </section>
-  )}
+    )}
+  </div>
 </ArticleLayout>

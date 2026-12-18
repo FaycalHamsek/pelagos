@@ -1,6 +1,7 @@
 ---
 import { UI } from '../data/ui';
-import type { Lang } from '../lib/i18n';
+import { localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
 
 interface Props {
   lang: Lang;
@@ -9,11 +10,17 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI[lang];
 const newsletterEndpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT || '';
+const rssPageHref = withBase(localizeRoute('rssPage', lang));
 const sendingLabel = lang === 'fr' ? 'Envoi…' : 'Sending…';
 const networkErrorLabel =
   lang === 'fr'
     ? "Impossible de joindre le service d'inscription pour le moment. Réessayez plus tard."
     : 'Unable to reach the subscription service right now. Please try again shortly.';
+const previewNote =
+  lang === 'fr'
+    ? 'Enregistré en aperçu local — pour recevoir nos articles dès maintenant, abonnez-vous via notre'
+    : 'Saved in local preview — to receive new dispatches right away, subscribe via our';
+const rssLinkLabel = lang === 'fr' ? 'Flux RSS gratuit →' : 'free RSS feed →';
 ---
 
 <section
@@ -70,16 +77,26 @@ const networkErrorLabel =
   <div
     data-newsletter-confirmed
     role="status"
-    class="hidden mt-6 max-w-lg mx-auto border border-paper/30 px-6 py-4 text-sm"
+    class="hidden mt-6 max-w-xl mx-auto border border-paper/30 px-6 py-4 text-sm space-y-2"
   >
-    <span data-newsletter-confirmed-text></span>
-    <button
-      type="button"
-      data-newsletter-reset
-      class="ml-3 underline font-mono text-xs uppercase tracking-[0.12em] opacity-75 hover:opacity-100 cursor-pointer"
-    >
-      {t.newsletterReset}
-    </button>
+    <div>
+      <span data-newsletter-confirmed-text></span>
+      <button
+        type="button"
+        data-newsletter-reset
+        class="ml-3 underline font-mono text-xs uppercase tracking-[0.12em] opacity-75 hover:opacity-100 cursor-pointer"
+      >
+        {t.newsletterReset}
+      </button>
+    </div>
+    {!newsletterEndpoint && (
+      <p class="text-xs opacity-80">
+        {previewNote}{' '}
+        <a href={rssPageHref} class="underline font-medium hover:opacity-100">
+          {rssLinkLabel}
+        </a>
+      </p>
+    )}
   </div>
 </section>
 

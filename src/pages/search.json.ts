@@ -68,6 +68,33 @@ export async function buildSearchDocuments(lang: Lang): Promise<SearchDocument[]
         : 'atlas depth ocean map sanctuaries bahamas polynesia palau maldives',
   });
 
+  docs.push({
+    type: 'dossier',
+    typeLabel: lang === 'fr' ? 'Syndication' : 'Syndication',
+    title: lang === 'fr' ? 'Flux RSS PELAGOS' : 'PELAGOS RSS Feeds',
+    subtitle:
+      lang === 'fr'
+        ? 'Abonnez-vous aux chroniques scientifiques quotidiennes sans algorithme.'
+        : 'Subscribe to daily shark science dispatches algorithm-free.',
+    url: withBase(localizeRoute('rssPage', lang)),
+    keywords: lang === 'fr' ? 'rss xml flux veille abonnement feedly' : 'rss xml feed subscribe feedly',
+  });
+
+  docs.push({
+    type: 'dossier',
+    typeLabel: lang === 'fr' ? 'Revue' : 'Journal',
+    title: lang === 'fr' ? 'À propos & Sources' : 'About & Methodology',
+    subtitle:
+      lang === 'fr'
+        ? 'Ligne éditoriale, veille scientifique OpenAlex, sources UICN et mentions légales.'
+        : 'Editorial mission, OpenAlex daily pipeline, IUCN sources, and privacy.',
+    url: withBase(localizeRoute('about', lang)),
+    keywords:
+      lang === 'fr'
+        ? 'a propos methodologie sources openalex uicn credits mentions legales confidentialite'
+        : 'about methodology sources openalex iucn credits legal privacy',
+  });
+
   const formatLabelMap: Record<string, string> = {
     documentaire: UI[lang].podcastFormatDoc,
     reportage: UI[lang].podcastFormatReport,

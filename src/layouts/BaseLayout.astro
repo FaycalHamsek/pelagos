@@ -3,9 +3,17 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
+import defaultOgHero from '../assets/images/grand-requin-blanc-hero.jpg';
 import { UI } from '../data/ui';
 import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/paths';
+import {
+  buildArticleJsonLd,
+  buildWebsiteJsonLd,
+  resolveAbsoluteUrl,
+  resolveSiteUrl,
+  serializeJsonLd,
+} from '../lib/seo';
 import '../styles/global.css';
 
 interface Props {
@@ -15,6 +23,8 @@ interface Props {
   alternateUrl: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  publishedDate?: string;
+  author?: string;
 }
 
 const {
@@ -24,14 +34,38 @@ const {
   alternateUrl,
   ogType = 'website',
   ogImage,
+  publishedDate,
+  author,
 } = Astro.props;
 const t = UI[lang];
 const metaDescription = description ?? t.footerManifesto;
 const oppositeLang = getOppositeLang(lang);
+const siteUrl = resolveSiteUrl();
+const canonicalUrl = resolveAbsoluteUrl(Astro.url.pathname, siteUrl);
 const resolvedAlternate = withBase(alternateUrl);
+const absoluteAlternate = resolveAbsoluteUrl(resolvedAlternate, siteUrl);
+const xDefaultUrl = lang === 'fr' ? canonicalUrl : absoluteAlternate;
 const rssHref = withBase(localizeRoute('rss', lang));
 const fullTitle = title.includes('PELAGOS') ? title : `${title} | PELAGOS`;
 const ogLocale = lang === 'fr' ? 'fr_FR' : 'en_US';
+const absoluteOgImage = resolveAbsoluteUrl(ogImage || defaultOgHero.src, siteUrl);
+
+const jsonLd =
+  ogType === 'article'
+    ? buildArticleJsonLd({
+        title,
+        description: metaDescription,
+        canonicalUrl,
+        imageUrl: absoluteOgImage,
+        lang,
+        author,
+        publishedDate,
+      })
+    : buildWebsiteJsonLd({
+        siteUrl,
+        lang,
+        description: metaDescription,
+      });
 ---
 
 <!doctype html>
@@ -40,8 +74,19 @@ const ogLocale = lang === 'fr' ? 'fr_FR' : 'en_US';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={metaDescription} />
+    <meta name="theme-color" content="#c82820" />
     <title>{fullTitle}</title>
-    <link rel="alternate" hreflang={oppositeLang} href={resolvedAlternate} />
+
+    <!-- Icons & Web App Manifest -->
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
+    <link rel="manifest" href={withBase('/manifest.webmanifest')} />
+
+    <!-- Canonical & Internationalization -->
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={lang} href={canonicalUrl} />
+    <link rel="alternate" hreflang={oppositeLang} href={absoluteAlternate} />
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -52,14 +97,18 @@ const ogLocale = lang === 'fr' ? 'fr_FR' : 'en_US';
     <!-- Open Graph & Twitter Cards -->
     <meta property="og:site_name" content="PELAGOS" />
     <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={metaDescription} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={metaDescription} />
-    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
 
     <!-- Anti-FOUC Editorial Theme Bootstrap -->
     <script is:inline>

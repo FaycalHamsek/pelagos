@@ -1,0 +1,21 @@
+{
+  "name": "PELAGOS — Revue Scientifique & Encyclopédie des Requins",
+  "short_name": "PELAGOS",
+  "description": "La revue éditoriale bilingue dédiée à la science, à la démystification et à la beauté des requins.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c82820",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "32x32",
+      "type": "image/x-icon"
+    }
+  ]
+}

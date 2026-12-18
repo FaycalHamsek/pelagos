@@ -55,6 +55,7 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
           { label: 'Size Comparator', href: `${localizeRoute('species', 'en')}#comparateur` },
           { label: 'Science Dispatches', href: localizeRoute('news', 'en') },
           { label: 'RSS Feed', href: localizeRoute('rssPage', 'en') },
+          { label: 'About & Methodology', href: localizeRoute('about', 'en') },
         ],
       },
       {
@@ -103,6 +104,7 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
         { label: 'Comparateur de Tailles', href: `${localizeRoute('species', 'fr')}#comparateur` },
         { label: 'Chroniques Scientifiques', href: localizeRoute('news', 'fr') },
         { label: 'Flux RSS', href: localizeRoute('rssPage', 'fr') },
+        { label: 'À propos & Sources', href: localizeRoute('about', 'fr') },
       ],
     },
     {

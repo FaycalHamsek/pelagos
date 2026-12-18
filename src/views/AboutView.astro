@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const altUrl = localizeRoute('about', getOppositeLang(lang));
+
+const copy =
+  lang === 'fr'
+    ? {
+        tag: 'Manifeste & Méthodologie',
+        title: 'À propos de PELAGOS',
+        subtitle:
+          'Une revue éditoriale indépendante et bilingue dédiée à la biologie marine, à la vulgarisation rigoureuse et à la préservation des requins.',
+        sections: [
+          {
+            num: '01',
+            heading: 'Ligne éditoriale',
+            paragraphs: [
+              "PELAGOS est né d'un constat simple : les requins comptent parmi les vertébrés les plus anciens et les plus essentiels à l'équilibre des océans, mais restent largement décrits sous l'angle du sensationnalisme.",
+              "Chaque fiche espèce, dossier thématique et chronique scientifique est rédigé pour rendre accessible la biologie des élasmobranches sans jamais sacrifier l'exactitude des données : statuts de menace UICN vérifiés, ordres taxonomiques, profondeurs mesurées et liens directs vers les études primaires.",
+            ],
+          },
+          {
+            num: '02',
+            heading: 'Veille scientifique quotidienne',
+            paragraphs: [
+              "La rubrique Actualités interroge quotidiennement la base bibliographique ouverte OpenAlex pour repérer les publications récentes évaluées par les pairs sur les requins et élasmobranches (écologie, génétique, conservation, comportement, physiologie).",
+              "Les articles hors sujet (ingénierie, télécoms, biomimétisme industriel) sont automatiquement filtrés. Les études retenues sont reliées aux espèces de l'encyclopédie, sourcées par leur DOI original et traduites en français afin de démocratiser l'accès à la recherche marine.",
+            ],
+          },
+          {
+            num: '03',
+            heading: 'Sources institutionnelles & crédits',
+            paragraphs: [
+              "Les statuts de conservation s'appuient sur la Liste Rouge mondiale de l'UICN (Union internationale pour la conservation de la nature) ainsi que sur les travaux de référence en ichtyologie marine.",
+              "Les photographies proviennent de fonds scientifiques et de licences libres vérifiées (NOAA Okeanos Explorer, Wikimedia Commons, Creative Commons), créditées sous chaque visuel.",
+            ],
+          },
+          {
+            num: '04',
+            heading: 'Confidentialité & mentions légales',
+            paragraphs: [
+              "PELAGOS fonctionne sans publicité, sans bandeau intrusif et sans cookie de pistage tiers. Le choix du thème clair/sombre et l'aperçu newsletter sont uniquement stockés localement dans votre navigateur (localStorage).",
+              "Le contenu éditorial a une vocation strictement pédagogique et scientifique. Pour toute vérification d'une donnée chiffrée, chaque chronique renvoie directement vers la revue scientifique originale.",
+            ],
+          },
+        ],
+        ctaTitle: 'Suivre la veille sans algorithme',
+        ctaBody:
+          'Retrouvez chaque nouvelle publication marine directement dans votre lecteur RSS ou explorez les 10 fiches espèces de la revue.',
+        ctaRss: 'Accéder au Flux RSS',
+        ctaSpecies: "Explorer l'Index des Espèces",
+      }
+    : {
+        tag: 'Manifesto & Methodology',
+        title: 'About PELAGOS',
+        subtitle:
+          'An independent bilingual editorial magazine dedicated to marine biology, rigorous science communication, and shark conservation.',
+        sections: [
+          {
+            num: '01',
+            heading: 'Editorial Mission',
+            paragraphs: [
+              'PELAGOS was created to bridge a persistent gap: sharks are among the oldest and most ecologically vital vertebrates on Earth, yet public coverage still leans heavily on sensationalism.',
+              'Every species profile, feature dossier, and science dispatch is crafted to make elasmobranch research readable and engaging without compromising scientific accuracy—featuring verified IUCN conservation statuses, taxonomy, measured depth ranges, and direct citations to primary literature.',
+            ],
+          },
+          {
+            num: '02',
+            heading: 'Daily Science Watch Pipeline',
+            paragraphs: [
+              'Our Dispatches section queries the open bibliographic index OpenAlex daily to surface recent peer-reviewed publications covering shark ecology, genetics, conservation, behavior, and physiology.',
+              'Non-biological false positives (such as engineering or telecom papers) are filtered automatically. Selected studies are cross-linked to encyclopedia profiles, cited via their original DOI, and published in both French and English.',
+            ],
+          },
+          {
+            num: '03',
+            heading: 'Institutional Sources & Photo Credits',
+            paragraphs: [
+              'Conservation assessments reference the IUCN Red List of Threatened Species alongside peer-reviewed marine ichthyology literature.',
+              'All photography is sourced from verified scientific archives and open licenses (NOAA Okeanos Explorer, Wikimedia Commons, Creative Commons) with explicit attribution beneath every image.',
+            ],
+          },
+          {
+            num: '04',
+            heading: 'Privacy & Editorial Notice',
+            paragraphs: [
+              'PELAGOS runs ad-free with zero third-party tracking cookies. Your light/dark theme preference and local newsletter preview are stored strictly inside your own browser (localStorage).',
+              'All editorial content is published for educational and scientific outreach purposes, linking directly to original peer-reviewed journals for full methodological verification.',
+            ],
+          },
+        ],
+        ctaTitle: 'Follow the science algorithm-free',
+        ctaBody:
+          'Subscribe to every new marine dispatch via RSS or dive into our 10-species illustrated shark index.',
+        ctaRss: 'Open RSS Feeds',
+        ctaSpecies: 'Explore Species Index',
+      };
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.subtitle}
+  alternateUrl={altUrl}
+>
+  <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
+    <header class="text-center max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent font-medium mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>{copy.tag}</span>
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-normal text-ink leading-[1.08] mb-5">
+        {copy.title}
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">
+        {copy.subtitle}
+      </p>
+    </header>
+
+    <div class="max-w-4xl mx-auto divide-y divide-rule border-t border-b border-rule">
+      {copy.sections.map((sec) => (
+        <section class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4">
+            <span class="block font-mono text-xs uppercase tracking-[0.18em] text-accent font-medium mb-2">
+              {sec.num}
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink leading-snug">
+              {sec.heading}
+            </h2>
+          </div>
+          <div class="md:col-span-8 space-y-4 text-base text-muted leading-relaxed">
+            {sec.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <section class="max-w-4xl mx-auto bg-surface border border-rule border-l-4 border-l-accent p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink mb-2">
+          {copy.ctaTitle}
+        </h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">{copy.ctaBody}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href={withBase(localizeRoute('rssPage', lang))}
+          class="bg-accent-strong text-white px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] font-medium hover:opacity-90 transition-opacity"
+        >
+          {copy.ctaRss} →
+        </a>
+        <a
+          href={withBase(localizeRoute('species', lang))}
+          class="border border-ink text-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] hover:border-accent hover:text-accent transition-colors"
+        >
+          {copy.ctaSpecies}
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

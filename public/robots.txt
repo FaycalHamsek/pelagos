@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pelagos-mag.vercel.app/sitemap.xml

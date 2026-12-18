@@ -766,8 +766,15 @@ function buildStructuredBody(params: {
 }): string {
   const { lang, candidate, abstractText, keywords } = params;
   const sentences = splitIntoSentences(abstractText);
-  const paragraphs = groupSentencesIntoParagraphs(sentences.length > 0 ? sentences : [abstractText]);
   const pullQuote = pickHighlightQuote(sentences);
+  // Avoid verbatim duplication when a finding sentence is promoted to the editorial pull-quote
+  const bodySentences =
+    pullQuote && sentences.length >= 4
+      ? sentences.filter((s) => s !== pullQuote)
+      : sentences;
+  const paragraphs = groupSentencesIntoParagraphs(
+    bodySentences.length > 0 ? bodySentences : [abstractText]
+  );
   const authorsLine = formatAuthorsClause(candidate.authors, lang);
   const institutionsClause =
     candidate.institutions.length > 0

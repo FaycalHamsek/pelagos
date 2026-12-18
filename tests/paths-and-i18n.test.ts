@@ -45,6 +45,8 @@ describe('i18n static route mapping', () => {
     expect(localizeRoute('readingClub', 'en')).toBe('/en/reading-club');
     expect(localizeRoute('rssPage', 'fr')).toBe('/flux-rss');
     expect(localizeRoute('rssPage', 'en')).toBe('/en/rss-feed');
+    expect(localizeRoute('about', 'fr')).toBe('/a-propos');
+    expect(localizeRoute('about', 'en')).toBe('/en/about');
   });
 
   it('maps static paths bidirectionally between FR and EN', () => {
@@ -60,5 +62,7 @@ describe('i18n static route mapping', () => {
     expect(getAlternateStaticPath('/en/news', 'fr')).toBe('/actualites');
     expect(getAlternateStaticPath('/flux-rss', 'en')).toBe('/en/rss-feed');
     expect(getAlternateStaticPath('/en/rss-feed', 'fr')).toBe('/flux-rss');
+    expect(getAlternateStaticPath('/a-propos', 'en')).toBe('/en/about');
+    expect(getAlternateStaticPath('/en/about', 'fr')).toBe('/a-propos');
   });
 });

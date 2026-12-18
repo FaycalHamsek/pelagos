@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getActualiteTopics } from '../data/navigation';
 import { UI } from '../data/ui';
+import { resolveDispatchVisual } from '../lib/dispatch-images';
 import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 
@@ -20,6 +21,14 @@ const topics = getActualiteTopics(lang);
 const dispatches = (await getCollection('actualites', (e) => e.data.lang === lang)).sort((a, b) =>
   b.data.publishedAt.localeCompare(a.data.publishedAt)
 );
+
+const PAGE_SIZE = 8;
+const loadMoreLabel =
+  lang === 'fr' ? 'Charger plus de chroniques' : 'Load more dispatches';
+const showingTemplate =
+  lang === 'fr'
+    ? 'Affichage de {shown} sur {total} chroniques'
+    : 'Showing {shown} of {total} dispatches';
 ---
 
 <BaseLayout
@@ -78,77 +87,112 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
     </div>
 
     <!-- Reverse-Chronological Editorial Feed -->
-    <div data-dispatches-list class="divide-y divide-rule">
-      {dispatches.map((post) => (
-        <article
-          data-dispatch-card
-          data-slug={post.data.slug}
-          data-title={post.data.title}
-          data-summary={post.data.summary}
-          data-topic={post.data.topic}
-          data-topic-label={post.data.topicLabel}
-          data-source={post.data.sourceName}
-          class="py-10 first:pt-0 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-        >
-          <div class:list={[post.data.heroImage || post.data.heroImageUrl ? 'lg:col-span-7' : 'lg:col-span-12']}>
-            <div class="flex flex-wrap items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mb-3">
-              <span class="text-accent font-medium">{post.data.topicLabel}</span>
-              <span>•</span>
-              <span>{post.data.publishedAt}</span>
-              <span>•</span>
-              <span>{post.data.sourceName} ({post.data.studyYear})</span>
+    <div data-dispatches-list data-page-size={String(PAGE_SIZE)} class="divide-y divide-rule">
+      {dispatches.map((post, index) => {
+        const fallbackVisual =
+          !post.data.heroImage && !post.data.heroImageUrl
+            ? resolveDispatchVisual(post.data.speciesSlugs, post.data.topic, lang)
+            : null;
+        const resolvedImage = post.data.heroImage ?? fallbackVisual?.image;
+        const resolvedAlt = post.data.heroAlt || fallbackVisual?.alt || post.data.title;
+
+        return (
+          <article
+            data-dispatch-card
+            data-slug={post.data.slug}
+            data-title={post.data.title}
+            data-summary={post.data.summary}
+            data-topic={post.data.topic}
+            data-topic-label={post.data.topicLabel}
+            data-source={post.data.sourceName}
+            class:list={[
+              'py-10 first:pt-0 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center',
+              index >= PAGE_SIZE ? 'hidden' : '',
+            ]}
+          >
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-subtle mb-3">
+                <span class="text-accent font-medium">{post.data.topicLabel}</span>
+                <span>•</span>
+                <span>{post.data.publishedAt}</span>
+                <span>•</span>
+                <span>{post.data.sourceName} ({post.data.studyYear})</span>
+              </div>
+
+              <a href={withBase(`${newsBase}/${post.data.slug}`)} class="group block">
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight mb-4 group-hover:underline">
+                  {post.data.title}
+                </h2>
+              </a>
+
+              <p class="text-base text-muted leading-relaxed mb-5 max-w-3xl">
+                {post.data.summary}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-5 font-mono text-xs uppercase tracking-[0.14em]">
+                <a
+                  href={withBase(`${newsBase}/${post.data.slug}`)}
+                  class="text-accent font-medium underline underline-offset-4 hover:opacity-75"
+                >
+                  {t.readFullArticle} →
+                </a>
+                <span class="text-subtle">
+                  {post.data.readingTimeMinutes} {t.readingTimeUnit}
+                </span>
+              </div>
             </div>
 
-            <a href={withBase(`${newsBase}/${post.data.slug}`)} class="group block">
-              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink leading-tight mb-4 group-hover:underline">
-                {post.data.title}
-              </h2>
-            </a>
-
-            <p class="text-base text-muted leading-relaxed mb-5 max-w-3xl">
-              {post.data.summary}
-            </p>
-
-            <div class="flex flex-wrap items-center gap-5 font-mono text-xs uppercase tracking-[0.14em]">
+            {resolvedImage ? (
               <a
                 href={withBase(`${newsBase}/${post.data.slug}`)}
-                class="text-accent font-medium underline underline-offset-4 hover:opacity-75"
+                class="lg:col-span-5 block overflow-hidden bg-surface aspect-[16/10] group"
               >
-                {t.readFullArticle} →
+                <Image
+                  src={resolvedImage}
+                  alt={resolvedAlt}
+                  widths={[480, 800]}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
               </a>
-              <span class="text-subtle">
-                {post.data.readingTimeMinutes} {t.readingTimeUnit}
-              </span>
-            </div>
-          </div>
+            ) : post.data.heroImageUrl ? (
+              <a
+                href={withBase(`${newsBase}/${post.data.slug}`)}
+                class="lg:col-span-5 block overflow-hidden bg-surface aspect-[16/10] group"
+              >
+                <img
+                  src={post.data.heroImageUrl}
+                  alt={resolvedAlt}
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              </a>
+            ) : null}
+          </article>
+        );
+      })}
+    </div>
 
-          {post.data.heroImage ? (
-            <a
-              href={withBase(`${newsBase}/${post.data.slug}`)}
-              class="lg:col-span-5 block overflow-hidden bg-surface aspect-[16/10] group"
-            >
-              <Image
-                src={post.data.heroImage}
-                alt={post.data.heroAlt || post.data.title}
-                widths={[480, 800]}
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-              />
-            </a>
-          ) : post.data.heroImageUrl ? (
-            <a
-              href={withBase(`${newsBase}/${post.data.slug}`)}
-              class="lg:col-span-5 block overflow-hidden bg-surface aspect-[16/10] group"
-            >
-              <img
-                src={post.data.heroImageUrl}
-                alt={post.data.heroAlt || post.data.title}
-                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-              />
-            </a>
-          ) : null}
-        </article>
-      ))}
+    <!-- Pagination / Load More Controls -->
+    <div
+      data-dispatches-pagination
+      data-showing-template={showingTemplate}
+      class="mt-10 pt-8 border-t border-rule-light flex flex-col sm:flex-row items-center justify-between gap-4"
+    >
+      <p data-dispatches-counter class="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+        {showingTemplate
+          .replace('{shown}', String(Math.min(PAGE_SIZE, dispatches.length)))
+          .replace('{total}', String(dispatches.length))}
+      </p>
+      <button
+        type="button"
+        data-dispatches-load-more
+        class:list={[
+          'bg-ink text-paper hover:bg-accent-strong hover:text-white px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer',
+          dispatches.length <= PAGE_SIZE ? 'hidden' : '',
+        ]}
+      >
+        {loadMoreLabel} ↓
+      </button>
     </div>
 
     <div
@@ -175,6 +219,12 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
     );
     const queryInput = controls.querySelector<HTMLInputElement>('[data-dispatches-query]');
     const cards = Array.from(list.querySelectorAll<HTMLElement>('[data-dispatch-card]'));
+    const paginationBar = document.querySelector<HTMLElement>('[data-dispatches-pagination]');
+    const counterEl = document.querySelector<HTMLElement>('[data-dispatches-counter]');
+    const loadMoreBtn = document.querySelector<HTMLButtonElement>('[data-dispatches-load-more]');
+    const pageSize = Math.max(1, Number(list.dataset.pageSize || '8'));
+    const showingTemplate =
+      paginationBar?.dataset.showingTemplate || 'Showing {shown} of {total}';
 
     const items: ActualiteFilterItem[] = cards.map((card) => ({
       slug: card.dataset.slug || '',
@@ -186,20 +236,37 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
     }));
 
     let activeTopic: ActualiteTopic | 'tous' = 'tous';
+    let visibleLimit = pageSize;
 
     const apply = () => {
-      const visible = new Set(
-        filterActualites(items, activeTopic, queryInput?.value || '').map((i) => i.slug)
-      );
+      const matched = filterActualites(items, activeTopic, queryInput?.value || '');
+      const matchedSlugs = new Set(matched.map((i) => i.slug));
+      let shown = 0;
+
       for (const card of cards) {
-        card.classList.toggle('hidden', !visible.has(card.dataset.slug || ''));
+        const isMatched = matchedSlugs.has(card.dataset.slug || '');
+        if (isMatched && shown < visibleLimit) {
+          card.classList.remove('hidden');
+          shown += 1;
+        } else {
+          card.classList.add('hidden');
+        }
       }
-      emptyEl?.classList.toggle('hidden', visible.size > 0);
+
+      emptyEl?.classList.toggle('hidden', matched.length > 0);
+      paginationBar?.classList.toggle('hidden', matched.length === 0);
+      if (counterEl) {
+        counterEl.textContent = showingTemplate
+          .replace('{shown}', String(shown))
+          .replace('{total}', String(matched.length));
+      }
+      loadMoreBtn?.classList.toggle('hidden', shown >= matched.length);
     };
 
     topicButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTopic = (btn.dataset.topicBtn || 'tous') as ActualiteTopic | 'tous';
+        visibleLimit = pageSize;
         topicButtons.forEach((b) => {
           const isCurrent = b === btn;
           b.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
@@ -213,7 +280,17 @@ const dispatches = (await getCollection('actualites', (e) => e.data.lang === lan
       });
     });
 
-    queryInput?.addEventListener('input', apply);
+    queryInput?.addEventListener('input', () => {
+      visibleLimit = pageSize;
+      apply();
+    });
+
+    loadMoreBtn?.addEventListener('click', () => {
+      visibleLimit += pageSize;
+      apply();
+    });
+
+    apply();
   }
 
   document.addEventListener('astro:page-load', initDispatchesFilter);
