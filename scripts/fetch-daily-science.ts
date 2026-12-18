@@ -270,7 +270,7 @@ const NON_BIOLOGY_EXCLUSION_RE =
   /\b(shark[\s-]?fin\s+antenna|antennas?|airfoils?|aerodynamic|aeroacoustic|railway|5g|sub-6\s*ghz|reflectors?|wind\s+turbines?|microstrip|patch\s+antenna|beamforming|autonomous\s+(?:cars?|vehicles?)|road\s+scene|neural\s+network|stock\s+market|loan\s+sharks?|card\s+sharks?|pool\s+sharks?|shark\s+tank|biomimetic\s+(?:airfoil|wing|blade|flap)|manta\s+ray\s+foraging\s+optimi\w*|sailfish\s+optimi\w*|whale\s+optimi\w*|shark\s+smell\s+optimi\w*|tuna\s+swarm\s+optimi\w*|metaheuristic|tabular\s+data|deepfm|feature\s+fusion|task\s+scheduling|cloud\s+computing|pregnancy\s+status|convolutional\s+neural|support\s+vector)\b/i;
 
 const FETCH_TIMEOUT_MS = 15_000;
-const LLM_TIMEOUT_MS = 35_000;
+const LLM_TIMEOUT_MS = 90_000;
 const MYMEMORY_MAX_BYTES = 440;
 const MYMEMORY_EMAIL = 'contact@pelagos-journal.org';
 
