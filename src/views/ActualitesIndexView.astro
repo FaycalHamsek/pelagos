@@ -4,7 +4,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getActualiteTopics } from '../data/navigation';
 import { UI } from '../data/ui';
-import { resolveDispatchVisual } from '../lib/dispatch-images';
+import { buildDispatchVisualMap, resolveDispatchVisual } from '../lib/dispatch-images';
+import { sortDispatchesDeterministically } from '../lib/dispatch-media';
 import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 
@@ -18,8 +19,27 @@ const altUrl = localizeRoute('news', getOppositeLang(lang));
 const newsBase = localizeRoute('news', lang);
 const topics = getActualiteTopics(lang);
 
-const dispatches = (await getCollection('actualites', (e) => e.data.lang === lang)).sort((a, b) =>
-  b.data.publishedAt.localeCompare(a.data.publishedAt)
+const rawDispatches = await getCollection('actualites', (e) => e.data.lang === lang);
+const dispatches = sortDispatchesDeterministically(
+  rawDispatches.map((entry) => ({
+    entry,
+    publishedAt: entry.data.publishedAt,
+    translationKey: entry.data.translationKey,
+    slug: entry.data.slug,
+  }))
+).map((item) => item.entry);
+
+const dispatchVisualMap = buildDispatchVisualMap(
+  dispatches.map((post) => ({
+    slug: post.data.slug,
+    publishedAt: post.data.publishedAt,
+    translationKey: post.data.translationKey,
+    speciesSlugs: post.data.speciesSlugs,
+    topic: post.data.topic,
+    originalStudyTitle: post.data.originalStudyTitle,
+    title: post.data.title,
+  })),
+  lang
 );
 
 const PAGE_SIZE = 8;
@@ -91,7 +111,11 @@ const showingTemplate =
       {dispatches.map((post, index) => {
         const fallbackVisual =
           !post.data.heroImage && !post.data.heroImageUrl
-            ? resolveDispatchVisual(post.data.speciesSlugs, post.data.topic, lang)
+            ? dispatchVisualMap.get(post.data.slug) ??
+              resolveDispatchVisual(post.data.speciesSlugs, post.data.topic, lang, {
+                seed: post.data.translationKey || post.data.slug,
+                contextText: post.data.originalStudyTitle || post.data.title,
+              })
             : null;
         const resolvedImage = post.data.heroImage ?? fallbackVisual?.image;
         const resolvedAlt = post.data.heroAlt || fallbackVisual?.alt || post.data.title;

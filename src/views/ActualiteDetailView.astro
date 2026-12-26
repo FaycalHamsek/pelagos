@@ -4,7 +4,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import ShareBar from '../components/ShareBar.astro';
 import StudyCitationBox from '../components/StudyCitationBox.astro';
 import { UI } from '../data/ui';
-import { resolveDispatchVisual } from '../lib/dispatch-images';
+import { buildDispatchVisualMap, resolveDispatchVisual } from '../lib/dispatch-images';
 import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 
@@ -21,7 +21,7 @@ const newsBase = localizeRoute('news', lang);
 
 const { Content } = await render(entry);
 
-const [allSameLangSpecies, oppositeDispatches, otherDispatches] = await Promise.all([
+const [allSameLangSpecies, oppositeDispatches, allSameLangDispatches] = await Promise.all([
   getCollection('especes', (e) => e.data.lang === lang),
   data.translationKey
     ? getCollection(
@@ -29,8 +29,10 @@ const [allSameLangSpecies, oppositeDispatches, otherDispatches] = await Promise.
         (a) => a.data.lang === oppositeLang && a.data.translationKey === data.translationKey
       )
     : Promise.resolve([]),
-  getCollection('actualites', (a) => a.data.lang === lang && a.data.slug !== data.slug),
+  getCollection('actualites', (a) => a.data.lang === lang),
 ]);
+
+const otherDispatches = allSameLangDispatches.filter((a) => a.data.slug !== data.slug);
 
 const altEntry = oppositeDispatches[0];
 const alternateUrl = altEntry
@@ -46,9 +48,26 @@ const relatedPosts = otherDispatches
   .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt))
   .slice(0, 2);
 
+const dispatchVisualMap = buildDispatchVisualMap(
+  allSameLangDispatches.map((post) => ({
+    slug: post.data.slug,
+    publishedAt: post.data.publishedAt,
+    translationKey: post.data.translationKey,
+    speciesSlugs: post.data.speciesSlugs,
+    topic: post.data.topic,
+    originalStudyTitle: post.data.originalStudyTitle,
+    title: post.data.title,
+  })),
+  lang
+);
+
 const fallbackVisual =
   !data.heroImage && !data.heroImageUrl
-    ? resolveDispatchVisual(data.speciesSlugs, data.topic, lang)
+    ? dispatchVisualMap.get(data.slug) ??
+      resolveDispatchVisual(data.speciesSlugs, data.topic, lang, {
+        seed: data.translationKey || data.slug,
+        contextText: data.originalStudyTitle || data.title,
+      })
     : null;
 const resolvedHeroImage = data.heroImage ?? fallbackVisual?.image;
 const resolvedHeroAlt = data.heroAlt || fallbackVisual?.alt || data.title;

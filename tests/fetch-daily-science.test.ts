@@ -600,6 +600,31 @@ describe('OpenAlex daily science scraper helpers', () => {
     expect(sfoWork).toBeNull();
   });
 
+  it('rejects coastal hydrodynamics/civil engineering papers about geographic places containing Shark (e.g. Shark River Inlet)', () => {
+    const inletWork = mapOpenAlexWorkToCandidate({
+      id: 'https://openalex.org/W992',
+      doi: 'https://doi.org/10.9753/icce.v39.sediment.125',
+      title: 'TWO-DIMENSIONAL SIMULATION OF CHANNEL INFILLING AT SHARK RIVER INLET, NJ, UNDER COMBINED TIDES AND WAVES',
+      publication_year: 2026,
+      primary_location: { source: { display_name: 'Coastal Engineering Proceedings' } },
+      abstract_inverted_index: {
+        Tidal: [0],
+        inlets: [1],
+        in: [2],
+        coastal: [3],
+        marine: [4],
+        waters: [5],
+        experience: [6],
+        sediment: [7],
+        transport: [8],
+        and: [9],
+        channel: [10],
+        'infilling.': [11],
+      },
+    });
+    expect(inletWork).toBeNull();
+  });
+
   it('selects active generateContent-capable Gemini Flash models in priority order', () => {
     const models = pickBestGeminiModels([
       { name: 'models/embedding-001', supportedGenerationMethods: ['embedContent'] },
