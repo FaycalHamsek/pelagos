@@ -101,6 +101,71 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
     },
     source: 'Scientific Reports — Dudgeon et al. (2017)',
   },
+  {
+    id: 'swordfish-brain-heater',
+    statement: {
+      fr: 'L’espadon possède un organe musculaire spécialisé qui chauffe son cerveau et ses yeux jusqu’à +15 °C dans les profondeurs.',
+      en: 'Swordfish possess a specialized muscle organ that heats their brain and eyes up to 15 °C above deep-sea water.',
+    },
+    answer: true,
+    explanation: {
+      fr: 'Vrai : ce radiateur biologique multiplie par dix la vitesse de traitement visuel de sa rétine, lui permettant de traquer des calmars rapides dans l’obscurité glaciale.',
+      en: 'True: this cranial heater boosts retinal flicker-fusion speed more than tenfold, giving swordfish sharp vision against agile deep-sea squid.',
+    },
+    source: 'Journal of Experimental Biology — Fritsches et al.',
+  },
+  {
+    id: 'manta-brain-ratio',
+    statement: {
+      fr: 'La raie manta océanique possède le plus grand ratio masse cérébrale / masse corporelle de tous les poissons.',
+      en: 'The giant oceanic manta ray has the highest brain-to-body weight ratio of any fish.',
+    },
+    answer: true,
+    explanation: {
+      fr: 'Vrai : son cerveau particulièrement développé dans les zones liées à l’apprentissage et à la mémoire sociale lui permet même de montrer des comportements d’auto-reconnaissance face à un miroir.',
+      en: 'True: its enlarged forebrain supports complex memory, curiosity, and even mirror self-recognition behaviors rarely seen outside mammals and birds.',
+    },
+    source: 'Journal of Ethology — Ari & D’Agostino (2016)',
+  },
+  {
+    id: 'sailfish-skewers',
+    statement: {
+      fr: 'Le voilier et l’espadon utilisent principalement leur rostre comme une lance pour empaler les poissons de face.',
+      en: 'Sailfish and swordfish primarily use their bills like spears to impale prey head-on.',
+    },
+    answer: false,
+    explanation: {
+      fr: 'Faux : des caméras haute vitesse ont montré qu’ils donnent de brusques coups latéraux (tapping et slashing) dans les bancs de sardines pour isoler et assommer leurs proies sans les empaler.',
+      en: 'False: high-speed underwater footage proved they slash and tap sideways through baitballs to stun or isolate prey rather than skewering them straight on.',
+    },
+    source: 'Proceedings of the Royal Society B — Domenici et al.',
+  },
+  {
+    id: 'lemon-philopatry',
+    statement: {
+      fr: 'Les femelles requins-citrons reviennent accoucher dans la mangrove exacte où elles sont nées, près de 15 ans plus tôt.',
+      en: 'Female lemon sharks return to give birth in the exact mangrove nursery where they were born nearly 15 years earlier.',
+    },
+    answer: true,
+    explanation: {
+      fr: 'Vrai : 19 années d’analyses ADN aux Bahamas (Bimini) ont prouvé cette philopatrie natale remarquable, soulignant l’importance vitale de protéger les mangroves côtières.',
+      en: 'True: a 19-year DNA study in Bimini proved strong natal philopatry, demonstrating why protecting coastal mangrove nurseries is essential.',
+    },
+    source: 'Molecular Ecology — Feldheim et al. (2014)',
+  },
+  {
+    id: 'oceanic-whitetip-abundant',
+    statement: {
+      fr: 'Le requin longimane reste aujourd’hui le grand requin le plus abondant de la haute mer tropicale.',
+      en: 'The oceanic whitetip remains the most abundant large shark across tropical open oceans today.',
+    },
+    answer: false,
+    explanation: {
+      fr: 'Faux : bien qu’il l’ait été au milieu du XXe siècle, la pêche palangrière industrielle et le commerce des ailerons ont réduit ses populations de plus de 90 % ; il est désormais En danger critique (CR).',
+      en: 'False: while once extraordinarily abundant in the mid-20th century, industrial longlines and the fin trade reduced populations by over 90%, leaving it Critically Endangered (CR).',
+    },
+    source: 'IUCN Red List / Nature — Pacoureau et al. (2021)',
+  },
 ];
 
 export interface QuizEvaluation {
@@ -152,7 +217,7 @@ export function evaluateQuizScore(score: number, total: number, lang: Lang): Qui
     heading: lang === 'fr' ? 'Première Plongée' : 'First Dive',
     message:
       lang === 'fr'
-        ? 'Les idées reçues ont la vie dure ! Parcourez nos 10 fiches espèces et nos dossiers pour redécouvrir les requins.'
-        : 'Old ocean myths die hard! Explore our 10 species profiles and dossiers to see sharks anew.',
+        ? 'Les idées reçues ont la vie dure ! Parcourez nos 24 fiches espèces et nos dossiers pour redécouvrir les océans.'
+        : 'Old ocean myths die hard! Explore our 24 species profiles and dossiers to see ocean giants anew.',
   };
 }

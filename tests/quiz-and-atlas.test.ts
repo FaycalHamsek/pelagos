@@ -10,8 +10,8 @@ import {
 } from '../src/data/atlas';
 
 describe('Myths vs Science quiz data and scoring', () => {
-  it('has 7 bilingual sourced True/False questions', () => {
-    expect(MYTH_QUIZ_QUESTIONS).toHaveLength(7);
+  it('has 12 bilingual sourced True/False questions', () => {
+    expect(MYTH_QUIZ_QUESTIONS).toHaveLength(12);
     for (const q of MYTH_QUIZ_QUESTIONS) {
       expect(typeof q.answer).toBe('boolean');
       expect(q.statement.fr.length).toBeGreaterThan(15);
@@ -23,31 +23,32 @@ describe('Myths vs Science quiz data and scoring', () => {
   });
 
   it('computes accurate quiz scores and tiered bilingual verdicts', () => {
-    const perfect = evaluateQuizScore(7, 7, 'fr');
+    const perfect = evaluateQuizScore(12, 12, 'fr');
     expect(perfect.percentage).toBe(100);
     expect(perfect.tier).toBe('expert');
 
-    const mid = evaluateQuizScore(5, 7, 'en');
-    expect(mid.percentage).toBe(71);
+    const mid = evaluateQuizScore(8, 12, 'en');
+    expect(mid.percentage).toBe(67);
     expect(mid.tier).toBe('explorer');
 
-    const low = evaluateQuizScore(2, 7, 'fr');
+    const low = evaluateQuizScore(3, 12, 'fr');
     expect(low.tier).toBe('initiate');
   });
 });
 
 describe('Ocean Atlas depth zones, regions, and sanctuaries', () => {
-  it('covers all 18 species across 3 depth zones, 5 ocean regions, and 4 sanctuaries', () => {
+  it('covers all 24 species across 3 depth zones, 5 ocean regions, and 6 sanctuaries', () => {
     expect(DEPTH_ZONES).toHaveLength(3);
     expect(OCEAN_REGIONS).toHaveLength(5);
-    expect(SHARK_SANCTUARIES).toHaveLength(4);
-    expect(Object.keys(SPECIES_ATLAS_META)).toHaveLength(18);
+    expect(SHARK_SANCTUARIES).toHaveLength(6);
+    expect(Object.keys(SPECIES_ATLAS_META)).toHaveLength(24);
   });
 
   it('filters species accurately by depth zone and ocean region', () => {
     const deepSpecies = filterSpeciesByDepthZone('bathypelagic');
     expect(deepSpecies).toContain('greenland-shark');
     expect(deepSpecies).toContain('goblin-shark');
+    expect(deepSpecies).toContain('oceanic-whitetip');
     expect(deepSpecies).not.toContain('blacktip-reef');
 
     const arcticSpecies = filterSpeciesByOceanRegion('arctic-north-atlantic');
@@ -55,6 +56,6 @@ describe('Ocean Atlas depth zones, regions, and sanctuaries', () => {
     expect(arcticSpecies).not.toContain('blacktip-reef');
 
     const allDepth = filterSpeciesByDepthZone('all');
-    expect(allDepth).toHaveLength(18);
+    expect(allDepth).toHaveLength(24);
   });
 });

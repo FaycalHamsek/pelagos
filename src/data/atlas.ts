@@ -190,6 +190,34 @@ export const SHARK_SANCTUARIES: SharkSanctuary[] = [
       en: 'Comprehensive reef and channel protection sheltering reef sharks, whale sharks, and hammerheads.',
     },
   },
+  {
+    id: 'galapagos',
+    shortLabel: { fr: 'GALÁPAGOS', en: 'GALÁPAGOS' },
+    name: { fr: 'Réserve Marine des Galápagos', en: 'Galápagos Marine Reserve' },
+    yearEstablished: 1998,
+    areaDisplay: { fr: '138 000 km²', en: '138,000 km²' },
+    regionId: 'polynesia-pacific',
+    x: 204,
+    y: 254,
+    highlight: {
+      fr: 'Plus forte biomasse de requins connue au monde autour des îles Darwin et Wolf, reliée au corridor de Cocos.',
+      en: 'Highest documented shark biomass on Earth around Darwin and Wolf islands, linked to the Cocos swimway.',
+    },
+  },
+  {
+    id: 'revillagigedo',
+    shortLabel: { fr: 'REVILLAGIGEDO', en: 'REVILLAGIGEDO' },
+    name: { fr: 'Parc National de Revillagigedo', en: 'Revillagigedo National Park' },
+    yearEstablished: 2017,
+    areaDisplay: { fr: '148 000 km²', en: '148,000 km²' },
+    regionId: 'polynesia-pacific',
+    x: 158,
+    y: 194,
+    highlight: {
+      fr: 'Plus grande réserve marine sans pêche d’Amérique du Nord : refuge des raies mantas géantes, thons et requins soyeux.',
+      en: 'North America’s largest no-take marine reserve—a sanctuary for giant manta rays, tunas, and pelagic sharks.',
+    },
+  },
 ];
 
 export interface SpeciesAtlasEntry {
@@ -307,6 +335,42 @@ export const SPECIES_ATLAS_META: Record<string, SpeciesAtlasEntry> = {
     maxDepthMeters: 1200,
     depthZones: ['epipelagic', 'mesopelagic', 'bathypelagic'],
     regions: ['tropical-atlantic', 'indo-pacific', 'polynesia-pacific', 'global-pelagic'],
+  },
+  'oceanic-whitetip': {
+    minDepthMeters: 0,
+    maxDepthMeters: 1080,
+    depthZones: ['epipelagic', 'mesopelagic', 'bathypelagic'],
+    regions: ['tropical-atlantic', 'indo-pacific', 'polynesia-pacific', 'global-pelagic'],
+  },
+  'lemon-shark': {
+    minDepthMeters: 0,
+    maxDepthMeters: 90,
+    depthZones: ['epipelagic'],
+    regions: ['tropical-atlantic', 'polynesia-pacific'],
+  },
+  'leopard-shark': {
+    minDepthMeters: 0,
+    maxDepthMeters: 90,
+    depthZones: ['epipelagic'],
+    regions: ['polynesia-pacific'],
+  },
+  'blue-marlin': {
+    minDepthMeters: 0,
+    maxDepthMeters: 800,
+    depthZones: ['epipelagic', 'mesopelagic'],
+    regions: ['tropical-atlantic', 'global-pelagic'],
+  },
+  'yellowfin-tuna': {
+    minDepthMeters: 0,
+    maxDepthMeters: 1160,
+    depthZones: ['epipelagic', 'mesopelagic', 'bathypelagic'],
+    regions: ['tropical-atlantic', 'indo-pacific', 'polynesia-pacific', 'global-pelagic'],
+  },
+  'spotted-eagle-ray': {
+    minDepthMeters: 0,
+    maxDepthMeters: 80,
+    depthZones: ['epipelagic'],
+    regions: ['tropical-atlantic', 'indo-pacific', 'polynesia-pacific'],
   },
 };
 

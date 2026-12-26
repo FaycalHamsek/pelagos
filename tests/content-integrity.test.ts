@@ -33,12 +33,12 @@ function extractFrontmatterList(raw: string, field: string): string[] {
 }
 
 describe('bilingual content collections integrity', () => {
-  it('has 18 FR and 18 EN species (sharks + great pelagics) covering all 4 habitats with paired translationKeys', () => {
+  it('has 24 FR and 24 EN species (17 sharks + 7 great pelagics) covering all 4 habitats with paired translationKeys', () => {
     const frFiles = listMdFiles(join(CONTENT_DIR, 'especes', 'fr'));
     const enFiles = listMdFiles(join(CONTENT_DIR, 'especes', 'en'));
 
-    expect(frFiles).toHaveLength(18);
-    expect(enFiles).toHaveLength(18);
+    expect(frFiles).toHaveLength(24);
+    expect(enFiles).toHaveLength(24);
 
     const frKeys = frFiles.map((f) => extractFrontmatterField(readFileSync(f, 'utf-8'), 'translationKey')).sort();
     const enKeys = enFiles.map((f) => extractFrontmatterField(readFileSync(f, 'utf-8'), 'translationKey')).sort();
@@ -53,7 +53,7 @@ describe('bilingual content collections integrity', () => {
     const pelagics = frFiles.filter(
       (f) => extractFrontmatterField(readFileSync(f, 'utf-8'), 'speciesGroup') === 'pelagiques'
     );
-    expect(pelagics).toHaveLength(4);
+    expect(pelagics).toHaveLength(7);
   });
 
   it('has 4 FR and 4 EN dossiers with paired translationKeys', () => {

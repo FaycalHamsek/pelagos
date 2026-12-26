@@ -189,6 +189,66 @@ export const SPECIES_VERSUS_META: Record<string, SpeciesVersusMetrics> = {
       en: 'Highest brain-to-body ratio of any fish on a monumental 7 m wingspan.',
     },
   },
+  'oceanic-whitetip': {
+    maxSpeedKmh: 38,
+    speedDisplay: { fr: '38 km/h', en: '38 km/h' },
+    maxDepthMeters: 1080,
+    maxLifespanYears: 25,
+    superpower: {
+      fr: 'Nageoires pectorales en pagaies géantes conçues pour planer sur des milliers de kilomètres de haute mer.',
+      en: 'Oversized paddle-like pectoral fins built to glide effortlessly across open-ocean deserts.',
+    },
+  },
+  'lemon-shark': {
+    maxSpeedKmh: 30,
+    speedDisplay: { fr: '30 km/h', en: '30 km/h' },
+    maxDepthMeters: 90,
+    maxLifespanYears: 30,
+    superpower: {
+      fr: 'Apprentissage social avéré et retour fidèle dans sa mangrove natale 15 ans après sa naissance.',
+      en: 'Proven social learning and homing precision back to its exact birth mangrove after 15 years.',
+    },
+  },
+  'leopard-shark': {
+    maxSpeedKmh: 22,
+    speedDisplay: { fr: '22 km/h', en: '22 km/h' },
+    maxDepthMeters: 90,
+    maxLifespanYears: 30,
+    superpower: {
+      fr: 'Aspiration benthique chirurgicale et agrégations thermorégulatrices en eaux chaudes peu profondes.',
+      en: 'Precision benthic suction feeding and warm-shallow thermal aggregations to speed gestation.',
+    },
+  },
+  'blue-marlin': {
+    maxSpeedKmh: 82,
+    speedDisplay: { fr: '82 km/h (pointe)', en: '82 km/h (burst)' },
+    maxDepthMeters: 800,
+    maxLifespanYears: 27,
+    superpower: {
+      fr: 'Colosse de 800 kg à flashs bleu électrique (chromatophores) doté d’un radiateur cérébral.',
+      en: '800 kg titan flashing electric-blue chromatophores with a built-in cranial heater.',
+    },
+  },
+  'yellowfin-tuna': {
+    maxSpeedKmh: 75,
+    speedDisplay: { fr: '75 km/h', en: '75 km/h' },
+    maxDepthMeters: 1160,
+    maxLifespanYears: 9,
+    superpower: {
+      fr: 'Muscles chauffés à haute fréquence et nageoires escamotables pour fendre les courants à 75 km/h.',
+      en: 'Heated swimming muscles and retractable fins engineered for 75 km/h pelagic sprints.',
+    },
+  },
+  'spotted-eagle-ray': {
+    maxSpeedKmh: 28,
+    speedDisplay: { fr: '28 km/h', en: '28 km/h' },
+    maxDepthMeters: 80,
+    maxLifespanYears: 20,
+    superpower: {
+      fr: 'Plaques dentaires en chevrons broyant les conques et sauts acrobatiques hors des vagues.',
+      en: 'Chevron tooth plates that crush hard conchs and soaring leaps clear above the waves.',
+    },
+  },
 };
 
 export interface FeaturedDuel {
@@ -204,9 +264,14 @@ export const FEATURED_DUELS: FeaturedDuel[] = [
     label: { fr: 'Mako vs Espadon', en: 'Mako vs Swordfish' },
   },
   {
-    leftKey: 'sailfish',
+    leftKey: 'blue-marlin',
+    rightKey: 'sailfish',
+    label: { fr: 'Makaire Bleu vs Voilier', en: 'Blue Marlin vs Sailfish' },
+  },
+  {
+    leftKey: 'yellowfin-tuna',
     rightKey: 'bluefin-tuna',
-    label: { fr: 'Voilier vs Thon Rouge', en: 'Sailfish vs Bluefin Tuna' },
+    label: { fr: 'Albacore vs Thon Rouge', en: 'Yellowfin vs Bluefin Tuna' },
   },
   {
     leftKey: 'whale-shark',
@@ -215,7 +280,12 @@ export const FEATURED_DUELS: FeaturedDuel[] = [
   },
   {
     leftKey: 'great-white',
+    rightKey: 'oceanic-whitetip',
+    label: { fr: 'Grand Blanc vs Longimane', en: 'Great White vs Oceanic Whitetip' },
+  },
+  {
+    leftKey: 'spotted-eagle-ray',
     rightKey: 'tiger-shark',
-    label: { fr: 'Grand Blanc vs Requin-Tigre', en: 'Great White vs Tiger Shark' },
+    label: { fr: 'Raie Léopard vs Requin-Tigre', en: 'Eagle Ray vs Tiger Shark' },
   },
 ];

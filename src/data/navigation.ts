@@ -50,9 +50,10 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
       {
         heading: 'Explore',
         links: [
-          { label: 'The Species Index (18)', href: localizeRoute('species', 'en') },
+          { label: 'The Species Index (24)', href: localizeRoute('species', 'en') },
           { label: '1v1 Species Duel', href: `${localizeRoute('species', 'en')}#duel` },
           { label: 'Ocean Atlas & Depths', href: localizeRoute('atlas', 'en') },
+          { label: 'Ocean Records & IUCN', href: `${localizeRoute('atlas', 'en')}#records` },
           { label: 'Science Dispatches', href: localizeRoute('news', 'en') },
           { label: 'RSS Feed', href: localizeRoute('rssPage', 'en') },
           { label: 'About & Methodology', href: localizeRoute('about', 'en') },
@@ -101,9 +102,10 @@ export function getFooterColumns(lang: Lang): FooterColumn[] {
     {
       heading: 'Explorer',
       links: [
-        { label: "L'Index des Espèces (18)", href: localizeRoute('species', 'fr') },
+        { label: "L'Index des Espèces (24)", href: localizeRoute('species', 'fr') },
         { label: "Duel d'Espèces (1v1)", href: `${localizeRoute('species', 'fr')}#duel` },
         { label: 'Atlas & Profondeurs', href: localizeRoute('atlas', 'fr') },
+        { label: 'Records & Pouls UICN', href: `${localizeRoute('atlas', 'fr')}#records` },
         { label: 'Chroniques Scientifiques', href: localizeRoute('news', 'fr') },
         { label: 'Flux RSS', href: localizeRoute('rssPage', 'fr') },
         { label: 'À propos & Sources', href: localizeRoute('about', 'fr') },

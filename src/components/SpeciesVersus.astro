@@ -400,6 +400,17 @@ const copy =
       });
     });
 
+    // Allow deep-linking from any species profile (e.g. /especes?duel=oceanic-whitetip#duel)
+    const params = new URLSearchParams(window.location.search);
+    const duelKey = params.get('duel');
+    if (duelKey && byKey.has(duelKey) && leftSel) {
+      leftSel.value = duelKey;
+      if (rightSel && rightSel.value === duelKey) {
+        const fallbackOpponent = items.find((it) => it.key !== duelKey);
+        if (fallbackOpponent) rightSel.value = fallbackOpponent.key;
+      }
+    }
+
     render();
   }
 

@@ -215,6 +215,64 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       en: 'Chemical signatures measured in tissues or vertebrae revealing an animal’s trophic level (δ15N) and seasonal habitat migrations (δ13C).',
     },
   },
+  {
+    id: 'philopatrie-natale',
+    category: 'ecologie',
+    term: { fr: 'Philopatrie natale', en: 'Natal philopatry' },
+    definition: {
+      fr: 'Comportement d’une femelle adulte qui revient précisément dans sa zone de naissance (mangrove, baie ou récif) pour mettre bas sa propre portée, parfois plus d’une décennie plus tard.',
+      en: 'Tendency of mature females to return to the exact nursery lagoon, mangrove, or reef where they were born to deliver their own offspring.',
+    },
+    exampleSpecies: { fr: 'Requin-citron, Requin-marteau', en: 'Lemon shark, Hammerhead' },
+  },
+  {
+    id: 'chromatophores',
+    category: 'anatomie',
+    term: { fr: 'Chromatophores', en: 'Chromatophores' },
+    definition: {
+      fr: 'Cellules pigmentaires spécialisées permettant à certains grands pélagiques d’allumer instantanément des rayures ou flashs bleu électrique pour communiquer ou désorienter un banc de proies.',
+      en: 'Specialized pigment-bearing skin cells that allow billfish to flash bright electric-blue stripes within milliseconds during coordinated hunts.',
+    },
+    exampleSpecies: { fr: 'Voilier, Makaire bleu', en: 'Sailfish, Atlantic blue marlin' },
+  },
+  {
+    id: 'rostre',
+    category: 'anatomie',
+    term: { fr: 'Rostre (épée pélagique)', en: 'Rostrum (pelagic bill)' },
+    definition: {
+      fr: 'Prolongement osseux de la mâchoire supérieure — plat et tranchant chez l’espadon, cylindrique et rugueux chez le makaire et le voilier — utilisé par coups latéraux pour assommer les proies.',
+      en: 'Elongated bony extension of the upper jaw—flat and blade-like in swordfish, rounded in marlins and sailfish—used to slash and stun schooling prey.',
+    },
+    exampleSpecies: { fr: 'Espadon, Voilier, Makaire bleu', en: 'Swordfish, Sailfish, Blue marlin' },
+  },
+  {
+    id: 'cephalofoil',
+    category: 'anatomie',
+    term: { fr: 'Céphalofoil', en: 'Cephalofoil' },
+    definition: {
+      fr: 'Extension latérale aplatie de la tête des requins-marteaux qui offre une vision binoculaire à 360°, démultiplie la surface électroréceptrice et agit comme un aileron de manœuvre hydrodynamique.',
+      en: 'Hammer-shaped lateral expansion of the head in hammerhead sharks, delivering 360° binocular vision, wide electroreception, and agile lift.',
+    },
+    exampleSpecies: { fr: 'Requin-marteau halicorne', en: 'Scalloped hammerhead' },
+  },
+  {
+    id: 'ligne-laterale',
+    category: 'anatomie',
+    term: { fr: 'Ligne latérale', en: 'Lateral line' },
+    definition: {
+      fr: 'Canal sensoriel courant le long des flancs des poissons et requins, tapissé de neuromastes qui détectent les moindres vibrations, courants et mouvements de proies à distance.',
+      en: 'Mechanosensory canal running along the flanks of sharks and fishes, lined with neuromasts that detect pressure waves and prey vibrations from afar.',
+    },
+  },
+  {
+    id: 'palangre-pelagique',
+    category: 'conservation',
+    term: { fr: 'Palangre pélagique (longline)', en: 'Pelagic longline' },
+    definition: {
+      fr: 'Engin de pêche industrielle pouvant déployer des dizaines de kilomètres de ligne et des milliers d’hameçons en haute mer ; principale source de prises accessoires de requins, makaires et tortues.',
+      en: 'Industrial fishing gear deploying tens of kilometers of mainline and thousands of baited hooks across open seas—the primary driver of pelagic shark and billfish bycatch.',
+    },
+  },
 ];
 
 export function filterGlossaryTerms(

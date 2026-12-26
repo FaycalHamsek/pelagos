@@ -160,6 +160,36 @@ const SPECIES_MATCHERS: Array<{ fr: string; en: string; patterns: string[] }> = 
     en: 'giant-oceanic-manta-ray',
     patterns: ['mobula birostris', 'manta birostris', 'manta ray'],
   },
+  {
+    fr: 'requin-longimane',
+    en: 'oceanic-whitetip-shark',
+    patterns: ['carcharhinus longimanus', 'oceanic whitetip'],
+  },
+  {
+    fr: 'requin-citron',
+    en: 'lemon-shark',
+    patterns: ['negaprion brevirostris', 'lemon shark'],
+  },
+  {
+    fr: 'requin-leopard',
+    en: 'leopard-shark',
+    patterns: ['triakis semifasciata', 'leopard shark'],
+  },
+  {
+    fr: 'makaire-bleu',
+    en: 'atlantic-blue-marlin',
+    patterns: ['makaira nigricans', 'blue marlin'],
+  },
+  {
+    fr: 'thon-albacore',
+    en: 'yellowfin-tuna',
+    patterns: ['thunnus albacares', 'yellowfin tuna'],
+  },
+  {
+    fr: 'raie-leopard',
+    en: 'spotted-eagle-ray',
+    patterns: ['aetobatus narinari', 'spotted eagle ray', 'eagle ray'],
+  },
 ];
 
 const TOPIC_RULES: Array<{
@@ -261,7 +291,7 @@ const TOPIC_TAKEAWAYS_EN: Record<ActualiteTopic, string> = {
 };
 
 const SHARK_TERMS_RE =
-  /\b(sharks?|elasmobranchs?|chondrichthy(?:es|ans?)|selachimorpha|carcharodon|sphyrna|rhincodon|galeocerdo|isurus|somniosus|mitsukurina|stegostoma|ginglymostoma|carcharhinus|prionace|squalus|rhizoprionodon|alopias|cetorhinus|swordfish|xiphias|sailfish|istiophorus|bluefin\s+tuna|thunnus\s+thynnus|manta\s+rays?|mobula)\b/i;
+  /\b(sharks?|elasmobranchs?|chondrichthy(?:es|ans?)|selachimorpha|carcharodon|sphyrna|rhincodon|galeocerdo|isurus|somniosus|mitsukurina|stegostoma|ginglymostoma|carcharhinus|prionace|squalus|rhizoprionodon|alopias|cetorhinus|negaprion|triakis|swordfish|xiphias|sailfish|istiophorus|blue\s+marlin|makaira|bluefin\s+tuna|yellowfin\s+tuna|thunnus\s+(?:thynnus|albacares)|manta\s+rays?|mobula|eagle\s+rays?|aetobatus)\b/i;
 
 const MARINE_BIO_CONTEXT_RE =
   /\b(marine|ocean(?:ic)?|sea|reef|pelagic|benthic|fish(?:es|ery|eries)?|species|predator|mesopredator|prey|finning|gill|habitat|migration|telemetry|conservation|ecosystem|trophic|genome|genomic|dna|edna|barcoding|reproduction|denticle|epidermis|arctic|pacific|atlantic|coastal|deep-sea|bycatch|elasmobranch|chondrichthy|ichthyolog|vertebral|isotope|copepod|parasit|billfish|tagging|acoustic|foraging|biodiversity|population|maldives|atoll|estuar)\b/i;

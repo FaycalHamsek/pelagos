@@ -1,0 +1,346 @@
+---
+import { SPECIES_VERSUS_META } from '../data/versus';
+import { getIucnMeta } from '../data/navigation';
+import type { IucnCode } from '../lib/article-schema';
+import { localizeRoute, type Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+export interface RecordSpeciesItem {
+  slug: string;
+  translationKey: string;
+  title: string;
+  scientificName: string;
+  speciesGroup: 'requins' | 'pelagiques';
+  maxLengthMeters: number;
+  maxLengthDisplay: string;
+  maxDepthDisplay: string;
+  lifespanDisplay: string;
+  iucnCode: IucnCode;
+}
+
+interface Props {
+  lang: Lang;
+  species: RecordSpeciesItem[];
+}
+
+const { lang, species } = Astro.props;
+const speciesBase = localizeRoute('species', lang);
+const iucnMeta = getIucnMeta(lang);
+
+const enriched = species.map((sp) => {
+  const m = SPECIES_VERSUS_META[sp.translationKey] ?? {
+    maxSpeedKmh: 30,
+    speedDisplay: { fr: '30 km/h', en: '30 km/h' },
+    maxDepthMeters: 300,
+    maxLifespanYears: 30,
+    superpower: { fr: '', en: '' },
+  };
+  return {
+    slug: sp.slug,
+    href: withBase(`${speciesBase}/${sp.slug}`),
+    title: sp.title,
+    scientificName: sp.scientificName,
+    groupLabel:
+      sp.speciesGroup === 'pelagiques'
+        ? lang === 'fr'
+          ? 'Grand Pélagique'
+          : 'Great Pelagic'
+        : lang === 'fr'
+          ? 'Requin'
+          : 'Shark',
+    isPelagic: sp.speciesGroup === 'pelagiques',
+    speedVal: m.maxSpeedKmh,
+    speedDisplay: m.speedDisplay[lang],
+    lengthVal: sp.maxLengthMeters,
+    lengthDisplay: sp.maxLengthDisplay,
+    depthVal: m.maxDepthMeters,
+    depthDisplay: sp.maxDepthDisplay,
+    lifeVal: m.maxLifespanYears,
+    lifeDisplay: sp.lifespanDisplay,
+    iucnCode: sp.iucnCode,
+  };
+});
+
+type MetricKey = 'speed' | 'length' | 'depth' | 'life';
+
+const rankings: Record<
+  MetricKey,
+  Array<{
+    rank: number;
+    href: string;
+    title: string;
+    scientificName: string;
+    groupLabel: string;
+    isPelagic: boolean;
+    display: string;
+    pct: number;
+  }>
+> = {
+  speed: [...enriched]
+    .sort((a, b) => b.speedVal - a.speedVal)
+    .slice(0, 8)
+    .map((item, idx, arr) => ({
+      rank: idx + 1,
+      href: item.href,
+      title: item.title,
+      scientificName: item.scientificName,
+      groupLabel: item.groupLabel,
+      isPelagic: item.isPelagic,
+      display: item.speedDisplay,
+      pct: Math.max(10, Math.round((item.speedVal / Math.max(arr[0].speedVal, 1)) * 100)),
+    })),
+  length: [...enriched]
+    .sort((a, b) => b.lengthVal - a.lengthVal)
+    .slice(0, 8)
+    .map((item, idx, arr) => ({
+      rank: idx + 1,
+      href: item.href,
+      title: item.title,
+      scientificName: item.scientificName,
+      groupLabel: item.groupLabel,
+      isPelagic: item.isPelagic,
+      display: item.lengthDisplay,
+      pct: Math.max(10, Math.round((item.lengthVal / Math.max(arr[0].lengthVal, 1)) * 100)),
+    })),
+  depth: [...enriched]
+    .sort((a, b) => b.depthVal - a.depthVal)
+    .slice(0, 8)
+    .map((item, idx, arr) => ({
+      rank: idx + 1,
+      href: item.href,
+      title: item.title,
+      scientificName: item.scientificName,
+      groupLabel: item.groupLabel,
+      isPelagic: item.isPelagic,
+      display: item.depthDisplay,
+      pct: Math.max(10, Math.round((item.depthVal / Math.max(arr[0].depthVal, 1)) * 100)),
+    })),
+  life: [...enriched]
+    .sort((a, b) => b.lifeVal - a.lifeVal)
+    .slice(0, 8)
+    .map((item, idx, arr) => ({
+      rank: idx + 1,
+      href: item.href,
+      title: item.title,
+      scientificName: item.scientificName,
+      groupLabel: item.groupLabel,
+      isPelagic: item.isPelagic,
+      display: item.lifeDisplay,
+      pct: Math.max(10, Math.round((item.lifeVal / Math.max(arr[0].lifeVal, 1)) * 100)),
+    })),
+};
+
+const tabs: Array<{ key: MetricKey; label: string }> = [
+  { key: 'speed', label: lang === 'fr' ? 'Vitesse max' : 'Top Speed' },
+  { key: 'length', label: lang === 'fr' ? 'Longueur' : 'Body Length' },
+  { key: 'depth', label: lang === 'fr' ? 'Profondeur' : 'Max Depth' },
+  { key: 'life', label: lang === 'fr' ? 'Longévité' : 'Lifespan' },
+];
+
+const iucnOrder: IucnCode[] = ['CR', 'EN', 'VU', 'NT', 'LC'];
+const iucnCounts = iucnOrder.map((code) => ({
+  code,
+  label: iucnMeta[code].label,
+  urgent: iucnMeta[code].urgent,
+  count: species.filter((s) => s.iucnCode === code).length,
+}));
+const threatenedCount = species.filter((s) => ['CR', 'EN', 'VU'].includes(s.iucnCode)).length;
+const threatenedPct = Math.round((threatenedCount / Math.max(species.length, 1)) * 100);
+---
+
+<section
+  id="records"
+  data-ocean-records
+  class="border border-rule bg-surface p-6 sm:p-10 scroll-mt-10 space-y-10"
+>
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-rule pb-6">
+    <div>
+      <span class="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent font-medium mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>{lang === 'fr' ? 'Palmarès & Données Biométriques' : 'Biometric Records & Data'}</span>
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink">
+        {lang === 'fr' ? 'Records du Grand Large' : 'Records of the Open Ocean'}
+      </h2>
+      <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl">
+        {lang === 'fr'
+          ? `Classement interactif des ${species.length} espèces de l'encyclopédie PELAGOS (requins et grands pélagiques) et état de conservation sur la Liste Rouge UICN.`
+          : `Interactive leaderboard across all ${species.length} PELAGOS species (sharks & great pelagics) paired with their IUCN Red List conservation pulse.`}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label={lang === 'fr' ? 'Critères de classement' : 'Leaderboard metrics'}>
+      {tabs.map((tab, idx) => (
+        <button
+          type="button"
+          role="tab"
+          data-record-tab={tab.key}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class:list={[
+            'px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] border transition-colors cursor-pointer',
+            idx === 0
+              ? 'border-accent bg-accent-strong text-white font-medium'
+              : 'border-rule-light bg-paper text-muted hover:border-ink hover:text-ink',
+          ]}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- Top 8 Leaderboard Panels -->
+    <div class="lg:col-span-8">
+      {tabs.map((tab, tabIdx) => (
+        <div
+          data-record-panel={tab.key}
+          class:list={['space-y-4', tabIdx === 0 ? '' : 'hidden']}
+        >
+          {rankings[tab.key].map((item) => (
+            <a
+              href={item.href}
+              class="group block border border-rule-light hover:border-ink bg-paper p-4 transition-colors"
+            >
+              <div class="flex items-baseline justify-between gap-4 mb-2">
+                <div class="flex items-baseline gap-3 min-w-0">
+                  <span
+                    class:list={[
+                      'font-mono text-xs uppercase tracking-[0.12em] shrink-0 w-6',
+                      item.rank === 1 ? 'text-accent font-semibold' : 'text-subtle',
+                    ]}
+                  >
+                    #{item.rank}
+                  </span>
+                  <span class="font-serif text-xl text-ink group-hover:underline truncate">
+                    {item.title}
+                  </span>
+                  <span class="hidden sm:inline font-serif italic text-xs text-subtle truncate">
+                    {item.scientificName}
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span
+                    class:list={[
+                      'hidden md:inline-block font-mono text-[0.6rem] uppercase tracking-[0.12em] px-2 py-0.5 border',
+                      item.isPelagic
+                        ? 'border-accent text-accent'
+                        : 'border-rule-light text-muted',
+                    ]}
+                  >
+                    {item.groupLabel}
+                  </span>
+                  <span
+                    class:list={[
+                      'font-mono text-xs sm:text-sm font-medium',
+                      item.rank === 1 ? 'text-accent' : 'text-ink',
+                    ]}
+                  >
+                    {item.display}
+                  </span>
+                </div>
+              </div>
+              <div class="h-1.5 w-full bg-surface overflow-hidden">
+                <div
+                  class:list={[
+                    'h-full transition-all duration-300',
+                    item.rank === 1 ? 'bg-accent-strong' : 'bg-ink',
+                  ]}
+                  style={`width: ${item.pct}%`}
+                ></div>
+              </div>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <!-- IUCN Conservation Pulse Sidebar -->
+    <aside class="lg:col-span-4 border border-rule bg-paper p-6 space-y-6">
+      <div>
+        <span class="block font-mono text-[0.66rem] uppercase tracking-[0.18em] text-accent font-medium mb-2">
+          {lang === 'fr' ? 'Pouls UICN du Catalogue' : 'Catalog IUCN Pulse'}
+        </span>
+        <div class="flex items-baseline gap-3">
+          <span class="font-serif text-5xl text-accent">{threatenedPct}%</span>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-muted leading-snug">
+            {lang === 'fr'
+              ? `${threatenedCount} espèces sur ${species.length} menacées`
+              : `${threatenedCount} of ${species.length} species threatened`}
+          </span>
+        </div>
+        <p class="text-xs text-muted leading-relaxed mt-3">
+          {lang === 'fr'
+            ? 'Part des espèces cataloguées classées Vulnérable (VU), En danger (EN) ou En danger critique (CR) par la Liste Rouge de l’UICN.'
+            : 'Share of cataloged species assessed as Vulnerable (VU), Endangered (EN), or Critically Endangered (CR) on the IUCN Red List.'}
+        </p>
+      </div>
+
+      <div class="space-y-3 pt-4 border-t border-rule-light">
+        {iucnCounts.map((row) => {
+          const pct = Math.round((row.count / Math.max(species.length, 1)) * 100);
+          return (
+            <div>
+              <div class="flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.12em] mb-1">
+                <span class:list={[row.urgent ? 'text-accent font-semibold' : 'text-ink']}>
+                  {row.code} · {row.label}
+                </span>
+                <span class="text-muted">{row.count}</span>
+              </div>
+              <div class="h-1.5 w-full bg-surface overflow-hidden">
+                <div
+                  class:list={['h-full', row.urgent ? 'bg-accent-strong' : 'bg-ink']}
+                  style={`width: ${Math.max(row.count > 0 ? 6 : 0, pct)}%`}
+                ></div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="pt-4 border-t border-rule-light">
+        <a
+          href={withBase(`${speciesBase}#duel`)}
+          class="inline-flex items-center justify-center w-full bg-ink text-paper hover:bg-accent-strong hover:text-white px-4 py-3 font-mono text-xs uppercase tracking-[0.16em] transition-colors"
+        >
+          {lang === 'fr' ? 'Lancer un Duel 1v1 →' : 'Open 1v1 Species Duel →'}
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  function initOceanRecords() {
+    const root = document.querySelector<HTMLElement>('[data-ocean-records]');
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-record-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-record-panel]'));
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.recordTab;
+        if (!key) return;
+
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('border-accent', active);
+          t.classList.toggle('bg-accent-strong', active);
+          t.classList.toggle('text-white', active);
+          t.classList.toggle('font-medium', active);
+          t.classList.toggle('border-rule-light', !active);
+          t.classList.toggle('bg-paper', !active);
+          t.classList.toggle('text-muted', !active);
+        });
+
+        panels.forEach((p) => {
+          p.classList.toggle('hidden', p.dataset.recordPanel !== key);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initOceanRecords);
+</script>

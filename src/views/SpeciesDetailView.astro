@@ -5,6 +5,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import ShareBar from '../components/ShareBar.astro';
 import SpeciesFactSheet from '../components/SpeciesFactSheet.astro';
 import { UI } from '../data/ui';
+import { SPECIES_VERSUS_META } from '../data/versus';
 import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 
@@ -46,6 +47,32 @@ const relatedSpecies = sameLangSpecies
     return aSame - bSame || a.data.orderIndex - b.data.orderIndex;
   })
   .slice(0, 3);
+
+const versusMetrics = SPECIES_VERSUS_META[data.translationKey];
+const telemetryBars = versusMetrics
+  ? [
+      {
+        label: lang === 'fr' ? 'Vitesse de pointe' : 'Top Speed',
+        value: versusMetrics.speedDisplay[lang],
+        pct: Math.max(8, Math.min(100, Math.round((versusMetrics.maxSpeedKmh / 110) * 100))),
+      },
+      {
+        label: lang === 'fr' ? 'Longueur max' : 'Max Length',
+        value: data.maxLengthDisplay,
+        pct: Math.max(8, Math.min(100, Math.round((data.maxLengthMeters / 18) * 100))),
+      },
+      {
+        label: lang === 'fr' ? 'Profondeur max' : 'Max Depth',
+        value: data.maxDepthDisplay,
+        pct: Math.max(8, Math.min(100, Math.round((versusMetrics.maxDepthMeters / 2200) * 100))),
+      },
+      {
+        label: lang === 'fr' ? 'Longévité' : 'Lifespan',
+        value: data.lifespanDisplay,
+        pct: Math.max(8, Math.min(100, Math.round((versusMetrics.maxLifespanYears / 400) * 100))),
+      },
+    ]
+  : [];
 ---
 
 <ArticleLayout
@@ -108,6 +135,58 @@ const relatedSpecies = sameLangSpecies
   )}
 
   <div slot="after-body" class="space-y-16">
+    {versusMetrics && (
+      <section class="max-w-4xl mx-auto border border-rule bg-surface p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-rule-light pb-4">
+          <div>
+            <span class="block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent font-medium mb-1">
+              {lang === 'fr' ? 'Télémétrie & Performances' : 'Telemetry & Performance'}
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink">
+              {lang === 'fr' ? 'Capacités biologiques comparées' : 'Comparative Biological Profile'}
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a
+              href={withBase(`${speciesBase}?duel=${data.translationKey}#duel`)}
+              class="font-mono text-[0.7rem] uppercase tracking-[0.14em] bg-accent-strong text-white px-4 py-2 hover:opacity-90 transition-opacity"
+            >
+              {lang === 'fr' ? 'Comparer en Duel 1v1 →' : 'Compare in 1v1 Duel →'}
+            </a>
+            <a
+              href={withBase(`${localizeRoute('atlas', lang)}#records`)}
+              class="font-mono text-[0.7rem] uppercase tracking-[0.14em] border border-ink text-ink px-4 py-2 hover:bg-paper transition-colors"
+            >
+              {lang === 'fr' ? 'Voir les Records' : 'View Records'}
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {telemetryBars.map((bar) => (
+            <div class="bg-paper border border-rule-light p-4">
+              <div class="flex items-baseline justify-between gap-2 mb-2">
+                <span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+                  {bar.label}
+                </span>
+                <span class="font-mono text-xs font-medium text-ink">{bar.value}</span>
+              </div>
+              <div class="h-1.5 w-full bg-surface overflow-hidden">
+                <div class="h-full bg-accent-strong" style={`width: ${bar.pct}%`}></div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p class="text-sm text-muted leading-relaxed border-l-2 border-accent pl-4">
+          <span class="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-accent font-medium mr-2">
+            {lang === 'fr' ? 'Atout clé :' : 'Key adaptation:'}
+          </span>
+          {versusMetrics.superpower[lang]}
+        </p>
+      </section>
+    )}
+
     <ShareBar lang={lang} title={data.title} category={data.speciesGroup === 'pelagiques' ? (lang === 'fr' ? 'Grand Pélagique' : 'Great Pelagic') : (lang === 'fr' ? 'Espèce' : 'Species')} />
 
     <!-- Recent Scientific Dispatches Mentioning This Species -->

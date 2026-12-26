@@ -3,9 +3,9 @@ import { FEATURED_DUELS, SPECIES_VERSUS_META } from '../src/data/versus';
 import { filterGlossaryTerms, GLOSSARY_TERMS } from '../src/data/glossary';
 
 describe('1v1 Species Versus dataset', () => {
-  it('provides verified performance metrics and bilingual superpowers for all 18 species', () => {
+  it('provides verified performance metrics and bilingual superpowers for all 24 species', () => {
     const keys = Object.keys(SPECIES_VERSUS_META);
-    expect(keys).toHaveLength(18);
+    expect(keys).toHaveLength(24);
     for (const key of keys) {
       const m = SPECIES_VERSUS_META[key];
       expect(m.maxSpeedKmh).toBeGreaterThan(0);
@@ -16,8 +16,8 @@ describe('1v1 Species Versus dataset', () => {
     }
   });
 
-  it('includes 4 featured duels referencing valid species keys', () => {
-    expect(FEATURED_DUELS).toHaveLength(4);
+  it('includes 6 featured duels referencing valid species keys', () => {
+    expect(FEATURED_DUELS).toHaveLength(6);
     for (const duel of FEATURED_DUELS) {
       expect(SPECIES_VERSUS_META[duel.leftKey]).toBeDefined();
       expect(SPECIES_VERSUS_META[duel.rightKey]).toBeDefined();
@@ -28,8 +28,8 @@ describe('1v1 Species Versus dataset', () => {
 });
 
 describe('Bilingual Marine Science Glossary', () => {
-  it('contains 20 complete bilingual terms with definitions across categories', () => {
-    expect(GLOSSARY_TERMS).toHaveLength(20);
+  it('contains 26 complete bilingual terms with definitions across categories', () => {
+    expect(GLOSSARY_TERMS).toHaveLength(26);
     for (const item of GLOSSARY_TERMS) {
       expect(item.id.length).toBeGreaterThan(1);
       expect(item.term.fr.length).toBeGreaterThan(2);

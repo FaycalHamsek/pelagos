@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DepthExplorer, { type AtlasSpeciesItem } from '../components/DepthExplorer.astro';
 import OceanMap from '../components/OceanMap.astro';
+import OceanRecords, { type RecordSpeciesItem } from '../components/OceanRecords.astro';
 import { UI } from '../data/ui';
 import { getOppositeLang, localizeRoute, type Lang } from '../lib/i18n';
 
@@ -25,6 +26,19 @@ const species: AtlasSpeciesItem[] = speciesEntries.map((e) => ({
   scientificName: e.data.scientificName,
   habitatLabel: e.data.habitatLabel,
   maxDepthDisplay: e.data.maxDepthDisplay,
+  iucnCode: e.data.iucnCode,
+}));
+
+const recordSpecies: RecordSpeciesItem[] = speciesEntries.map((e) => ({
+  slug: e.data.slug,
+  translationKey: e.data.translationKey,
+  title: e.data.title,
+  scientificName: e.data.scientificName,
+  speciesGroup: e.data.speciesGroup,
+  maxLengthMeters: e.data.maxLengthMeters,
+  maxLengthDisplay: e.data.maxLengthDisplay,
+  maxDepthDisplay: e.data.maxDepthDisplay,
+  lifespanDisplay: e.data.lifespanDisplay,
   iucnCode: e.data.iucnCode,
 }));
 ---
@@ -50,5 +64,6 @@ const species: AtlasSpeciesItem[] = speciesEntries.map((e) => ({
 
     <DepthExplorer lang={lang} species={species} />
     <OceanMap lang={lang} species={species} />
+    <OceanRecords lang={lang} species={recordSpecies} />
   </div>
 </BaseLayout>

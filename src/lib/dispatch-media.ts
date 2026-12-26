@@ -105,6 +105,18 @@ const SPECIES_SLUG_TO_MEDIA: Record<string, DispatchMediaKey> = {
   'atlantic-bluefin-tuna': 'bluefin-tuna',
   'raie-manta-oceanique': 'manta-ray',
   'giant-oceanic-manta-ray': 'manta-ray',
+  'requin-longimane': 'oceanic-whitetip',
+  'oceanic-whitetip-shark': 'oceanic-whitetip',
+  'requin-citron': 'lemon-shark',
+  'lemon-shark': 'lemon-shark',
+  'requin-leopard': 'leopard-shark',
+  'leopard-shark': 'leopard-shark',
+  'makaire-bleu': 'blue-marlin',
+  'atlantic-blue-marlin': 'blue-marlin',
+  'thon-albacore': 'yellowfin-tuna',
+  'yellowfin-tuna': 'yellowfin-tuna',
+  'raie-leopard': 'spotted-eagle-ray',
+  'spotted-eagle-ray': 'spotted-eagle-ray',
 };
 
 /**
