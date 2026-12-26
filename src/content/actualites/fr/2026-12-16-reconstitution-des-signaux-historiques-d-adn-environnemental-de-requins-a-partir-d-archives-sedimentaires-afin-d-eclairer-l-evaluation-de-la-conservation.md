@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-16-reconstitution-des-signaux-historiques-d-adn-environnemental-de-requins-a-partir-d-archives-sedimentaires-afin-d-eclairer-l-evaluation-de-la-conservation"
 translationKey: "2026-12-16-reconstructing-historical-shark-edna-signals-fro"
-title: "Reconstitution des signaux historiques d’ADN environnemental de requins à partir d’archives sédimentaires afin d’éclairer l’évaluation de la conservation"
+title: "ADN ancien dans les sédiments : reconstruire l’histoire passée des requins sans les pêcher"
 publishedAt: "2026-12-16"
 summary: "L’évaluation à long terme de la conservation marine est souvent limitée par la rareté des données écologiques antérieures aux grandes exploitations et à la gestion."
 sourceName: "Conservation Biology"

@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-23-mapping-sharks-and-rays-potential-fisheries-risk-areas-in-tunisia"
 translationKey: "2026-12-23-mapping-sharks-and-rays-potential-fisheries-risk"
-title: "Mapping sharks and rays potential fisheries risk areas in Tunisia"
+title: "Mapping Fisheries Risk Hotspots to Protect Sharks and Rays Off Tunisia"
 publishedAt: "2026-12-23"
 summary: "Lack of effective monitoring of elasmobranchs in data-poor fisheries remains a major challenge for sustainable management and conservation of these vulnerable species."
 sourceName: "Fisheries Research"

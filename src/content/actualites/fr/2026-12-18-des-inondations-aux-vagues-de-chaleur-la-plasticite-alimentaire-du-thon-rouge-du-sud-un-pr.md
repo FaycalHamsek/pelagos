@@ -2,15 +2,15 @@
 lang: "fr"
 slug: "2026-12-18-des-inondations-aux-vagues-de-chaleur-la-plasticite-alimentaire-du-thon-rouge-du-sud-un-pr"
 translationKey: "2026-12-18-from-floods-to-heatwaves-dietary-plasticity-of-s"
-title: "Des inondations aux vagues de chaleur : la plasticité alimentaire du thon rouge du Sud, un prédateur pélagique confronté à la variabilité environnementale"
+title: "Des inondations aux vagues de chaleur : comment le thon rouge adapte son menu face au climat"
 publishedAt: "2026-12-18"
 summary: "La capacité d’un prédateur à s’adapter aux changements environnementaux est à la base de sa réussite dans les océans modernes, en particulier dans le domaine marin hautement dynamique confronté à la fois à la variabilité naturelle et à celle induite par l’homme."
 sourceName: "Marine Ecology Progress Series"
 sourceUrl: "https://doi.org/10.3354/meps15313"
 originalStudyTitle: "From floods to heatwaves: dietary plasticity of southern bluefin tuna, a pelagic predator facing environmental variability"
 studyYear: 2026
-topic: "genetique"
-topicLabel: "Génétique"
+topic: "ecologie"
+topicLabel: "Écologie"
 speciesSlugs: ["thon-rouge-atlantique"]
 readingTimeMinutes: 3
 author: "Rédaction PELAGOS"

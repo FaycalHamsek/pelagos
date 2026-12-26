@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-18-a-prohibition-that-cannot-be-verified-common-name-ambiguity-and-species-traceability-in-mexico-s-elasmobranch-landing-records"
 translationKey: "2026-12-18-a-prohibition-that-cannot-be-verified-common-nam"
-title: "A Prohibition That Cannot Be Verified: Common-Name Ambiguity and Species Traceability in Mexico’s Elasmobranch Landing Records"
+title: "Mexico’s Shark Landings: How Ambiguous Common Names Undermine Protection"
 publishedAt: "2026-12-18"
 summary: "Non-detriment findings under CITES depend, by the Convention’s express wording, on the correct identification of the species concerned, and since 2023, the families Carcharhinidae and Sphyrnidae have been listed completely in Appendix II."
 sourceName: "Fishes"

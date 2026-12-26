@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-17-oscillations-dans-les-profils-13c-vertebraux-couplees-aux-mouvements-saisonniers-comme-indicateur-de-l-age-chez-les-requins-blancs-australiens-immatures-carcharodon-carcharias"
 translationKey: "2026-12-17-oscillations-in-vertebral-13c-profiles-coupled-w"
-title: "Oscillations dans les profils δ13C vertébraux couplées aux mouvements saisonniers comme indicateur de l’âge chez les requins blancs australiens immatures (Carcharodon carcharias)"
+title: "Vertèbres de grands requins blancs : les signatures chimiques qui révèlent leur âge et leurs migrations"
 publishedAt: "2026-12-17"
 summary: "La connaissance des traits de l’histoire de vie est fondamentale pour la modélisation des populations et la conception de pratiques de gestion, en particulier pour les prédateurs menacés qui jouent un rôle essentiel dans les réseaux trophiques mondiaux."
 sourceName: "Marine Biology"

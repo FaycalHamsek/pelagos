@@ -2,15 +2,15 @@
 lang: "fr"
 slug: "2026-12-16-les-denticules-dermiques-et-les-caracteristiques-des-muqueuses-modulent-les-profils-d-abondance-virale-et-microbienne-sur-l-epiderme-des-elasmobranches"
 translationKey: "2026-12-16-dermal-denticle-and-mucosal-features-modulate-vi"
-title: "Les denticules dermiques et les caractéristiques des muqueuses modulent les profils d’abondance virale et microbienne sur l’épiderme des élasmobranches"
+title: "Peau de requin : comment leurs denticules dermiques sculptent leur microbiome marin"
 publishedAt: "2026-12-16"
 summary: "La relation tripartite entre les animaux, les microbes et les virus est essentielle à la santé et à l’immunité des animaux marins. L’écotone épidermique est un carrefour d’interactions holobiontes, composé de micro-couches d’interface de tissus animaux, de surfaces épidermiques et d’eau environnante."
 sourceName: "npj Viruses"
 sourceUrl: "https://doi.org/10.1038/s44298-026-00259-5"
 originalStudyTitle: "Dermal denticle and mucosal features modulate viral and microbial abundance profiles on elasmobranch epidermis"
 studyYear: 2026
-topic: "genetique"
-topicLabel: "Génétique"
+topic: "biologie"
+topicLabel: "Biologie"
 speciesSlugs: []
 readingTimeMinutes: 3
 author: "Rédaction PELAGOS"

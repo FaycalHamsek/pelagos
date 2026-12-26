@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-16-creatures-extraordinaires-les-requins-du-groenland"
 translationKey: "2026-12-16-extraordinary-creatures-greenland-sharks"
-title: "Créatures extraordinaires : les requins du Groenland"
+title: "Créatures hors normes : ce que la science révèle sur les requins du Groenland"
 publishedAt: "2026-12-16"
 summary: "Les requins du Groenland (Somniosus microcephalus) sont des poissons des grands fonds anciens et lents qui peuvent vivre jusqu’à 500 ans dans les eaux glacées du nord de l’Europe et du Canada."
 sourceName: "Journal of Experimental Biology"

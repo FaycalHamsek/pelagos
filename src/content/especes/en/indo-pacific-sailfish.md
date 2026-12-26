@@ -34,7 +34,7 @@ Crowned by a towering, spotted dorsal fin taller than the depth of its own body,
 
 ## A Retractable Sail and Living Color Signals
 
-During full-speed sprints—clocked in high-speed bursts between **68 and 110 km/h**—the sailfish folds its entire dorsal fin neatly into a recessed groove along its back to eliminate drag. Yet the moment a hunting group corrals a swirling baitball of sardines, individuals flare their sails wide, using them both as stabilizing keels for pinpoint bill strikes and as living walls that trap fleeing prey.
+During full-speed sprints, the sailfish folds its entire dorsal fin neatly into a recessed groove along its back to eliminate drag: classic surface estimates quote bursts up to **110 km/h**, while modern biomechanical studies (*Svendsen et al., 2016*, accounting for fin cavitation limits) place sustained hunting speeds closer to **35–55 km/h**—still extraordinarily swift underwater. Yet the moment a hunting group corrals a swirling baitball of sardines, individuals flare their sails wide, using them both as stabilizing keels for pinpoint bill strikes and as living walls that trap fleeing prey.
 
 > "Seconds before lunging, a sailfish flashes iridescent cobalt-blue bars down its flanks—signaling hunting partners to stand clear while startling the baitball."
 

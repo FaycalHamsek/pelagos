@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-16-un-requin-enigmatique-revele-pour-contribuer-a-sa-conservation-dans-une-region-d-importance-mondiale-mais-pauvre-en-donnees"
 translationKey: "2026-12-16-enigmatic-shark-revealed-to-inform-its-conservat"
-title: "Un requin énigmatique révélé pour contribuer à sa conservation dans une région d'importance mondiale mais pauvre en données"
+title: "Un requin énigmatique enfin identifié dans une zone marine encore mal documentée"
 publishedAt: "2026-12-16"
 summary: "La conservation des espèces rarement rencontrées dans les régions où les données sont peu nombreuses est entravée par le faible nombre d’observations, mais des données peu coûteuses et opportunistes peuvent apporter des informations importantes pour orienter une action efficace."
 sourceName: "Conservation Science and Practice"

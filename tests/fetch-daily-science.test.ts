@@ -9,6 +9,7 @@ import {
   buildSummaryFromAbstract,
   buildTranslatedDispatches,
   chunkTextForTranslation,
+  detectTopic,
   mapOpenAlexWorkToCandidate,
   parseLimitArg,
   pickBestGeminiModels,
@@ -636,5 +637,28 @@ describe('OpenAlex daily science scraper helpers', () => {
     expect(models[0]).toBe('gemini-flash-latest');
     expect(models).toContain('gemini-3.5-flash');
     expect(models).not.toContain('embedding-001');
+  });
+
+  it('weights title keywords above incidental abstract mentions when classifying study topics', () => {
+    expect(
+      detectTopic(
+        'Functional Characterization of the U6-1 Promoter from Elephant Shark (Callorhinchus milii)',
+        'Efficient shRNA expression for vector-mediated RNAi in fishes.'
+      ).topic
+    ).toBe('genetique');
+
+    expect(
+      detectTopic(
+        'The age of aquariums: managing elasmobranch behaviour in a mixed-species habitat',
+        'Because many species are endangered, optimizing animal welfare and behavior in managed care is essential.'
+      ).topic
+    ).toBe('comportement');
+
+    expect(
+      detectTopic(
+        'Diet and stable isotopes reveal ontogenetic trophic patterns in Mediterranean smooth-hound sharks',
+        'Dietary shifts inform conservation and ecosystem management.'
+      ).topic
+    ).toBe('ecologie');
   });
 });

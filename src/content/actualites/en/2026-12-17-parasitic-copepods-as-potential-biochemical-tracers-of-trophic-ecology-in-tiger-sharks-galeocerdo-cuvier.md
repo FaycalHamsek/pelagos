@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-17-parasitic-copepods-as-potential-biochemical-tracers-of-trophic-ecology-in-tiger-sharks-galeocerdo-cuvier"
 translationKey: "2026-12-17-parasitic-copepods-as-potential-biochemical-trac"
-title: "Parasitic copepods as potential biochemical tracers of trophic ecology in tiger sharks Galeocerdo cuvier"
+title: "Tiny Parasites as Surprising Chemical Clues to Tiger Shark Diets"
 publishedAt: "2026-12-17"
 summary: "Parasitic copepods may provide minimally invasive biochemical tracers of isotope patterns in large sharks, but their utility requires empirical evaluation."
 sourceName: "Marine Ecology Progress Series"

@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-21-challenges-in-the-application-of-faecal-dna-metabarcoding-from-cloacal-swabs-constrain-adu"
 translationKey: "2026-12-21-challenges-in-the-application-of-faecal-dna-meta"
-title: "Challenges in the application of faecal DNA metabarcoding from cloacal swabs constrain adult shark dietary analysis"
+title: "Why Reading Adult Shark Diets From Faecal DNA Remains a Scientific Challenge"
 publishedAt: "2026-12-21"
 summary: "Shark diets have been investigated by various methods such as stomach content analysis, stable isotopes, in situ observations of predation and inference from co-occurrence. Faecal DNA (fDNA) has emerged as a novel method with a promise of high-resolution data obtained less invasively than some traditional methods."
 sourceName: "Marine Biology"

@@ -2,15 +2,15 @@
 lang: "en"
 slug: "2026-12-25-the-age-of-aquariums-managing-elasmobranch-behaviour-in-a-mixed-species-habitat"
 translationKey: "2026-12-25-the-age-of-aquariums-managing-elasmobranch-behav"
-title: "The age of aquariums: managing elasmobranch behaviour in a mixed-species habitat"
+title: "Inside Multi-Species Aquariums: How Science Improves Shark and Ray Welfare"
 publishedAt: "2026-12-25"
 summary: "Managing elasmobranchs in mixed-species aquarium exhibits presents unique welfare challenges. With many species facing conservation threats, optimising behaviour in managed care is critical."
 sourceName: "Scientific Reports"
 sourceUrl: "https://doi.org/10.1038/s41598-026-84012-1"
 originalStudyTitle: "The age of aquariums: managing elasmobranch behaviour in a mixed-species habitat"
 studyYear: 2026
-topic: "conservation"
-topicLabel: "Conservation"
+topic: "comportement"
+topicLabel: "Behavior"
 speciesSlugs: []
 readingTimeMinutes: 2
 author: "PELAGOS Editorial"

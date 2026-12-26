@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-16-extraordinary-creatures-greenland-sharks"
 translationKey: "2026-12-16-extraordinary-creatures-greenland-sharks"
-title: "Extraordinary creatures: Greenland sharks"
+title: "Extraordinary Deep-Sea Survivors: What Science Reveals About Greenland Sharks"
 publishedAt: "2026-12-16"
 summary: "Greenland sharks (Somniosus microcephalus) are ancient, slow-moving deep-sea fish which can live for up to 500 years in the ice-cold waters around northern Europe and Canada. They can reach lengths exceeding 5 m while surviving on a diet of Greenland halibut and the occasional seal or land mammal."
 sourceName: "Journal of Experimental Biology"

@@ -73,6 +73,31 @@ const resolvedHeroImage = data.heroImage ?? fallbackVisual?.image;
 const resolvedHeroAlt = data.heroAlt || fallbackVisual?.alt || data.title;
 const resolvedHeroCredit = data.heroCredit || fallbackVisual?.credit;
 const academicCitation = `${data.originalStudyTitle} — ${data.sourceName} (${data.studyYear}) ${data.sourceUrl}`;
+
+const topicContextNote: Record<string, Record<Lang, string>> = {
+  genetique: {
+    fr: 'Éclaire la biologie moléculaire, la diversité génétique ou le suivi non invasif des espèces marines.',
+    en: 'Illuminates molecular biology, genetic diversity, or non-invasive marine species monitoring.',
+  },
+  conservation: {
+    fr: 'Aide à cibler les sanctuaires marins, encadrer les pêcheries et réduire la mortalité des espèces menacées.',
+    en: 'Helps guide marine sanctuaries, strengthen fisheries rules, and curb mortality in threatened species.',
+  },
+  comportement: {
+    fr: 'Révèle l’intelligence écologique, la cognition ou les réactions fines des animaux face à leur environnement.',
+    en: 'Reveals ecological intelligence, cognition, and nuanced animal responses to their environment.',
+  },
+  ecologie: {
+    fr: 'Précise le rôle des prédateurs dans l’équilibre des réseaux trophiques et leur adaptation au climat.',
+    en: 'Clarifies how ocean predators structure marine food webs and adapt to changing climates.',
+  },
+  biologie: {
+    fr: 'Décrypte l’anatomie, la physiologie et les adaptations évolutives forgées sur 450 millions d’années.',
+    en: 'Unpacks anatomy, physiology, and evolutionary adaptations shaped over 450 million years.',
+  },
+};
+const whyItMatters =
+  (topicContextNote[data.topic] ?? topicContextNote.biologie)[lang];
 ---
 
 <ArticleLayout
@@ -92,16 +117,41 @@ const academicCitation = `${data.originalStudyTitle} — ${data.sourceName} (${d
   backHref={newsBase}
   backLabel={t.backToDispatches}
 >
-  <StudyCitationBox
-    slot="meta-top"
-    lang={lang}
-    originalStudyTitle={data.originalStudyTitle}
-    sourceName={data.sourceName}
-    sourceUrl={data.sourceUrl}
-    studyYear={data.studyYear}
-    pipelineSource={data.pipelineSource}
-    linkedSpecies={linkedSpecies}
-  />
+  <div slot="meta-top" class="space-y-6">
+    <section
+      aria-label={lang === 'fr' ? 'En 10 secondes' : 'In 10 seconds'}
+      class="max-w-3xl mx-auto border border-rule bg-paper p-6 sm:p-7"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-rule-light">
+        <span class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          <span>{lang === 'fr' ? 'En 10 secondes · L’essentiel' : 'In 10 Seconds · Key Takeaway'}</span>
+        </span>
+        <span class="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-subtle">
+          {data.topicLabel} · {data.studyYear}
+        </span>
+      </div>
+      <p class="text-sm sm:text-base text-ink leading-relaxed mb-3">
+        {data.summary}
+      </p>
+      <p class="text-xs sm:text-sm text-muted leading-relaxed border-l-2 border-accent pl-3.5">
+        <strong class="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink mr-1.5">
+          {lang === 'fr' ? 'Pourquoi ça compte :' : 'Why it matters:'}
+        </strong>
+        {whyItMatters}
+      </p>
+    </section>
+
+    <StudyCitationBox
+      lang={lang}
+      originalStudyTitle={data.originalStudyTitle}
+      sourceName={data.sourceName}
+      sourceUrl={data.sourceUrl}
+      studyYear={data.studyYear}
+      pipelineSource={data.pipelineSource}
+      linkedSpecies={linkedSpecies}
+    />
+  </div>
 
   <Content />
 

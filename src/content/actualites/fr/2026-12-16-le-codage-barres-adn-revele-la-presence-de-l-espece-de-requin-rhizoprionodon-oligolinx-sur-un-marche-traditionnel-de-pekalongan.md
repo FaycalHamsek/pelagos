@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-16-le-codage-barres-adn-revele-la-presence-de-l-espece-de-requin-rhizoprionodon-oligolinx-sur-un-marche-traditionnel-de-pekalongan"
 translationKey: "2026-12-16-dna-barcoding-reveals-the-shark-species-rhizopri"
-title: "Le codage-barres ADN révèle la présence de l'espèce de requin Rhizoprionodon oligolinx sur un marché traditionnel de Pekalongan"
+title: "Code-barres ADN sur les marchés : un requin discret identifié en Indonésie"
 publishedAt: "2026-12-16"
 summary: "La diversité des espèces de requins en Indonésie reste insuffisamment documentée et est gravement affectée par la surexploitation, principalement par les prises accessoires."
 sourceName: "Archivos de Zootecnia"

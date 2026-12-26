@@ -2,15 +2,15 @@
 lang: "fr"
 slug: "2026-12-25-l-ere-des-aquariums-gestion-du-comportement-des-elasmobranches-dans-un-habitat-multi-espec"
 translationKey: "2026-12-25-the-age-of-aquariums-managing-elasmobranch-behav"
-title: "L'ère des aquariums : gestion du comportement des élasmobranches dans un habitat multi-espèces"
+title: "Vie en aquarium : comment optimiser le bien-être des requins et raies en bassin mixte"
 publishedAt: "2026-12-25"
 summary: "La gestion des élasmobranches dans les expositions d’aquariums à espèces mixtes pose des défis uniques en matière de bien-être. De nombreuses espèces étant menacées, il est essentiel d’optimiser le comportement des animaux dans le cadre de soins gérés."
 sourceName: "Scientific Reports"
 sourceUrl: "https://doi.org/10.1038/s41598-026-84012-1"
 originalStudyTitle: "The age of aquariums: managing elasmobranch behaviour in a mixed-species habitat"
 studyYear: 2026
-topic: "conservation"
-topicLabel: "Conservation"
+topic: "comportement"
+topicLabel: "Comportement"
 speciesSlugs: []
 readingTimeMinutes: 3
 author: "Rédaction PELAGOS"

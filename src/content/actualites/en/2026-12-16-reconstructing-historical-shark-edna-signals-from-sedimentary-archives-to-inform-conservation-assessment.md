@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-16-reconstructing-historical-shark-edna-signals-from-sedimentary-archives-to-inform-conservation-assessment"
 translationKey: "2026-12-16-reconstructing-historical-shark-edna-signals-fro"
-title: "Reconstructing historical shark eDNA signals from sedimentary archives to inform conservation assessment"
+title: "Ancient Shark DNA in Seabed Sediments: Reconstructing Ocean History Without Capture"
 publishedAt: "2026-12-16"
 summary: "Long-term evaluation of marine conservation are often constrained by the scarcity of ecological records predating major exploitation and management."
 sourceName: "Conservation Biology"

@@ -1,5 +1,5 @@
 ---
-import { SPECIES_VERSUS_META } from '../data/versus';
+import { BIOMECHANICS_SPEED_FOOTNOTE, SPECIES_VERSUS_META } from '../data/versus';
 import { getIucnMeta } from '../data/navigation';
 import type { IucnCode } from '../lib/article-schema';
 import { localizeRoute, type Lang } from '../lib/i18n';
@@ -253,6 +253,9 @@ const threatenedPct = Math.round((threatenedCount / Math.max(species.length, 1))
           ))}
         </div>
       ))}
+      <p class="mt-4 text-xs text-subtle leading-relaxed border-t border-rule-light pt-3">
+        * {BIOMECHANICS_SPEED_FOOTNOTE[lang]}
+      </p>
     </div>
 
     <!-- IUCN Conservation Pulse Sidebar -->

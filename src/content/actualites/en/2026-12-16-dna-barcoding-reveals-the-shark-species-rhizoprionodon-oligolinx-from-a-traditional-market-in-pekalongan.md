@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-16-dna-barcoding-reveals-the-shark-species-rhizoprionodon-oligolinx-from-a-traditional-market-in-pekalongan"
 translationKey: "2026-12-16-dna-barcoding-reveals-the-shark-species-rhizopri"
-title: "DNA Barcoding Reveals the Shark Species Rhizoprionodon oligolinx from a Traditional Market in Pekalongan"
+title: "DNA Barcoding at Traditional Markets: Identifying a Cryptic Shark in Indonesia"
 publishedAt: "2026-12-16"
 summary: "The diversity of shark species in Indonesia remains underdocumented and is severely impacted by overexploitation, mainly through bycatch. One of the most commonly encountered shark species is Rhizoprionodon oligolinx (gray snout shark), which has a broad geographic distribution across Asia and the Middle East."
 sourceName: "Archivos de Zootecnia"

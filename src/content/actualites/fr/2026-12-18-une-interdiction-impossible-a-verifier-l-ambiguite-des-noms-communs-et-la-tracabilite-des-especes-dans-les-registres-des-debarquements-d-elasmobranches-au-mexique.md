@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-18-une-interdiction-impossible-a-verifier-l-ambiguite-des-noms-communs-et-la-tracabilite-des-especes-dans-les-registres-des-debarquements-d-elasmobranches-au-mexique"
 translationKey: "2026-12-18-a-prohibition-that-cannot-be-verified-common-nam"
-title: "Une interdiction impossible à vérifier : l’ambiguïté des noms communs et la traçabilité des espèces dans les registres des débarquements d’élasmobranches au Mexique"
+title: "Pêche au Mexique : comment les noms communs brouillent la protection des requins menacés"
 publishedAt: "2026-12-18"
 summary: "Les avis de commerce non préjudiciable au titre de la CITES dépendent, selon les termes explicites de la Convention, de l’identification correcte des espèces concernées, et depuis 2023, les familles des Carcharhinidés et des Sphyrnidés sont intégralement inscrites à l’annexe II."
 sourceName: "Fishes"

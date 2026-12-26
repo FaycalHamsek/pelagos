@@ -2,15 +2,15 @@
 lang: "en"
 slug: "2026-12-26-functional-characterization-of-the-u6-1-promoter-from-elephant-shark-callorhinchus-milii"
 translationKey: "2026-12-26-functional-characterization-of-the-u6-1-promoter"
-title: "Functional Characterization of the U6-1 Promoter from Elephant Shark (Callorhinchus milii)"
+title: "Elephant Shark Genetics: A Newly Characterized U6 Promoter in an Ancient Chimaera"
 publishedAt: "2026-12-26"
 summary: "Efficient short hairpin RNA (shRNA) expression is a practical constraint on vector-mediated RNA interference in fish. Here, we identified a U6 promoter from elephant shark (Callorhinchus milii), named EU6-1."
 sourceName: "Animals"
 sourceUrl: "https://doi.org/10.3390/ani0004737773"
 originalStudyTitle: "Functional Characterization of the U6-1 Promoter from Elephant Shark (Callorhinchus milii)"
 studyYear: 2026
-topic: "conservation"
-topicLabel: "Conservation"
+topic: "genetique"
+topicLabel: "Genetics"
 speciesSlugs: []
 readingTimeMinutes: 2
 author: "PELAGOS Editorial"

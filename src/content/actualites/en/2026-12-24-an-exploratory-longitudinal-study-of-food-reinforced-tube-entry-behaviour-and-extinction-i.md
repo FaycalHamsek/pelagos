@@ -2,15 +2,15 @@
 lang: "en"
 slug: "2026-12-24-an-exploratory-longitudinal-study-of-food-reinforced-tube-entry-behaviour-and-extinction-i"
 translationKey: "2026-12-24-an-exploratory-longitudinal-study-of-food-reinfo"
-title: "An Exploratory Longitudinal Study of Food-Reinforced Tube-Entry Behaviour and Extinction in the Epaulette Shark (Hemiscyllium ocellatum)"
+title: "How Epaulette Sharks Learn—and Unlearn—Food-Rewarded Tasks Over Time"
 publishedAt: "2026-12-24"
 summary: "Learning enables sharks to adjust their behaviour to changing conditions across marine, estuarine and freshwater habitats. This exploratory study examined food-reinforced tube-entry behaviour in the epaulette shark (Hemiscyllium ocellatum) across acquisition, extinction, reacquisition and re-extinction phases."
 sourceName: "Journal of Zoological and Botanical Gardens"
 sourceUrl: "https://doi.org/10.3390/jzbg0004667212"
 originalStudyTitle: "An Exploratory Longitudinal Study of Food-Reinforced Tube-Entry Behaviour and Extinction in the Epaulette Shark (Hemiscyllium ocellatum)"
 studyYear: 2026
-topic: "conservation"
-topicLabel: "Conservation"
+topic: "comportement"
+topicLabel: "Behavior"
 speciesSlugs: []
 readingTimeMinutes: 2
 author: "PELAGOS Editorial"

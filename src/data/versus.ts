@@ -3,10 +3,16 @@ import type { Lang } from '../lib/i18n';
 export interface SpeciesVersusMetrics {
   maxSpeedKmh: number;
   speedDisplay: Record<Lang, string>;
+  speedNote?: Record<Lang, string>;
   maxDepthMeters: number;
   maxLifespanYears: number;
   superpower: Record<Lang, string>;
 }
+
+export const BIOMECHANICS_SPEED_FOOTNOTE: Record<Lang, string> = {
+  fr: 'Note scientifique : chez les poissons à rostre (voilier, espadon, makaire), les records historiques de 80 à 110 km/h proviennent d’estimations de surface ; la biomécanique moderne (Svendsen et al., 2016) situe la vitesse soutenue mesurée autour de 35 à 55 km/h en raison des limites de cavitation.',
+  en: 'Scientific note: for billfish (sailfish, swordfish, marlin), classic 80–110 km/h figures come from historical surface estimates; modern biomechanics (Svendsen et al., 2016) measures sustained hunting speeds around 35–55 km/h due to fin cavitation limits.',
+};
 
 export const SPECIES_VERSUS_META: Record<string, SpeciesVersusMetrics> = {
   'great-white': {
@@ -151,7 +157,11 @@ export const SPECIES_VERSUS_META: Record<string, SpeciesVersusMetrics> = {
   },
   swordfish: {
     maxSpeedKmh: 97,
-    speedDisplay: { fr: '97 km/h', en: '97 km/h' },
+    speedDisplay: { fr: '~50–97 km/h*', en: '~50–97 km/h*' },
+    speedNote: {
+      fr: 'Estimations historiques jusqu’à 97 km/h ; vitesse biomécanique soutenue mesurée ~35–50 km/h.',
+      en: 'Historical estimates up to 97 km/h; measured biomechanical sustained speed ~35–50 km/h.',
+    },
     maxDepthMeters: 900,
     maxLifespanYears: 20,
     superpower: {
@@ -161,12 +171,16 @@ export const SPECIES_VERSUS_META: Record<string, SpeciesVersusMetrics> = {
   },
   sailfish: {
     maxSpeedKmh: 110,
-    speedDisplay: { fr: '110 km/h (pointe)', en: '110 km/h (burst)' },
+    speedDisplay: { fr: '~55–110 km/h*', en: '~55–110 km/h*' },
+    speedNote: {
+      fr: 'Estimations historiques jusqu’à 110 km/h ; mesures biomécaniques récentes ~35–55 km/h (limite de cavitation, Svendsen et al. 2016).',
+      en: 'Historical estimates up to 110 km/h; recent biomechanical measurements ~35–55 km/h (cavitation limit, Svendsen et al. 2016).',
+    },
     maxDepthMeters: 200,
     maxLifespanYears: 15,
     superpower: {
-      fr: 'Poisson le plus rapide de la planète, capable d’allumer des flashs bleu électrique en chasse.',
-      en: 'Fastest fish in the ocean, flashing electric-blue stripes during group hunts.',
+      fr: 'Sprinter pélagique hors norme, capable d’allumer des flashs bleu électrique en chasse coordonnée.',
+      en: 'Extraordinary pelagic sprinter flashing electric-blue stripes during coordinated group hunts.',
     },
   },
   'bluefin-tuna': {
@@ -221,7 +235,11 @@ export const SPECIES_VERSUS_META: Record<string, SpeciesVersusMetrics> = {
   },
   'blue-marlin': {
     maxSpeedKmh: 82,
-    speedDisplay: { fr: '82 km/h (pointe)', en: '82 km/h (burst)' },
+    speedDisplay: { fr: '~50–82 km/h*', en: '~50–82 km/h*' },
+    speedNote: {
+      fr: 'Estimations historiques jusqu’à 82 km/h ; vitesses mesurées par balises et biomécanique autour de 35–50 km/h.',
+      en: 'Historical estimates up to 82 km/h; tag and biomechanical measurements around 35–50 km/h.',
+    },
     maxDepthMeters: 800,
     maxLifespanYears: 27,
     superpower: {

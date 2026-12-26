@@ -2,15 +2,15 @@
 lang: "en"
 slug: "2026-12-16-dermal-denticle-and-mucosal-features-modulate-viral-and-microbial-abundance-profiles-on-elasmobranch-epidermis"
 translationKey: "2026-12-16-dermal-denticle-and-mucosal-features-modulate-vi"
-title: "Dermal denticle and mucosal features modulate viral and microbial abundance profiles on elasmobranch epidermis"
+title: "Shark Skin Ecology: How Dermal Denticles and Mucus Shape Their Microbiome"
 publishedAt: "2026-12-16"
 summary: "The tripartite relationship between animals, microbes, and viruses is key to marine animal health and immunity. The epidermal ecotone is a nexus of holobiont interactions, comprised of interfacing micro-layers of animal tissue, epidermal surfaces, and surrounding water."
 sourceName: "npj Viruses"
 sourceUrl: "https://doi.org/10.1038/s44298-026-00259-5"
 originalStudyTitle: "Dermal denticle and mucosal features modulate viral and microbial abundance profiles on elasmobranch epidermis"
 studyYear: 2026
-topic: "genetique"
-topicLabel: "Genetics"
+topic: "biologie"
+topicLabel: "Biology"
 speciesSlugs: []
 readingTimeMinutes: 2
 author: "PELAGOS Editorial"

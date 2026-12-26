@@ -2,15 +2,15 @@
 lang: "en"
 slug: "2026-12-19-diet-and-stable-isotopes-reveal-ontogenetic-trophic-patterns-in-two-species-of-mediterrane"
 translationKey: "2026-12-19-diet-and-stable-isotopes-reveal-ontogenetic-trop"
-title: "Diet and stable isotopes reveal ontogenetic trophic patterns in two species of Mediterranean smooth-hound sharks"
+title: "Mediterranean Smooth-Hound Sharks: How Their Diet Shifts From Juvenile to Adult"
 publishedAt: "2026-12-19"
 summary: "Demersal sharks influence coastal food webs, but information on the trophic ecology of closely related Mediterranean smoothhound sharks remains limited."
 sourceName: "Mediterranean Marine Science"
 sourceUrl: "https://doi.org/10.12681/mms.46107"
 originalStudyTitle: "Diet and stable isotopes reveal ontogenetic trophic patterns in two species of Mediterranean smooth-hound sharks"
 studyYear: 2026
-topic: "genetique"
-topicLabel: "Genetics"
+topic: "ecologie"
+topicLabel: "Ecology"
 speciesSlugs: []
 readingTimeMinutes: 3
 author: "PELAGOS Editorial"

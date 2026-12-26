@@ -12,6 +12,7 @@ import {
   resolveDispatchMediaKey,
   sortDispatchesDeterministically,
 } from '../src/lib/dispatch-media';
+import { buildSpeciesScientificReferences } from '../src/lib/species-references';
 import type { ActualiteTopic } from '../src/lib/article-schema';
 
 describe('SEO helpers', () => {
@@ -182,5 +183,20 @@ describe('dispatch cover visual resolver', () => {
         expect(enMap.get(enMatch.id)).toBe(frMap.get(frItem.id));
       }
     }
+  });
+});
+
+describe('species primary scientific references builder', () => {
+  it('generates valid IUCN Red List, FishBase, and WoRMS URLs from binomial names', () => {
+    const refs = buildSpeciesScientificReferences('Carcharhinus longimanus');
+    expect(refs).toHaveLength(3);
+    expect(refs.map((r) => r.id)).toEqual(['iucn', 'fishbase', 'worms']);
+    expect(refs[0].url).toBe(
+      'https://www.iucnredlist.org/search?query=Carcharhinus%20longimanus&searchType=species'
+    );
+    expect(refs[1].url).toBe('https://www.fishbase.se/summary/Carcharhinus-longimanus.html');
+    expect(refs[2].url).toBe(
+      'https://www.marinespecies.org/aphia.php?p=taxlist&tName=Carcharhinus%20longimanus'
+    );
   });
 });

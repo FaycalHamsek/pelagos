@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-17-les-copepodes-parasites-comme-traceurs-biochimiques-potentiels-de-l-ecologie-trophique-des-requins-tigres-galeocerdo-cuvier"
 translationKey: "2026-12-17-parasitic-copepods-as-potential-biochemical-trac"
-title: "Les copépodes parasites comme traceurs biochimiques potentiels de l’écologie trophique des requins-tigres Galeocerdo cuvier"
+title: "Des parasites minuscules comme traceurs secrets du régime alimentaire du requin-tigre"
 publishedAt: "2026-12-17"
 summary: "Les copépodes parasites peuvent constituer des traceurs biochimiques peu invasifs des profils isotopiques chez les grands requins, mais leur utilité doit être évaluée de manière empirique."
 sourceName: "Marine Ecology Progress Series"

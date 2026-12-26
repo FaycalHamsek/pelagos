@@ -207,7 +207,12 @@ const TOPIC_RULES: Array<{
       'genomic',
       'dna',
       'edna',
+      'rna',
+      'shrna',
+      'rnai',
+      'promoter',
       'barcoding',
+      'metabarcoding',
       'genetic',
       'phylogen',
       'transcriptom',
@@ -229,14 +234,32 @@ const TOPIC_RULES: Array<{
       'finning',
       'mpa',
       'protected area',
-      'shark removal',
+      'prohibition',
+      'landing records',
+      'traceability',
+      'risk areas',
     ],
   },
   {
     topic: 'comportement',
     fr: 'Comportement',
     en: 'Behavior',
-    keywords: ['behavior', 'behaviour', 'foraging', 'hunting', 'social', 'diving', 'predation', 'feeding'],
+    keywords: [
+      'behavior',
+      'behaviour',
+      'behavioural',
+      'behavioral',
+      'foraging',
+      'hunting',
+      'social',
+      'diving',
+      'predation',
+      'feeding',
+      'aquarium',
+      'learning',
+      'conditioning',
+      'welfare',
+    ],
   },
   {
     topic: 'ecologie',
@@ -248,19 +271,35 @@ const TOPIC_RULES: Array<{
       'migration',
       'habitat',
       'trophic',
+      'diet',
+      'dietary',
       'ecosystem',
       'telemetry',
       'climate',
+      'heatwave',
       'reef',
       'spatial partitioning',
+      'shark removal',
       'isotope',
+      'copepod',
     ],
   },
   {
     topic: 'biologie',
     fr: 'Biologie',
     en: 'Biology',
-    keywords: ['anatomy', 'physiology', 'metabolism', 'denticle', 'sensory', 'reproduction', 'epidermis', 'vertebral'],
+    keywords: [
+      'anatomy',
+      'physiology',
+      'metabolism',
+      'denticle',
+      'sensory',
+      'reproduction',
+      'epidermis',
+      'mucosal',
+      'microbial',
+      'vertebral',
+    ],
   },
 ];
 
@@ -692,14 +731,31 @@ export async function translateCandidateToFrench(
   };
 }
 
-function detectTopic(text: string): { topic: ActualiteTopic; fr: string; en: string } {
-  const norm = normalizeSearchText(text);
+export function detectTopic(
+  title: string,
+  abstractText = ''
+): { topic: ActualiteTopic; fr: string; en: string } {
+  const normTitle = normalizeSearchText(title);
+  const normAbstract = normalizeSearchText(abstractText);
+
+  let bestRule = TOPIC_RULES[TOPIC_RULES.length - 1];
+  let bestScore = 0;
+
   for (const rule of TOPIC_RULES) {
-    if (rule.keywords.some((kw) => norm.includes(kw))) {
-      return { topic: rule.topic, fr: rule.fr, en: rule.en };
+    let score = 0;
+    for (const kw of rule.keywords) {
+      if (normTitle.includes(kw)) score += 3;
+      if (normAbstract.includes(kw)) score += 1;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestRule = rule;
     }
   }
-  return { topic: 'biologie', fr: 'Biologie', en: 'Biology' };
+
+  return bestScore > 0
+    ? { topic: bestRule.topic, fr: bestRule.fr, en: bestRule.en }
+    : { topic: 'biologie', fr: 'Biologie', en: 'Biology' };
 }
 
 function detectSpecies(text: string): { fr: string[]; en: string[] } {
@@ -762,7 +818,7 @@ export function mapOpenAlexWorkToCandidate(work: OpenAlexWork): ScienceCandidate
   }
 
   const combinedText = `${title} ${abstractText}`;
-  const topic = detectTopic(combinedText);
+  const topic = detectTopic(title, abstractText);
   const species = detectSpecies(combinedText);
   const sourceName =
     sanitizePlainText(work.primary_location?.source?.display_name || '') ||

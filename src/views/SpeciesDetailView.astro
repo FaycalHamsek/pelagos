@@ -184,6 +184,12 @@ const telemetryBars = versusMetrics
           </span>
           {versusMetrics.superpower[lang]}
         </p>
+
+        {versusMetrics.speedNote && (
+          <p class="text-xs text-subtle leading-relaxed pt-2 border-t border-rule-light">
+            * {versusMetrics.speedNote[lang]}
+          </p>
+        )}
       </section>
     )}
 

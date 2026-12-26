@@ -239,6 +239,79 @@ const previewSpecies = [
       </section>
     )}
 
+    <!-- INTERACTIVE EXPERIENCES QUICK-ACCESS STRIP -->
+    <section
+      aria-label={lang === 'fr' ? 'Outils interactifs PELAGOS' : 'PELAGOS Interactive Tools'}
+      class="border-y border-rule py-7"
+    >
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <span class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-accent font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          <span>{lang === 'fr' ? 'Explorer en mode interactif' : 'Interactive Experiences'}</span>
+        </span>
+        <span class="hidden sm:inline font-mono text-[0.66rem] uppercase tracking-[0.14em] text-subtle">
+          {lang === 'fr'
+            ? `${sortedSpecies.length} espèces · 6 sanctuaires · 12 questions`
+            : `${sortedSpecies.length} species · 6 sanctuaries · 12 quiz questions`}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        {[
+          {
+            href: withBase(`${speciesBase}#duel`),
+            tag: '01',
+            title: lang === 'fr' ? 'Duel 1v1' : '1v1 Duel',
+            desc: lang === 'fr' ? 'Comparez 24 géants marins' : 'Compare 24 ocean giants',
+          },
+          {
+            href: withBase(`${speciesBase}#comparateur`),
+            tag: '02',
+            title: lang === 'fr' ? 'Comparateur' : 'Size Scale',
+            desc: lang === 'fr' ? 'À l’échelle d’un plongeur' : 'Scaled to a 1.8m diver',
+          },
+          {
+            href: withBase(`${localizeRoute('myths', lang)}#quiz`),
+            tag: '03',
+            title: lang === 'fr' ? 'Quiz Science' : 'Science Quiz',
+            desc: lang === 'fr' ? '12 questions Vrai / Faux' : '12 sourced True / False',
+          },
+          {
+            href: withBase(`${localizeRoute('atlas', lang)}#records`),
+            tag: '04',
+            title: lang === 'fr' ? 'Records & UICN' : 'Records & IUCN',
+            desc: lang === 'fr' ? 'Vitesse, abysses & longévité' : 'Speed, depth & lifespan',
+          },
+          {
+            href: withBase(localizeRoute('glossary', lang)),
+            tag: '05',
+            title: lang === 'fr' ? 'Glossaire' : 'Glossary',
+            desc: lang === 'fr' ? '26 termes décryptés' : '26 marine science terms',
+          },
+        ].map((item) => (
+          <a
+            href={item.href}
+            class="group border border-rule-light hover:border-accent bg-surface hover:bg-paper p-4 transition-colors flex flex-col justify-between"
+          >
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-[0.65rem] tracking-[0.16em] text-accent font-medium">
+                {item.tag}
+              </span>
+              <span class="font-mono text-xs text-subtle group-hover:text-accent transition-colors" aria-hidden="true">
+                →
+              </span>
+            </div>
+            <div>
+              <h2 class="font-serif text-xl font-normal text-ink group-hover:underline leading-tight">
+                {item.title}
+              </h2>
+              <p class="text-xs text-muted mt-1">{item.desc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
     <!-- EDITOR'S CHOICES (FULLY LINKED) -->
     <section>
       <div class="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4 mb-10">
@@ -292,7 +365,7 @@ const previewSpecies = [
                 />
               </div>
               <span class="block font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent mb-2">
-                {lang === 'fr' ? 'Grands Pélagiques • 110 km/h' : 'Great Pelagics • 110 km/h'}
+                {lang === 'fr' ? 'Grands Pélagiques • Vitesse & Tactique' : 'Great Pelagics • Speed & Tactics'}
               </span>
               <h3 class="font-serif text-2xl font-normal text-ink leading-snug mb-2.5 group-hover:underline">
                 {lang === 'fr'

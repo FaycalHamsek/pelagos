@@ -2,15 +2,15 @@
 lang: "fr"
 slug: "2026-12-19-le-regime-alimentaire-et-les-isotopes-stables-revelent-des-schemas-trophiques-ontogenetiqu"
 translationKey: "2026-12-19-diet-and-stable-isotopes-reveal-ontogenetic-trop"
-title: "Le régime alimentaire et les isotopes stables révèlent des schémas trophiques ontogénétiques chez deux espèces de requins-hâs méditerranéens"
+title: "Émissoles de Méditerranée : comment leur régime alimentaire évolue en grandissant"
 publishedAt: "2026-12-19"
 summary: "Les requins démersaux influencent les réseaux trophiques côtiers, mais les informations sur l’écologie trophique des requins-hâs méditerranéens étroitement apparentés restent limitées."
 sourceName: "Mediterranean Marine Science"
 sourceUrl: "https://doi.org/10.12681/mms.46107"
 originalStudyTitle: "Diet and stable isotopes reveal ontogenetic trophic patterns in two species of Mediterranean smooth-hound sharks"
 studyYear: 2026
-topic: "genetique"
-topicLabel: "Génétique"
+topic: "ecologie"
+topicLabel: "Écologie"
 speciesSlugs: []
 readingTimeMinutes: 3
 author: "Rédaction PELAGOS"

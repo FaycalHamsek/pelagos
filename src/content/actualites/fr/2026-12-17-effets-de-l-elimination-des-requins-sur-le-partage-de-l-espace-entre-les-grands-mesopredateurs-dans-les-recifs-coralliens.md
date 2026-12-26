@@ -2,15 +2,15 @@
 lang: "fr"
 slug: "2026-12-17-effets-de-l-elimination-des-requins-sur-le-partage-de-l-espace-entre-les-grands-mesopredateurs-dans-les-recifs-coralliens"
 translationKey: "2026-12-17-effects-of-shark-removal-on-spatial-partitioning"
-title: "Effets de l’élimination des requins sur le partage de l’espace entre les grands mésoprédateurs dans les récifs coralliens"
+title: "Quand les requins disparaissent d’un récif, comment les autres prédateurs se partagent le territoire"
 publishedAt: "2026-12-17"
 summary: "Les récifs coralliens abritent des densités élevées de grands mésoprédateurs occupant les niveaux trophiques supérieurs. Il est essentiel de comprendre comment ces espèces se partagent l’espace pour révéler les dynamiques écologiques sous-jacentes et éclairer les stratégies de conservation."
 sourceName: "Marine Biology"
 sourceUrl: "https://doi.org/10.1007/s00227-026-04997-1"
 originalStudyTitle: "Effects of shark removal on spatial partitioning among large mesopredators on coral reefs"
 studyYear: 2026
-topic: "conservation"
-topicLabel: "Conservation"
+topic: "ecologie"
+topicLabel: "Écologie"
 speciesSlugs: []
 readingTimeMinutes: 4
 author: "Rédaction PELAGOS"

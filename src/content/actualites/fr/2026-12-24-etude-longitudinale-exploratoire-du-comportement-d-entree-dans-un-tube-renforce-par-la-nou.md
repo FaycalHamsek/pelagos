@@ -2,15 +2,15 @@
 lang: "fr"
 slug: "2026-12-24-etude-longitudinale-exploratoire-du-comportement-d-entree-dans-un-tube-renforce-par-la-nou"
 translationKey: "2026-12-24-an-exploratory-longitudinal-study-of-food-reinfo"
-title: "Étude longitudinale exploratoire du comportement d’entrée dans un tube renforcé par la nourriture et de son extinction chez le requin-chabot ocellé (Hemiscyllium ocellatum)"
+title: "Apprentissage chez le requin-chabot : comment un petit squale mémorise une tâche alimentaire"
 publishedAt: "2026-12-24"
 summary: "L’apprentissage permet aux requins d’adapter leur comportement aux conditions changeantes dans les habitats marins, estuariens et d’eau douce."
 sourceName: "Journal of Zoological and Botanical Gardens"
 sourceUrl: "https://doi.org/10.3390/jzbg0004667212"
 originalStudyTitle: "An Exploratory Longitudinal Study of Food-Reinforced Tube-Entry Behaviour and Extinction in the Epaulette Shark (Hemiscyllium ocellatum)"
 studyYear: 2026
-topic: "conservation"
-topicLabel: "Conservation"
+topic: "comportement"
+topicLabel: "Comportement"
 speciesSlugs: []
 readingTimeMinutes: 3
 author: "Rédaction PELAGOS"

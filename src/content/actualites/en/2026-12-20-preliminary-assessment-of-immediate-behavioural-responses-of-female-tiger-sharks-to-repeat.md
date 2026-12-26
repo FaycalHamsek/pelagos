@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-20-preliminary-assessment-of-immediate-behavioural-responses-of-female-tiger-sharks-to-repeat"
 translationKey: "2026-12-20-preliminary-assessment-of-immediate-behavioural-"
-title: "Preliminary assessment of immediate behavioural responses of female tiger sharks to repeated close-range contact with a biopsy device at a tourism-related feeding site"
+title: "How Female Tiger Sharks React to Close-Range Biopsy Sampling at Dive Sites"
 publishedAt: "2026-12-20"
 summary: "Despite the widespread use of biopsy sampling in elasmobranch research, the immediate behavioural responses of sharks to underwater biopsy procedures remain poorly understood."
 sourceName: "Discover Conservation"

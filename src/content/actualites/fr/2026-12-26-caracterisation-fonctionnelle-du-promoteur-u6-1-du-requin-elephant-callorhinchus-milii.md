@@ -2,15 +2,15 @@
 lang: "fr"
 slug: "2026-12-26-caracterisation-fonctionnelle-du-promoteur-u6-1-du-requin-elephant-callorhinchus-milii"
 translationKey: "2026-12-26-functional-characterization-of-the-u6-1-promoter"
-title: "Caractérisation fonctionnelle du promoteur U6-1 du requin-éléphant (Callorhinchus milii)"
+title: "Requin-éléphant : un interrupteur génétique découvert chez une chimère primitive"
 publishedAt: "2026-12-26"
 summary: "L’expression efficace de l’ARN en épingle à cheveux court (shARN) constitue une contrainte pratique pour l’interférence ARN médiée par un vecteur chez les poissons. Ici, nous avons identifié un promoteur U6 provenant du requin-éléphant (Callorhinchus milii), appelé EU6-1."
 sourceName: "Animals"
 sourceUrl: "https://doi.org/10.3390/ani0004737773"
 originalStudyTitle: "Functional Characterization of the U6-1 Promoter from Elephant Shark (Callorhinchus milii)"
 studyYear: 2026
-topic: "conservation"
-topicLabel: "Conservation"
+topic: "genetique"
+topicLabel: "Génétique"
 speciesSlugs: []
 readingTimeMinutes: 3
 author: "Rédaction PELAGOS"

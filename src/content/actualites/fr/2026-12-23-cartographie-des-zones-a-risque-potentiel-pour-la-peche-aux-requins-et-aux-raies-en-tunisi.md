@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-23-cartographie-des-zones-a-risque-potentiel-pour-la-peche-aux-requins-et-aux-raies-en-tunisi"
 translationKey: "2026-12-23-mapping-sharks-and-rays-potential-fisheries-risk"
-title: "Cartographie des zones à risque potentiel pour la pêche aux requins et aux raies en Tunisie"
+title: "Tunisie : cartographier les zones à risque pour mieux protéger requins et raies"
 publishedAt: "2026-12-23"
 summary: "L’absence de suivi efficace des élasmobranches dans les pêcheries faiblement documentées reste un défi majeur pour la gestion durable et la conservation de ces espèces vulnérables."
 sourceName: "Fisheries Research"

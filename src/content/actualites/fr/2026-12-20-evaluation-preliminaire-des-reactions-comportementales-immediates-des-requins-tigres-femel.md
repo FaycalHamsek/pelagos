@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-20-evaluation-preliminaire-des-reactions-comportementales-immediates-des-requins-tigres-femel"
 translationKey: "2026-12-20-preliminary-assessment-of-immediate-behavioural-"
-title: "Évaluation préliminaire des réactions comportementales immédiates des requins-tigres femelles à des contacts répétés à courte distance avec un dispositif de biopsie sur un site d'alimentation lié au tourisme"
+title: "Comment les requins-tigres réagissent aux prélèvements scientifiques en site d’observation"
 publishedAt: "2026-12-20"
 summary: "Malgré l’utilisation répandue du prélèvement de biopsies dans la recherche sur les élasmobranches, les réactions comportementales immédiates des requins aux procédures de biopsie sous-marine restent mal comprises."
 sourceName: "Discover Conservation"

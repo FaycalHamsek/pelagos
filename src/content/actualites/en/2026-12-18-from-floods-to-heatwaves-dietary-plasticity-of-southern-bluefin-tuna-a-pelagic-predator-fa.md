@@ -2,15 +2,15 @@
 lang: "en"
 slug: "2026-12-18-from-floods-to-heatwaves-dietary-plasticity-of-southern-bluefin-tuna-a-pelagic-predator-fa"
 translationKey: "2026-12-18-from-floods-to-heatwaves-dietary-plasticity-of-s"
-title: "From floods to heatwaves: dietary plasticity of southern bluefin tuna, a pelagic predator facing environmental variability"
+title: "From Floods to Heatwaves: How Southern Bluefin Tuna Adapt Their Diet to Ocean Extremes"
 publishedAt: "2026-12-18"
 summary: "The capacity of a predator to adapt to environmental change underpins success in modern oceans, particularly within the highly dynamic marine realm facing both natural and human-driven variability."
 sourceName: "Marine Ecology Progress Series"
 sourceUrl: "https://doi.org/10.3354/meps15313"
 originalStudyTitle: "From floods to heatwaves: dietary plasticity of southern bluefin tuna, a pelagic predator facing environmental variability"
 studyYear: 2026
-topic: "genetique"
-topicLabel: "Genetics"
+topic: "ecologie"
+topicLabel: "Ecology"
 speciesSlugs: ["atlantic-bluefin-tuna"]
 readingTimeMinutes: 3
 author: "PELAGOS Editorial"

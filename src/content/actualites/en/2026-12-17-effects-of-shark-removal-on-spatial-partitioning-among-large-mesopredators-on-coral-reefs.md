@@ -2,15 +2,15 @@
 lang: "en"
 slug: "2026-12-17-effects-of-shark-removal-on-spatial-partitioning-among-large-mesopredators-on-coral-reefs"
 translationKey: "2026-12-17-effects-of-shark-removal-on-spatial-partitioning"
-title: "Effects of shark removal on spatial partitioning among large mesopredators on coral reefs"
+title: "What Happens on Coral Reefs When Sharks Disappear? Shifting Territories Among Predators"
 publishedAt: "2026-12-17"
 summary: "Coral reefs host high densities of large mesopredators occupying upper trophic levels. Understanding how these species partition space is essential for revealing underlying ecological dynamics and informing conservation strategies."
 sourceName: "Marine Biology"
 sourceUrl: "https://doi.org/10.1007/s00227-026-04997-1"
 originalStudyTitle: "Effects of shark removal on spatial partitioning among large mesopredators on coral reefs"
 studyYear: 2026
-topic: "conservation"
-topicLabel: "Conservation"
+topic: "ecologie"
+topicLabel: "Ecology"
 speciesSlugs: []
 readingTimeMinutes: 3
 author: "PELAGOS Editorial"

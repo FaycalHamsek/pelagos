@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-16-enigmatic-shark-revealed-to-inform-its-conservation-in-a-globally-important-but-data-poor-region"
 translationKey: "2026-12-16-enigmatic-shark-revealed-to-inform-its-conservat"
-title: "Enigmatic shark revealed to inform its conservation in a globally important but data‐poor region"
+title: "An Enigmatic Shark Uncovered to Guide Conservation in a Data-Poor Ocean Region"
 publishedAt: "2026-12-16"
 summary: "Conservation of rarely encountered species in data‐poor regions is hindered by sparse records, but inexpensive and opportunistic data can reveal important insights to guide effective action."
 sourceName: "Conservation Science and Practice"

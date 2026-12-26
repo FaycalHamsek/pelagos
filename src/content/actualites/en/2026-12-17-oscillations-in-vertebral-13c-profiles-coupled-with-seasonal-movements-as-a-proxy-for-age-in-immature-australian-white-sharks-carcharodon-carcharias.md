@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-17-oscillations-in-vertebral-13c-profiles-coupled-with-seasonal-movements-as-a-proxy-for-age-in-immature-australian-white-sharks-carcharodon-carcharias"
 translationKey: "2026-12-17-oscillations-in-vertebral-13c-profiles-coupled-w"
-title: "Oscillations in vertebral δ13C profiles coupled with seasonal movements as a proxy for age in immature Australian white sharks (Carcharodon carcharias)"
+title: "White Shark Vertebrae: Chemical Signatures That Trace Age and Seasonal Migrations"
 publishedAt: "2026-12-17"
 summary: "Knowledge of life history traits is fundamental for population modelling and designing management practices, particularly for threatened predators that play vital roles in global food webs."
 sourceName: "Marine Biology"

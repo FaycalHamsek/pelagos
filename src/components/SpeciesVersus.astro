@@ -1,5 +1,5 @@
 ---
-import { FEATURED_DUELS, SPECIES_VERSUS_META } from '../data/versus';
+import { BIOMECHANICS_SPEED_FOOTNOTE, FEATURED_DUELS, SPECIES_VERSUS_META } from '../data/versus';
 import { localizeRoute, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 
@@ -265,6 +265,10 @@ const copy =
       </div>
     ))}
   </div>
+
+  <p class="mt-6 pt-4 border-t border-rule-light text-xs text-subtle leading-relaxed">
+    * {BIOMECHANICS_SPEED_FOOTNOTE[lang]}
+  </p>
 </section>
 
 <script>

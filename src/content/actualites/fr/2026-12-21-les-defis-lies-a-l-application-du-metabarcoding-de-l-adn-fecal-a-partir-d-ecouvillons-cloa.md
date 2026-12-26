@@ -2,7 +2,7 @@
 lang: "fr"
 slug: "2026-12-21-les-defis-lies-a-l-application-du-metabarcoding-de-l-adn-fecal-a-partir-d-ecouvillons-cloa"
 translationKey: "2026-12-21-challenges-in-the-application-of-faecal-dna-meta"
-title: "Les défis liés à l'application du métabarcoding de l'ADN fécal à partir d'écouvillons cloacaux limitent l'analyse alimentaire des requins adultes"
+title: "ADN fécal chez les requins : pourquoi lire leur régime alimentaire reste un défi technique"
 publishedAt: "2026-12-21"
 summary: "Les régimes alimentaires des requins ont été étudiés par diverses méthodes telles que l'analyse du contenu de l'estomac, les isotopes stables, les observations in situ de la prédation et la déduction de la cooccurrence."
 sourceName: "Marine Biology"

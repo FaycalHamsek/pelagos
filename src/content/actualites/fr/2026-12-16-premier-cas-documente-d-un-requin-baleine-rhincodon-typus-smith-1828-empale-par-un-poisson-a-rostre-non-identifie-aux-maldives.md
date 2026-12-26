@@ -2,15 +2,15 @@
 lang: "fr"
 slug: "2026-12-16-premier-cas-documente-d-un-requin-baleine-rhincodon-typus-smith-1828-empale-par-un-poisson-a-rostre-non-identifie-aux-maldives"
 translationKey: "2026-12-16-first-documented-case-of-a-whale-shark-rhincodon"
-title: "Premier cas documenté d'un requin-baleine Rhincodon typus Smith, 1828 empalé par un poisson à rostre non identifié aux Maldives"
+title: "Maldives : premier cas documenté d’un requin-baleine empalé par un poisson à rostre"
 publishedAt: "2026-12-16"
 summary: "Les requins-baleines subissent un large éventail de blessures résultant à la fois des activités humaines et des interactions naturelles, la contribution relative de ces sources variant selon les sites et les types de blessures."
 sourceName: "Cahiers de biologie marine"
 sourceUrl: "https://doi.org/10.21411/cbm.a.a1ec3ae5"
 originalStudyTitle: "First documented case of a whale shark Rhincodon typus Smith, 1828 impaled by an unidentified billfish in the Maldives"
 studyYear: 2026
-topic: "conservation"
-topicLabel: "Conservation"
+topic: "comportement"
+topicLabel: "Comportement"
 speciesSlugs: ["requin-baleine"]
 readingTimeMinutes: 3
 author: "Rédaction PELAGOS"
