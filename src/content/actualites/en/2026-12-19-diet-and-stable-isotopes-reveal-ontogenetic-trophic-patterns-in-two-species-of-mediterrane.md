@@ -33,11 +33,11 @@ Furthermore, δ¹⁵N values increased with body size in both species. Isotopic 
 
 - **Research team**: Manfredi Madia, Andrea Li Vorsi, Massimiliano Bottaro, Carlo Pipitone
 - **Institutions**: University of Cagliari · Stazione Zoologica Anton Dohrn · Institute for the Study of Anthropic Impact and Sustainability in the Marine Environment
-- **Journal & publication**: *Mediterranean Marine Science* (2026-12-10) — Open Access
+- **Journal & publication**: *Mediterranean Marine Science* (2026-12-10), Open Access
 - **Key concepts**: Mustelus mustelus, Mustelus punctulatus, ontogenetic diet shift, feeding ecology, trophic position, isotopic niche
 
 ## Why It Matters for Shark Science
 
-Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science—enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
+Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science, enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
 
 Full methodology, statistical tables, and primary datasets can be consulted directly in the peer-reviewed study linked at the top of this dispatch.

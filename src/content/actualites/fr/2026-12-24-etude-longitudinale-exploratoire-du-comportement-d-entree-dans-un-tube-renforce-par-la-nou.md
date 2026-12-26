@@ -33,7 +33,7 @@ Les séances de l’après-midi présentaient un risque d’entrée instantanée
 
 - **Équipe de recherche** : Calliste Toulouse, Camilla Croci, Giulia Torri, Francesca Romana Reinero
 - **Institutions** : Université des Antilles et de la Guyane · Université des Antilles · University of Genoa
-- **Revue et parution** : *Journal of Zoological and Botanical Gardens* (2026-12-23) — accès libre (Open Access)
+- **Revue et parution** : *Journal of Zoological and Botanical Gardens* (2026-12-23), accès libre (Open Access)
 - **Notions clés** : requin-chabot ocellé, Hemiscyllium ocellatum, renforcement alimentaire, extinction, réacquisition, conditionnement opérant
 
 ## Enjeux pour les requins

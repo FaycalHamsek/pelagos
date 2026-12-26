@@ -31,7 +31,7 @@ Acoustically tracked individuals occupied three isotopically demarcated regions 
 
 - **Research team**: Teah Grace Burke, C. Huveneers, P. A. Butcher, L. Meyer
 - **Institutions**: Deakin University · Flinders University · University of Windsor
-- **Journal & publication**: *Marine Biology* (2026-12-10) — Open Access
+- **Journal & publication**: *Marine Biology* (2026-12-10), Open Access
 - **Key concepts**: Carcharodon carcharias, age estimation, stable carbon isotopes, seasonal movement, acoustic telemetry, eastern Australian coast
 
 ## Why It Matters for Shark Science

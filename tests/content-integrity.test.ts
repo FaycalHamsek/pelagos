@@ -120,6 +120,7 @@ describe('bilingual content collections integrity', () => {
       expect(raw, `Legacy brand found in ${file}`).not.toMatch(/squalus95/i);
       expect(raw, `Typo "c're" found in ${file}`).not.toContain("c're ");
       expect(raw, `Typo " cest " found in ${file}`).not.toContain(' cest ');
+      expect(raw, `Em-dash (—) found in ${file}`).not.toContain('\u2014');
 
       for (const imgField of ['heroImage', 'cardImage', 'inlineImage']) {
         const relPath = extractFrontmatterField(raw, imgField);

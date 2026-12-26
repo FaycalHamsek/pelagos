@@ -21,12 +21,12 @@ readingTimeMinutes: 6
 excerpt: "Torpille bleu métallique capable de pointes à plus de 70 km/h, le requin mako incarne l'aérodynamisme ultime du grand large."
 heroImage: "../../../assets/images/requin-mako-hero.jpg"
 heroAlt: "Requin mako nageant dans le bleu profond"
-heroCredit: "Wikimedia Commons — Isurus oxyrinchus"
+heroCredit: "Wikimedia Commons · Isurus oxyrinchus"
 cardImage: "../../../assets/images/requin-mako-hero.jpg"
 cardAlt: "Requin Mako"
 inlineImage: "../../../assets/images/biologie-hero.jpg"
 inlineAlt: "Nage pélagique haute vitesse"
-inlineCaption: "Hydrodynamisme des grands requins du large — Photo : Diego Delso / Wikimedia Commons"
+inlineCaption: "Hydrodynamisme des grands requins du large (Photo : Diego Delso / Wikimedia Commons)"
 silhouetteKey: "mako"
 orderIndex: 7
 featured: false

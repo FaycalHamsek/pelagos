@@ -33,7 +33,7 @@ Ces résultats suggèrent que le métabarcodage de l'ADNf par écouvillon cloaca
 
 - **Équipe de recherche** : Nico Fassbender, Jessica Jane Meeuwig, Judith Bakker, Maurits P. M. van Zinnicq Bergmann
 - **Institutions** : The University of Western Australia · Save Our Seas Foundation · Oceans Institute
-- **Revue et parution** : *Marine Biology* (2026-12-08) — accès libre (Open Access)
+- **Revue et parution** : *Marine Biology* (2026-12-08), accès libre (Open Access)
 - **Notions clés** : métabarcodage de l'ADN fécal, écouvillonnages cloacaux, régime de requin, requin gris de récif, Carcharhinus amblyrhynchos, requin à pointe noire
 
 ## Enjeux pour les requins

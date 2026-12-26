@@ -34,7 +34,7 @@ Sometimes called the "wolf of the open sea" for its habit of segregating into tr
 
 ## A Transoceanic Glider
 
-With a razor-slender fuselage and unusually long, scythe-shaped pectoral fins, the blue shark is built like an underwater sailplane. Rather than burning calories with constant powerful tail strokes, it harnesses major oceanic gyres—including the Gulf Stream—to complete clockwise migratory loops exceeding **9,000 kilometers** between Europe, the Azores, and North America.
+With a razor-slender fuselage and unusually long, scythe-shaped pectoral fins, the blue shark is built like an underwater sailplane. Rather than burning calories with constant powerful tail strokes, it harnesses major oceanic gyres, including the Gulf Stream, to complete clockwise migratory loops exceeding **9,000 kilometers** between Europe, the Azores, and North America.
 
 > "Satellite tags reveal that blue sharks ride warm-core ocean eddies down to 600 meters to ambush deep-dwelling squid in the twilight zone."
 
@@ -42,4 +42,4 @@ This vertical commuting connects sunlit epipelagic food webs with mesopelagic co
 
 ## The Most Heavily Fished Shark on Earth
 
-Relatively high fecundity—litters typically range from 25 to over 50 pups—has buffered the species more than slower-reproducing relatives. Yet with an estimated **10 to 20 million individuals** caught annually in pelagic tuna and swordfish longlines, regional populations are shrinking sharply, reaching Critically Endangered status in the Mediterranean Sea.
+Relatively high fecundity (litters typically range from 25 to over 50 pups) has buffered the species more than slower-reproducing relatives. Yet with an estimated **10 to 20 million individuals** caught annually in pelagic tuna and swordfish longlines, regional populations are shrinking sharply, reaching Critically Endangered status in the Mediterranean Sea.

@@ -72,7 +72,7 @@ const fallbackVisual =
 const resolvedHeroImage = data.heroImage ?? fallbackVisual?.image;
 const resolvedHeroAlt = data.heroAlt || fallbackVisual?.alt || data.title;
 const resolvedHeroCredit = data.heroCredit || fallbackVisual?.credit;
-const academicCitation = `${data.originalStudyTitle} — ${data.sourceName} (${data.studyYear}) ${data.sourceUrl}`;
+const academicCitation = `${data.originalStudyTitle} (${data.sourceName}, ${data.studyYear}) ${data.sourceUrl}`;
 
 const topicContextNote: Record<string, Record<Lang, string>> = {
   genetique: {

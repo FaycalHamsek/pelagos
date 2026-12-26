@@ -33,7 +33,7 @@ Training significantly reduced the cownose ray’s undesired responses. Eagle ra
 
 - **Research team**: Claudia Tay, Todd Jason McWhorter, Clement Yu Wei Koh, Kai Le Leong
 - **Institutions**: Adelaide University
-- **Journal & publication**: *Scientific Reports* (2026-12-22) — Open Access
+- **Journal & publication**: *Scientific Reports* (2026-12-22), Open Access
 - **Key concepts**: aquarium exhibits, positive reinforcement training, sharks, rays, bony fishes, target training
 
 ## Why It Matters for Shark Science

@@ -12,7 +12,7 @@ heroAlt: "Requin bleu évoluant dans l'Atlantique aux Açores"
 heroCredit: "Diego Delso / Wikimedia Commons (CC BY-SA 4.0)"
 inlineImage: "../../../assets/images/biologie-gills.jpg"
 inlineAlt: "Fentes branchiales et silhouette d'un requin-taureau"
-inlineCaption: "Fentes branchiales et profil anatomique — Photo : Wikimedia Commons"
+inlineCaption: "Fentes branchiales et profil anatomique (Photo : Wikimedia Commons)"
 orderIndex: 1
 ---
 
@@ -35,7 +35,7 @@ Le cartilage est le même tissu souple que l'on retrouve dans nos oreilles ou le
 
 Si vous caressez un requin de la tête vers la queue, sa peau vous semblera lisse. Mais dans le sens inverse, elle est aussi rugueuse que du papier de verre. Cette texture est due à des milliers d'écailles placoïdes microscopiques appelées **denticules cutanés**.
 
-Ces minuscules structures en forme de dents — dotées d'émail et de dentine — s'emboîtent avec précision. Elles réduisent drastiquement la traînée dans l'eau en contrôlant les micro-tourbillons, permettant au requin de nager plus vite et de manière quasi silencieuse. Cette biomécanique est si efficace qu'elle a inspiré la conception de revêtements aéronautiques et de combinaisons de natation olympiques.
+Ces minuscules structures en forme de dents, dotées d'émail et de dentine, s'emboîtent avec précision. Elles réduisent drastiquement la traînée dans l'eau en contrôlant les micro-tourbillons, permettant au requin de nager plus vite et de manière quasi silencieuse. Cette biomécanique est si efficace qu'elle a inspiré la conception de revêtements aéronautiques et de combinaisons de natation olympiques.
 
 ## Le sixième sens : l'électroréception
 
@@ -52,4 +52,4 @@ Outre une vue adaptée à la faible luminosité, une ouïe fine et un odorat rem
 
 Pour respirer, l'eau doit constamment circuler sur leurs branchies (généralement 5 à 7 fentes de chaque côté). C'est pourquoi plusieurs espèces pélagiques, comme le grand requin blanc ou le requin mako, pratiquent la *ventilation par choc* : elles doivent nager en permanence, bouche entrouverte, pour oxygéner leur sang.
 
-Pour compenser l'absence de vessie natatoire, les requins s'appuient sur un foie immense. Gorgé de **squalène** — une huile plus légère que l'eau —, cet organe peut représenter jusqu'à 30 % de la masse totale de l'animal, agissant comme une bouée interne naturelle.
+Pour compenser l'absence de vessie natatoire, les requins s'appuient sur un foie immense. Gorgé de **squalène**, une huile plus légère que l'eau, cet organe peut représenter jusqu'à 30 % de la masse totale de l'animal, agissant comme une bouée interne naturelle.

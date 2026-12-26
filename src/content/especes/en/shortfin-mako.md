@@ -21,12 +21,12 @@ readingTimeMinutes: 6
 excerpt: "A metallic-blue torpedo capable of bursts above 70 km/h, the shortfin mako is the purest expression of open-ocean hydrodynamics."
 heroImage: "../../../assets/images/requin-mako-hero.jpg"
 heroAlt: "Shortfin mako shark cruising through open blue water"
-heroCredit: "Wikimedia Commons — Isurus oxyrinchus"
+heroCredit: "Wikimedia Commons · Isurus oxyrinchus"
 cardImage: "../../../assets/images/requin-mako-hero.jpg"
 cardAlt: "Shortfin Mako Shark"
 inlineImage: "../../../assets/images/biologie-hero.jpg"
 inlineAlt: "High-speed pelagic hydrodynamics"
-inlineCaption: "Streamlined anatomy of open-ocean hunters — Photo: Diego Delso / Wikimedia Commons"
+inlineCaption: "Streamlined anatomy of open-ocean hunters (Photo: Diego Delso / Wikimedia Commons)"
 silhouetteKey: "mako"
 orderIndex: 7
 featured: false
@@ -40,7 +40,7 @@ Capable of explosive bursts exceeding **70 km/h** and dramatic aerial leaps seve
 
 > "Watching a mako accelerate in open blue water is watching fluid dynamics bow before 400 million years of natural selection."
 
-Through its *rete mirabile*, its red swimming muscles, brain, and eyes stay **7 to 10 °C** warmer than ambient seawater—multiplying available muscle power so it can outmaneuver fast-moving swordfish and bluefin tuna.
+Through its *rete mirabile*, its red swimming muscles, brain, and eyes stay **7 to 10 °C** warmer than ambient seawater, multiplying available muscle power so it can outmaneuver fast-moving swordfish and bluefin tuna.
 
 ## A high-seas athlete under threat
 

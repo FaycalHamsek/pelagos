@@ -16,7 +16,7 @@ readingTimeMinutes: 4
 author: "PELAGOS Editorial"
 heroImage: "../../../assets/images/requin-marteau-detail.jpg"
 heroAlt: "Scalloped hammerhead swimming in open water"
-heroCredit: "Wikimedia Commons — Sphyrna lewini"
+heroCredit: "Wikimedia Commons · Sphyrna lewini"
 pipelineSource: "editorial"
 ---
 
@@ -24,7 +24,7 @@ The discovery startled marine physiologists: whereas open-ocean sharks are tradi
 
 ## Plunging 800 meters into 5 °C water
 
-By fitting hammerheads off Hawaii with custom sensor packages recording depth, pitch, ambient temperature, and internal muscle temperature simultaneously, University of Hawaii researchers spotted an anomaly. Even during repeated dives past **800 meters** where water plunged to 5 °C, the sharks' swimming muscles stayed remarkably warm—holding up to a **20 °C gradient** above the surrounding sea.
+By fitting hammerheads off Hawaii with custom sensor packages recording depth, pitch, ambient temperature, and internal muscle temperature simultaneously, University of Hawaii researchers spotted an anomaly. Even during repeated dives past **800 meters** where water plunged to 5 °C, the sharks' swimming muscles stayed remarkably warm, holding up to a **20 °C gradient** above the surrounding sea.
 
 > "Gills act like giant radiators: to keep from losing heat in deep cold water, the shark literally shuts its gill covers."
 

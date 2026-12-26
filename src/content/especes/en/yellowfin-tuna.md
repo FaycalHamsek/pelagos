@@ -38,8 +38,8 @@ Like Atlantic bluefin tuna and shortfin makos, yellowfin rely on vascular counte
 
 > "Though primarily a tropical surface predator, an electronically tagged yellowfin tuna has been recorded plunging to 1,160 meters into frigid 5 °C abyssal water."
 
-Yellowfin grow extraordinarily fast—reaching sexual maturity around two years of age and occasionally topping 180 kg—giving their populations greater biological resilience than slow-maturing sharks or bluefin tuna.
+Yellowfin grow extraordinarily fast, reaching sexual maturity around two years of age and occasionally topping 180 kg, which gives their populations greater biological resilience than slow-maturing sharks or bluefin tuna.
 
 ## At the Center of Global Pelagic Fisheries
 
-One of the world's most heavily fished pelagic species, yellowfin tuna is rated **Least Concern (LC)** globally, though regional pressures differ sharply—with the Indian Ocean requiring strict rebuilding quotas. Reforming drifting fish aggregating devices (FADs), which cause heavy juvenile tuna and silky shark bycatch, stands among the top priorities in modern high-seas management.
+One of the world's most heavily fished pelagic species, yellowfin tuna is rated **Least Concern (LC)** globally, though regional pressures differ sharply, with the Indian Ocean requiring strict rebuilding quotas. Reforming drifting fish aggregating devices (FADs), which cause heavy juvenile tuna and silky shark bycatch, stands among the top priorities in modern high-seas management.

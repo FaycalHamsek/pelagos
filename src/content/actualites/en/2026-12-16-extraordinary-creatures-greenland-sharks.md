@@ -31,7 +31,7 @@ He tells Journal of Experimental Biology what is known about the physiology of t
 
 ## Publication Details
 
-- **Journal & publication**: *Journal of Experimental Biology* (2026-12-11) — Open Access
+- **Journal & publication**: *Journal of Experimental Biology* (2026-12-11), Open Access
 - **Key concepts**: Greenland shark, Somniosus microcephalus, deep-sea fish, low heart rate, lifespan, feeding ecology
 
 ## Why It Matters for Shark Science

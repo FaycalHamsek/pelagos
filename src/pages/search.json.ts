@@ -34,7 +34,7 @@ export async function buildSearchDocuments(lang: Lang): Promise<SearchDocument[]
       type: 'actualite',
       typeLabel: labels.actualite,
       title: a.data.title,
-      subtitle: `${a.data.sourceName} (${a.data.studyYear}) — ${a.data.summary}`,
+      subtitle: `${a.data.sourceName} (${a.data.studyYear}) · ${a.data.summary}`,
       url: withBase(`${localizeRoute('news', lang)}/${a.data.slug}`),
       keywords: `${a.data.topicLabel} ${a.data.originalStudyTitle} ${a.data.speciesSlugs.join(' ')}`,
     });
@@ -123,7 +123,7 @@ export async function buildSearchDocuments(lang: Lang): Promise<SearchDocument[]
       type: 'livre',
       typeLabel: labels.livre,
       title: b.title[lang],
-      subtitle: `${b.author} — ${b.summary[lang]}`,
+      subtitle: `${b.author} · ${b.summary[lang]}`,
       url: withBase(localizeRoute('readingClub', lang)),
       keywords: `${b.author} ${b.category} ${bookCatLabelMap[b.category] ?? ''}`,
     });

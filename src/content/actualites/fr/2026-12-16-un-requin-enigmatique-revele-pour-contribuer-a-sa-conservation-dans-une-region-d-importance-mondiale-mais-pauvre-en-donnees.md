@@ -29,7 +29,7 @@ Des vidéos sur les réseaux sociaux et des prélèvements sur les marchés aux 
 
 - **Équipe de recherche** : Alec B. M. Moore, Gavin J. P. Naylor
 - **Institutions** : Bangor University · Florida Museum of Natural History
-- **Revue et parution** : *Conservation Science and Practice* (2026-12-11) — accès libre (Open Access)
+- **Revue et parution** : *Conservation Science and Practice* (2026-12-11), accès libre (Open Access)
 - **Notions clés** : conservation des élasmobranches, régions où les données sont rares, Oman, Koweït, données issues des réseaux sociaux, persistance des espèces
 
 ## Enjeux pour les requins

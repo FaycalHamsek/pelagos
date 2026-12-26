@@ -26,7 +26,7 @@ cardImage: "../../../assets/images/requin-nourrice-hero.jpg"
 cardAlt: "Nurse Shark"
 inlineImage: "../../../assets/images/biologie-gills.jpg"
 inlineAlt: "Close-up of shark gill slits"
-inlineCaption: "Gill anatomy and active buccal pumping — Photo: Wikimedia Commons"
+inlineCaption: "Gill anatomy and active buccal pumping (Photo: Wikimedia Commons)"
 silhouetteKey: "nurse-shark"
 orderIndex: 5
 featured: false
@@ -36,7 +36,7 @@ featured: false
 
 ## A sensory toolkit beneath its snout
 
-Unlike open-ocean hunters that rely on vision and high-speed chases, the nurse shark excels in darkness and narrow crevices. Beneath its snout hang two fleshy **barbels**—catfish-like feelers densely lined with chemoreceptors and touch sensors.
+Unlike open-ocean hunters that rely on vision and high-speed chases, the nurse shark excels in darkness and narrow crevices. Beneath its snout hang two fleshy **barbels**, catfish-like feelers densely lined with chemoreceptors and touch sensors.
 
 Sweeping the seafloor at night, these barbels detect spiny lobsters, crabs, conch, urchins, and sleeping reef fish hidden inside limestone cracks. Using active **buccal pumping**, nurse sharks draw oxygenated water across their gills effortlessly while lying completely still.
 
@@ -44,8 +44,8 @@ Sweeping the seafloor at night, these barbels detect spiny lobsters, crabs, conc
 
 ## Masters of suction feeding
 
-Rather than tearing prey apart, the nurse shark vacuums it in. By rapidly expanding its muscular pharynx and oral cavity, it generates one of the strongest negative-pressure suction forces recorded in any fish—accompanied by a sharp sucking sound that many believe inspired its English name.
+Rather than tearing prey apart, the nurse shark vacuums it in. By rapidly expanding its muscular pharynx and oral cavity, it generates one of the strongest negative-pressure suction forces recorded in any fish, accompanied by a sharp sucking sound that many believe inspired its English name.
 
 ## Unexpectedly social reefs
 
-While most sharks live solitary lives, nurse sharks regularly pile together by day—sometimes up to forty individuals stacked side by side inside favored caves and ledges—before dispersing at dusk to forage. Their calm temperament has made them beloved by divers, though their vice-like jaws command quiet respect: observe always, never touch.
+While most sharks live solitary lives, nurse sharks regularly pile together by day (sometimes up to forty individuals stacked side by side inside favored caves and ledges) before dispersing at dusk to forage. Their calm temperament has made them beloved by divers, though their vice-like jaws command quiet respect: observe always, never touch.

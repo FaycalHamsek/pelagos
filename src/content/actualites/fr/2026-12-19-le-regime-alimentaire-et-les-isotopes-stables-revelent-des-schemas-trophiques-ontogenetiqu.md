@@ -33,7 +33,7 @@ De plus, les valeurs de δ¹⁵N augmentaient avec la taille du corps chez les d
 
 - **Équipe de recherche** : Manfredi Madia, Andrea Li Vorsi, Massimiliano Bottaro, Carlo Pipitone
 - **Institutions** : University of Cagliari · Stazione Zoologica Anton Dohrn · Institute for the Study of Anthropic Impact and Sustainability in the Marine Environment
-- **Revue et parution** : *Mediterranean Marine Science* (2026-12-10) — accès libre (Open Access)
+- **Revue et parution** : *Mediterranean Marine Science* (2026-12-10), accès libre (Open Access)
 - **Notions clés** : Mustelus mustelus, Mustelus punctulatus, changement de régime alimentaire ontogénétique, écologie alimentaire, position trophique, niche isotopique
 
 ## Enjeux pour les requins

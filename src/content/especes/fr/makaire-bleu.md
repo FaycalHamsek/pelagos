@@ -34,7 +34,7 @@ Titan des eaux bleues immortalisé par Ernest Hemingway dans *Le Vieil Homme et 
 
 ## Vitesse, chromatophores et chasse pélagique
 
-Son corps fusiforme bleu cobalt et argent est taillé pour fendre l'océan ouvert à plus de 80 km/h en pointe. Contrairement à l'espadon dont le rostre est plat, le makaire bleu possède une lance cylindrique et rugueuse dont il se sert pour assommer thons et dorades coryphènes au sein des bancs. Lorsqu'il passe en mode attaque, des cellules pigmentaires spécialisées — les **chromatophores** — illuminent instantanément ses flancs de barres bleu électrique.
+Son corps fusiforme bleu cobalt et argent est taillé pour fendre l'océan ouvert à plus de 80 km/h en pointe. Contrairement à l'espadon dont le rostre est plat, le makaire bleu possède une lance cylindrique et rugueuse dont il se sert pour assommer thons et dorades coryphènes au sein des bancs. Lorsqu'il passe en mode attaque, des cellules pigmentaires spécialisées, les **chromatophores**, illuminent instantanément ses flancs de barres bleu électrique.
 
 > « Capable de traverser l'Atlantique d'est en ouest en quelques mois, le makaire bleu réchauffe lui aussi ses yeux et son cerveau pour conserver une vision perçante lors de ses descentes en eau froide. »
 
@@ -42,4 +42,4 @@ Si son activité principale se concentre dans les 100 premiers mètres chauds de
 
 ## Pression de pêche et « catch-and-release »
 
-Largement capturé de manière accessoire par les palangriers industriels ciblant les thons, le makaire bleu de l'Atlantique est classé **Vulnérable (VU)** par l'UICN. La généralisation des hameçons circulaires — qui réduisent drastiquement la mortalité après remise à l'eau — et le développement mondial de la pêche sportive en *catch-and-release* couplée au marquage scientifique constituent aujourd'hui des leviers décisifs pour sa sauvegarde.
+Largement capturé de manière accessoire par les palangriers industriels ciblant les thons, le makaire bleu de l'Atlantique est classé **Vulnérable (VU)** par l'UICN. La généralisation des hameçons circulaires (qui réduisent drastiquement la mortalité après remise à l'eau) et le développement mondial de la pêche sportive en *catch-and-release* couplée au marquage scientifique constituent aujourd'hui des leviers décisifs pour sa sauvegarde.

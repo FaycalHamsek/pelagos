@@ -33,11 +33,11 @@ These results suggest that cloacal swab fDNA metabarcoding yields limited dietar
 
 - **Research team**: Nico Fassbender, Jessica Jane Meeuwig, Judith Bakker, Maurits P. M. van Zinnicq Bergmann
 - **Institutions**: The University of Western Australia · Save Our Seas Foundation · Oceans Institute
-- **Journal & publication**: *Marine Biology* (2026-12-08) — Open Access
+- **Journal & publication**: *Marine Biology* (2026-12-08), Open Access
 - **Key concepts**: fecal DNA metabarcoding, cloacal swabs, shark diet, grey reef shark, Carcharhinus amblyrhynchos, blacktip reef shark
 
 ## Why It Matters for Shark Science
 
-Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science—enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
+Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science, enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
 
 Full methodology, statistical tables, and primary datasets can be consulted directly in the peer-reviewed study linked at the top of this dispatch.

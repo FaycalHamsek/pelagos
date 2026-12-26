@@ -38,8 +38,8 @@ Comme le thon rouge et le requin mako, le thon albacore possède un échangeur t
 
 > « Bien qu'inféodé aux eaux tropicales de surface, un thon albacore équipé d'une balise électronique a déjà été enregistré à 1 160 mètres de profondeur dans des eaux à 5 °C. »
 
-Sa croissance est remarquablement rapide — il atteint sa maturité sexuelle vers deux ans et dépasse parfois 180 kg —, ce qui confère à ses stocks une résilience supérieure à celle du thon rouge.
+Sa croissance est remarquablement rapide : il atteint sa maturité sexuelle vers deux ans et dépasse parfois 180 kg, ce qui confère à ses stocks une résilience supérieure à celle du thon rouge.
 
 ## Au cœur des enjeux de pêche thonière
 
-Espèce phare des pêcheries mondiales, le thon albacore est classé en **Préoccupation mineure (LC)** globalement, mais la situation varie fortement selon les bassins : alors que le Pacifique reste relativement stable, l'océan Indien fait l'objet de mesures de reconstitution strictes. La réduction des dispositifs de concentration de poissons (DCP) dérivants — responsables de fortes prises accessoires de requins juvéniles — est aujourd'hui l'un des chantiers majeurs de la conservation pélagique.
+Espèce phare des pêcheries mondiales, le thon albacore est classé en **Préoccupation mineure (LC)** globalement, mais la situation varie fortement selon les bassins : alors que le Pacifique reste relativement stable, l'océan Indien fait l'objet de mesures de reconstitution strictes. La réduction des dispositifs de concentration de poissons (DCP) dérivants, responsables de fortes prises accessoires de requins juvéniles, est aujourd'hui l'un des chantiers majeurs de la conservation pélagique.

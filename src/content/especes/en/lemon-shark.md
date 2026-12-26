@@ -38,7 +38,7 @@ Far from being solitary wanderers, juvenile lemon sharks grow up in structured s
 
 > "After nearly fifteen years roaming coastal reefs and offshore shelves, mature females navigate back to the exact mangrove lagoon where they were born to deliver their own litters."
 
-This genetic fidelity to a birthplace—known as **natal philopatry**—demonstrates how dredging or clearing a single coastal mangrove nursery can disrupt shark recruitment across hundreds of kilometers.
+This genetic fidelity to a birthplace, known as **natal philopatry**, demonstrates how dredging or clearing a single coastal mangrove nursery can disrupt shark recruitment across hundreds of kilometers.
 
 ## Balancing Coastal Growth and Protection
 

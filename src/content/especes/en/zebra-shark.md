@@ -21,18 +21,18 @@ readingTimeMinutes: 5
 excerpt: "Striped like a zebra at birth, spotted like a leopard in adulthood: Stegostoma tigrinum glides across reefs with a tail fin nearly as long as its entire body."
 heroImage: "../../../assets/images/requin-zebre-hero.png"
 heroAlt: "Adult spotted zebra shark swimming smoothly"
-heroCredit: "Wikimedia Commons — Stegostoma tigrinum"
+heroCredit: "Wikimedia Commons · Stegostoma tigrinum"
 cardImage: "../../../assets/images/requin-zebre-hero.png"
 cardAlt: "Zebra Shark"
 inlineImage: "../../../assets/images/requin-nourrice-hero.jpg"
 inlineAlt: "Benthic reef shark relative"
-inlineCaption: "Benthic cousins sharing coastal reef habitats — Photo: Diego Delso / Wikimedia Commons"
+inlineCaption: "Benthic cousins sharing coastal reef habitats (Photo: Diego Delso / Wikimedia Commons)"
 silhouetteKey: "zebra-shark"
 orderIndex: 9
 featured: false
 ---
 
-**Stegostoma tigrinum** is a master of visual metamorphosis. At birth, young zebra sharks wear dark brown skin banded with crisp yellow stripes—a striking pattern thought to mimic venomous sea snakes to deter predators. As they mature, those stripes break apart into constellations of dark spots over golden-sand skin, earning them the name *leopard shark* across Australia.
+**Stegostoma tigrinum** is a master of visual metamorphosis. At birth, young zebra sharks wear dark brown skin banded with crisp yellow stripes, a striking pattern thought to mimic venomous sea snakes to deter predators. As they mature, those stripes break apart into constellations of dark spots over golden-sand skin, earning them the name *leopard shark* across Australia.
 
 ## Ribbon-like grace
 
@@ -44,4 +44,4 @@ Gentle and nocturnal, it spends daylight hours resting calmly on sandy bottoms f
 
 ## A surprise for reproductive biology
 
-The zebra shark is one of the very few vertebrates confirmed to undergo **parthenogenesis**—asexual reproduction in which a female produces viable offspring without male fertilization. Severely depleted across parts of Southeast Asia, this **Endangered** species is now the flagship focus of pioneering rewilding initiatives in Indonesia's Raja Ampat (*StAR* Project).
+The zebra shark is one of the very few vertebrates confirmed to undergo **parthenogenesis**, a form of asexual reproduction in which a female produces viable offspring without male fertilization. Severely depleted across parts of Southeast Asia, this **Endangered** species is now the flagship focus of pioneering rewilding initiatives in Indonesia's Raja Ampat (*StAR* Project).

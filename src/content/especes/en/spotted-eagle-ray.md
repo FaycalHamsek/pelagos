@@ -30,7 +30,7 @@ orderIndex: 24
 featured: false
 ---
 
-With sweeping triangular wings patterned in white spots and rings as unique as human fingerprints—allowing marine biologists to track individuals via photo-identification—**Aetobatus narinari** epitomizes pelagic grace. Extending behind its disc is a whip-like tail up to three times its body length armed at the base with 2 to 6 venomous defensive spines, bringing total length to 5 meters across a 3-meter wingspan.
+With sweeping triangular wings patterned in white spots and rings as unique as human fingerprints (allowing marine biologists to track individuals via photo-identification), **Aetobatus narinari** epitomizes pelagic grace. Extending behind its disc is a whip-like tail up to three times its body length armed at the base with 2 to 6 venomous defensive spines, bringing total length to 5 meters across a 3-meter wingspan.
 
 ## Precision Shell-Crusher and Lagoon Acrobat
 

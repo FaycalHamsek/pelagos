@@ -22,7 +22,7 @@ readingTimeMinutes: 6
 excerpt: "Instantly recognizable by a scythe-like tail as long as its entire body, the pelagic thresher hunts by stunning schooling fish with a supersonic overhead whip-slap."
 heroImage: "../../../assets/images/requin-renard-hero.jpg"
 heroAlt: "Pelagic thresher shark gliding through clear Indo-Pacific blue water"
-heroCredit: "Wikimedia Commons — Alopias pelagicus"
+heroCredit: "Wikimedia Commons · Alopias pelagicus"
 cardImage: "../../../assets/images/requin-renard-hero.jpg"
 cardAlt: "Pelagic Thresher Shark"
 silhouetteKey: "thresher"
@@ -30,7 +30,7 @@ orderIndex: 11
 featured: true
 ---
 
-Few marine predators possess a silhouette as unmistakable as **Alopias pelagicus**. The pelagic thresher shark carries an elongated, curving upper caudal lobe that accounts for nearly half of its total body length—turning its tail into one of nature's most refined ballistic hunting tools.
+Few marine predators possess a silhouette as unmistakable as **Alopias pelagicus**. The pelagic thresher shark carries an elongated, curving upper caudal lobe that accounts for nearly half of its total body length, turning its tail into one of nature's most refined ballistic hunting tools.
 
 ## The Physics of an Underwater Whip
 
@@ -44,4 +44,4 @@ This energy-efficient tactic allows the thresher to collect several immobilized 
 
 Although it spends most of its life roaming open pelagic waters, the pelagic thresher ascends reliably at dawn to shallow seamounts where small cleaner wrasse remove skin parasites.
 
-Listed as **Endangered (EN)** by the IUCN, it has one of the lowest reproductive outputs among sharks—typically giving birth to just two pups per litter, already equipped with neatly folded whip tails. Industrial longlines and fin demand make protecting its seamount hubs urgent.
+Listed as **Endangered (EN)** by the IUCN, it has one of the lowest reproductive outputs among sharks, typically giving birth to just two pups per litter, already equipped with neatly folded whip tails. Industrial longlines and fin demand make protecting its seamount hubs urgent.

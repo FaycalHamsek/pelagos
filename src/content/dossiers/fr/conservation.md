@@ -12,7 +12,7 @@ heroAlt: "Plongée dans les eaux profondes d'un écosystème marin"
 heroCredit: "NEOM / Unsplash"
 inlineImage: "../../../assets/images/conservation-reef.jpg"
 inlineAlt: "Écosystème récifal protégé"
-inlineCaption: "La survie des récifs coralliens dépend directement des prédateurs apex — Photo : Wikimedia Commons"
+inlineCaption: "La survie des récifs coralliens dépend directement des prédateurs apex (Photo : Wikimedia Commons)"
 cta:
   heading: "Passez à l'action"
   body: "La protection des océans nous concerne tous. Soutenez les ONG scientifiques et citoyennes qui luttent contre la surpêche et le commerce des ailerons en Europe et dans le monde."

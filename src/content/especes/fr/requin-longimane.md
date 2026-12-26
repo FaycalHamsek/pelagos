@@ -30,7 +30,7 @@ orderIndex: 19
 featured: true
 ---
 
-Reconnaissable entre mille à ses nageoires pectorales démesurées, arrondies comme des pagaies et marbrées de taches blanches, **Carcharhinus longimanus** règne sur les déserts liquides de la haute mer — loin des côtes, au-dessus de milliers de mètres de fond. Là où la nourriture est rare et imprévisible, ce prédateur curieux et opportuniste patrouille inlassablement, souvent escorté par des poissons-pilotes (*Naucrates ductor*).
+Reconnaissable entre mille à ses nageoires pectorales démesurées, arrondies comme des pagaies et marbrées de taches blanches, **Carcharhinus longimanus** règne sur les déserts liquides de la haute mer, loin des côtes et au-dessus de milliers de mètres de fond. Là où la nourriture est rare et imprévisible, ce prédateur curieux et opportuniste patrouille inlassablement, souvent escorté par des poissons-pilotes (*Naucrates ductor*).
 
 ## L'aérodynamique d'un planeur hauturier
 

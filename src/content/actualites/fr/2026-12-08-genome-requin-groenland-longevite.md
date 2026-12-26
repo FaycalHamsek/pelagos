@@ -24,7 +24,7 @@ Comment un vertébré peut-il traverser quatre siècles sans subir l'effondremen
 
 ## Un génome géant dominé par la réparation de l'ADN
 
-Avec environ **6,5 milliards de paires de bases** — soit plus du double du génome humain —, l'ADN du requin du Groenland est l'un des plus vastes jamais séquencés chez un squale. Fait remarquable : plus de 70 % de cette séquence est constituée d'éléments génétiques mobiles (*transposons*), habituellement associés à une instabilité cellulaire.
+Avec environ **6,5 milliards de paires de bases**, soit plus du double du génome humain, l'ADN du requin du Groenland est l'un des plus vastes jamais séquencés chez un squale. Fait remarquable : plus de 70 % de cette séquence est constituée d'éléments génétiques mobiles (*transposons*), habituellement associés à une instabilité cellulaire.
 
 > "Loin de fragiliser son génome, le requin du Groenland semble avoir détourné ses propres mécanismes de duplication pour multiplier les gènes gardiens de son ADN."
 

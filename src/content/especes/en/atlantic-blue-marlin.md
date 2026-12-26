@@ -30,7 +30,7 @@ orderIndex: 22
 featured: true
 ---
 
-Immortalized by Ernest Hemingway in *The Old Man and the Sea*, **Makaira nigricans** ranks among the largest predatory bony fishes on Earth. Driven by dramatic sexual dimorphism, females grow to mythic proportions—reaching up to 5 meters in length and over 800 kilograms, as much as four times the mass of adult males.
+Immortalized by Ernest Hemingway in *The Old Man and the Sea*, **Makaira nigricans** ranks among the largest predatory bony fishes on Earth. Driven by dramatic sexual dimorphism, females grow to mythic proportions, reaching up to 5 meters in length and over 800 kilograms, as much as four times the mass of adult males.
 
 ## Speed, Chromatophores, and High-Seas Pursuit
 
@@ -42,4 +42,4 @@ While most of its daily cruising unfolds in the warm upper 100 meters, pop-up sa
 
 ## Longline Bycatch and Catch-and-Release
 
-Heavily taken as bycatch by industrial pelagic tuna longliners, the Atlantic blue marlin is assessed as **Vulnerable (VU)** by the IUCN. Widespread adoption of non-offset circle hooks—which dramatically improve post-release survival—paired with global catch-and-release tagging programs now forms the backbone of its conservation strategy.
+Heavily taken as bycatch by industrial pelagic tuna longliners, the Atlantic blue marlin is assessed as **Vulnerable (VU)** by the IUCN. Widespread adoption of non-offset circle hooks (which dramatically improve post-release survival), paired with global catch-and-release tagging programs now forms the backbone of its conservation strategy.

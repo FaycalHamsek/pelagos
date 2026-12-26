@@ -9,20 +9,20 @@ subtitle: "Comment requins lamnidés, espadons, voiliers, thons rouges et raies 
 readingTimeMinutes: 7
 heroImage: "../../../assets/images/espadon-hero.jpg"
 heroAlt: "Espadon glissant dans les eaux bleues profondes de la haute mer"
-heroCredit: "Wikimedia Commons — Xiphias gladius"
+heroCredit: "Wikimedia Commons · Xiphias gladius"
 inlineImage: "../../../assets/images/voilier-hero.jpg"
 inlineAlt: "Voilier de l'Indo-Pacifique déployant sa nageoire dorsale"
-inlineCaption: "Voilier de l'Indo-Pacifique en chasse pélagique — Photo : Ifremer / Wikimedia Commons (CC BY 4.0)"
+inlineCaption: "Voilier de l'Indo-Pacifique en chasse pélagique (Photo : Ifremer / Wikimedia Commons, CC BY 4.0)"
 orderIndex: 4
 ---
 
-Au-delà du plateau continental commence le plus vaste habitat de la planète : la **zone pélagique**. Un désert bleu en trois dimensions, sans abri ni repère fixe, où les distances se comptent en milliers de kilomètres et où la nourriture se concentre en bancs mobiles et éphémères. Pour y survivre, des lignées séparées par plus de **420 millions d'années d'évolution** — requins cartilagineux d'un côté, espadons, voiliers et thons osseux de l'autre — ont convergé vers des solutions physiques presque identiques.
+Au-delà du plateau continental commence le plus vaste habitat de la planète : la **zone pélagique**. Un désert bleu en trois dimensions, sans abri ni repère fixe, où les distances se comptent en milliers de kilomètres et où la nourriture se concentre en bancs mobiles et éphémères. Pour y survivre, des lignées séparées par plus de **420 millions d'années d'évolution** (requins cartilagineux d'un côté, espadons, voiliers et thons osseux de l'autre) ont convergé vers des solutions physiques presque identiques.
 
 ## Le miracle de la convergence évolutive
 
 Comparez le profil d'un requin mako (*Isurus oxyrinchus*) à celui d'un thon rouge de l'Atlantique (*Thunnus thynnus*) : même fuselage en goutte d'eau, mêmes carènes caudales stabilisatrices, même nageoire caudale en croissant symétrique rigide et même obligation de nager sans jamais s'arrêter (*ventilation forcée*).
 
-> « Face aux lois implacables de la mécanique des fluides, l'océan ouvert n'offre qu'une poignée de formes optimales — que vous soyez un requin cartilagineux ou un poisson osseux. »
+> « Face aux lois implacables de la mécanique des fluides, l'océan ouvert n'offre qu'une poignée de formes optimales, que vous soyez un requin cartilagineux ou un poisson osseux. »
 
 Cette **convergence évolutive** s'étend jusqu'au système circulatoire. Là où 99 % des poissons restent à la température de l'eau environnante, les grands lamnidés (grand requin blanc, mako) et les thons rouges ont indépendamment développé un échangeur thermique vasculaire appelé *rete mirabile*, maintenant leurs muscles nageurs de **10 à 20 °C au-dessus** des eaux froides qu'ils traversent.
 
@@ -43,4 +43,4 @@ Chez les grands pélagiques, le chauffage interne obéit à des stratégies chir
 
 ## Des autoroutes migratoires sans frontières
 
-Aucun de ces géants ne connaît les frontières maritimes humaines. Un même requin peau bleue, un espadon ou un thon rouge traverse en une seule année les zones économiques exclusives de dix pays ainsi que la haute mer internationale. Le rétablissement spectaculaire du thon rouge de l'Atlantique prouve toutefois qu'une gestion internationale fondée sur la science — quotas vérifiés, suivi satellitaire et réduction des prises accessoires — fonctionne dès lors qu'elle est réellement appliquée.
+Aucun de ces géants ne connaît les frontières maritimes humaines. Un même requin peau bleue, un espadon ou un thon rouge traverse en une seule année les zones économiques exclusives de dix pays ainsi que la haute mer internationale. Le rétablissement spectaculaire du thon rouge de l'Atlantique prouve toutefois qu'une gestion internationale fondée sur la science (quotas vérifiés, suivi satellitaire et réduction des prises accessoires) fonctionne dès lors qu'elle est réellement appliquée.

@@ -30,7 +30,7 @@ orderIndex: 24
 featured: false
 ---
 
-Avec ses ailes triangulaires ponctuées de taches et d'anneaux blancs propres à chaque individu — véritable empreinte digitale utilisée par les scientifiques pour la photo-identification —, **Aetobatus narinari** incarne l'élégance absolue des raies pélagiques. Prolongeant son corps d'une fine queue en fouet pouvant tripler la longueur du disque (armé de 2 à 6 aiguillons venimeux défensifs à sa base), elle peut atteindre 3 mètres d'envergure pour 5 mètres de longueur totale.
+Avec ses ailes triangulaires ponctuées de taches et d'anneaux blancs propres à chaque individu (véritable empreinte digitale utilisée par les scientifiques pour la photo-identification), **Aetobatus narinari** incarne l'élégance absolue des raies pélagiques. Prolongeant son corps d'une fine queue en fouet pouvant tripler la longueur du disque (armé de 2 à 6 aiguillons venimeux défensifs à sa base), elle peut atteindre 3 mètres d'envergure pour 5 mètres de longueur totale.
 
 ## Un broyeur de précision et une acrobate des lagons
 

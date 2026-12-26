@@ -42,4 +42,4 @@ Recent physiological research also revealed an astonishing twist: this gentle fi
 
 ## A Slow Recovery Under Watch
 
-Heavily harpooned through the late 20th century for its immense oil-rich liver—which can make up a quarter of its body weight—the basking shark remains **Endangered (EN)** on the IUCN Red List. Strictly protected in European waters and listed under CITES Appendix II, it still faces threats from vessel strikes and incidental net entanglement.
+Heavily harpooned through the late 20th century for its immense oil-rich liver (which can make up a quarter of its body weight), the basking shark remains **Endangered (EN)** on the IUCN Red List. Strictly protected in European waters and listed under CITES Appendix II, it still faces threats from vessel strikes and incidental net entanglement.

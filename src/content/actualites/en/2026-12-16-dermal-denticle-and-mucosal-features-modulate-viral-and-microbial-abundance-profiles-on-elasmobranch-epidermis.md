@@ -33,11 +33,11 @@ We demonstrate potential synergy between morphology and microbial immunity in th
 
 - **Research team**: Ryan D. Hesse, Emma N. Kerr, Michael P. Doane, Jasmine Ascensio
 - **Institutions**: Flinders University · South Australian Research and Development Institute · New South Wales Department of Primary Industries
-- **Journal & publication**: *npj Viruses* (2026-12-15) — Open Access
+- **Journal & publication**: *npj Viruses* (2026-12-15), Open Access
 - **Key concepts**: elasmobranchs, sharks, rays, denticles, mucus, viral abundance
 
 ## Why It Matters for Shark Science
 
-Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science—enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
+Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science, enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
 
 Full methodology, statistical tables, and primary datasets can be consulted directly in the peer-reviewed study linked at the top of this dispatch.

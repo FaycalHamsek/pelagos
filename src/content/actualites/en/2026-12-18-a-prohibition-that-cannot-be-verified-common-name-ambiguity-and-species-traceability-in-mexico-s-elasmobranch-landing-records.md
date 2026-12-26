@@ -33,7 +33,7 @@ One Appendix I species has no code of its own, so the ban on its retention canno
 
 - **Research team**: Jorge Homero Rodríguez-Castro, Sandra Edith Olmeda-de la Fuente, Juventino Tovar-Ortíz, Itzel Rubí Rodríguez-de León
 - **Institutions**: Tecnológico Nacional de México
-- **Journal & publication**: *Fishes* (2026-12-16) — Open Access
+- **Journal & publication**: *Fishes* (2026-12-16), Open Access
 - **Key concepts**: elasmobranchs, species misidentification, CITES Appendix II, Carcharhinidae, Sphyrnidae, geographic range
 
 ## Why It Matters for Shark Science

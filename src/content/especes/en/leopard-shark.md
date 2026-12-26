@@ -36,10 +36,10 @@ Not to be confused with the Indo-Pacific zebra shark (sometimes called a leopard
 
 Completely harmless to humans, the leopard shark patrols near the seabed in dynamic, roving schools. Its underslung mouth and three-cusped teeth operate with powerful suction: it yanks burrowing clams by their siphons, roots out hidden crabs from silty flats, and rides incoming tides into intertidal mudflats teeming with invertebrates.
 
-> "Every summer off La Jolla, California, hundreds of pregnant females gather in sunlit shallows barely two meters deep—using natural solar warmth to speed up embryonic growth and shorten gestation."
+> "Every summer off La Jolla, California, hundreds of pregnant females gather in sunlit shallows barely two meters deep, using natural solar warmth to speed up embryonic growth and shorten gestation."
 
 This **behavioral thermoregulation** underscores how vital calm, warm coastal coves are to the reproductive success of temperate shark populations.
 
 ## A Blueprint for Sustainable Management
 
-Unlike many heavily depleted pelagic sharks, the leopard shark stands out as a fisheries management success story. Following overexploitation in the 1980s, California enacted strict size minimums (91 cm) and catch limits that allowed populations to stabilize—earning the species a **Least Concern (LC)** rating on the IUCN Red List.
+Unlike many heavily depleted pelagic sharks, the leopard shark stands out as a fisheries management success story. Following overexploitation in the 1980s, California enacted strict size minimums (91 cm) and catch limits that allowed populations to stabilize, earning the species a **Least Concern (LC)** rating on the IUCN Red List.

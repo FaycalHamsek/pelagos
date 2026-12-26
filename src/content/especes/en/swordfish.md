@@ -22,7 +22,7 @@ readingTimeMinutes: 6
 excerpt: "A solitary gladiator of open currents, the swordfish heats its own brain and eyes to hunt agile squid in frigid twilight waters down to 900 meters."
 heroImage: "../../../assets/images/espadon-hero.jpg"
 heroAlt: "Swordfish swimming through deep oceanic blue water"
-heroCredit: "Wikimedia Commons — Xiphias gladius"
+heroCredit: "Wikimedia Commons · Xiphias gladius"
 cardImage: "../../../assets/images/espadon-hero.jpg"
 cardAlt: "Swordfish"
 silhouetteKey: "swordfish"
@@ -30,7 +30,7 @@ orderIndex: 15
 featured: true
 ---
 
-The sole member of its family (*Xiphiidae*), **Xiphias gladius** is not a shark but a towering bony pelagic predator sharing the same open-ocean highways as shortfin makos and bluefin tuna. Its flattened, razor-edged bill—stretching up to a third of its total body length—makes it one of the ocean's most iconic hunters.
+The sole member of its family (*Xiphiidae*), **Xiphias gladius** is not a shark but a towering bony pelagic predator sharing the same open-ocean highways as shortfin makos and bluefin tuna. Its flattened, razor-edged bill, stretching up to a third of its total body length, makes it one of the ocean's most iconic hunters.
 
 ## A Biological Brain Heater for the Deep
 
@@ -42,4 +42,4 @@ This heated vision grants razor-sharp motion tracking against cold-sluggish prey
 
 ## Under Pressure from Global Longlines
 
-Migrating thousands of kilometers across temperature fronts, swordfish are heavily targeted by industrial pelagic longlines. Assessed as **Near Threatened (NT)** globally—and far more depleted in the Mediterranean—their long-term future depends on science-based catch limits and gear reforms that simultaneously protect blue sharks and sea turtles from bycatch.
+Migrating thousands of kilometers across temperature fronts, swordfish are heavily targeted by industrial pelagic longlines. Assessed as **Near Threatened (NT)** globally, and far more depleted in the Mediterranean, their long-term future depends on science-based catch limits and gear reforms that simultaneously protect blue sharks and sea turtles from bycatch.

@@ -33,11 +33,11 @@ According to the IUCN Red List, this species is classified as Near Threatened (N
 
 - **Research team**: Sapto Andriyono, Chandra Trisna Pangestu, Laksmi Sulmartiwi, Heru Pramono
 - **Institutions**: Universitas Airlangga
-- **Journal & publication**: *Archivos de Zootecnia* (2026-12-11) — Open Access
+- **Journal & publication**: *Archivos de Zootecnia* (2026-12-11), Open Access
 - **Key concepts**: shark species identification, DNA barcoding, COI gene, traditional fish market, bycatch, IUCN Red List
 
 ## Why It Matters for Shark Science
 
-Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science—enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
+Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science, enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
 
 Full methodology, statistical tables, and primary datasets can be consulted directly in the peer-reviewed study linked at the top of this dispatch.

@@ -30,7 +30,7 @@ orderIndex: 19
 featured: true
 ---
 
-Instantly recognizable by its oversized, paddle-like pectoral fins mottled with stark white tips, **Carcharhinus longimanus** patrols the liquid deserts of the open ocean—far from coastlines, suspended above thousands of meters of abyss. In a vast realm where food is scarce and unpredictable, this bold, inquisitive predator roams tirelessly, frequently escorted by striped pilotfish (*Naucrates ductor*).
+Instantly recognizable by its oversized, paddle-like pectoral fins mottled with stark white tips, **Carcharhinus longimanus** patrols the liquid deserts of the open ocean, far from coastlines and suspended above thousands of meters of abyss. In a vast realm where food is scarce and unpredictable, this bold, inquisitive predator roams tirelessly, frequently escorted by striped pilotfish (*Naucrates ductor*).
 
 ## Aerodynamics of an Open-Sea Glider
 

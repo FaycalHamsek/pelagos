@@ -37,6 +37,6 @@ Juvenile tuna shifted from reliance on small pelagic fish rich in saturated fatt
 
 ## Why It Matters for Shark Science
 
-Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science—enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
+Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science, enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
 
 Full methodology, statistical tables, and primary datasets can be consulted directly in the peer-reviewed study linked at the top of this dispatch.

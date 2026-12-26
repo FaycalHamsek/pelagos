@@ -24,7 +24,7 @@ How can a vertebrate live across four centuries without succumbing to the cellul
 
 ## A giant genome built around DNA repair
 
-Spanning roughly **6.5 billion base pairs**—more than double the size of the human genome—the Greenland shark's DNA ranks among the largest ever sequenced in any shark. Over 70% of that genome consists of mobile genetic elements (*transposons*), structures typically linked to genomic instability.
+Spanning roughly **6.5 billion base pairs**, more than double the size of the human genome, the Greenland shark's DNA ranks among the largest ever sequenced in any shark. Over 70% of that genome consists of mobile genetic elements (*transposons*), structures typically linked to genomic instability.
 
 > "Rather than destabilizing its cells, the Greenland shark appears to have harnessed its own duplication machinery to multiply the genes that guard its DNA."
 

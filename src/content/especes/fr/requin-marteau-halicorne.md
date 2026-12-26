@@ -26,7 +26,7 @@ cardImage: "../../../assets/images/requin-marteau-detail.jpg"
 cardAlt: "Requin Marteau Halicorne au Costa Rica"
 inlineImage: "../../../assets/images/requin-marteau-detail.jpg"
 inlineAlt: "Profil d'un requin marteau halicorne"
-inlineCaption: "Sphyrna lewini au large du Costa Rica — Photo : Wikimedia Commons"
+inlineCaption: "Sphyrna lewini au large du Costa Rica (Photo : Wikimedia Commons)"
 silhouetteKey: "hammerhead"
 orderIndex: 2
 featured: true
@@ -44,6 +44,6 @@ De plus, le positionnement de ses yeux aux extrémités du marteau lui confère 
 
 ## Une espèce grégaire en danger critique
 
-Contrairement à de nombreux grands requins solitaires, les requins marteaux halicornes ont la particularité de se rassembler en bancs massifs, comptant parfois des centaines d'individus autour des monts sous-marins et des îles océaniques comme Cocos, Malpelo ou les Galápagos. Des recherches récentes montrent qu'ils retiennent même leur respiration — en fermant leurs branchies — lorsqu'ils plongent dans les eaux profondes et glaciales pour conserver leur chaleur corporelle.
+Contrairement à de nombreux grands requins solitaires, les requins marteaux halicornes ont la particularité de se rassembler en bancs massifs, comptant parfois des centaines d'individus autour des monts sous-marins et des îles océaniques comme Cocos, Malpelo ou les Galápagos. Des recherches récentes montrent qu'ils retiennent même leur respiration en fermant leurs branchies lorsqu'ils plongent dans les eaux profondes et glaciales pour conserver leur chaleur corporelle.
 
 Malheureusement, leur comportement grégaire et la valeur de leurs grandes nageoires les rendent extrêmement vulnérables à la pêche industrielle, ce qui a conduit l'espèce au statut d'**En danger critique d'extinction**.

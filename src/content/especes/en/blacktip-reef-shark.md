@@ -21,12 +21,12 @@ readingTimeMinutes: 5
 excerpt: "Agile sentinel of turquoise lagoons, Carcharhinus melanopterus frequently patrols water barely thirty centimeters deep, keeping coral reefs balanced."
 heroImage: "../../../assets/images/requin-pointes-noires-hero.jpg"
 heroAlt: "Blacktip reef shark cruising across Moorea lagoon"
-heroCredit: "Wikimedia Commons — Carcharhinus melanopterus, Moorea"
+heroCredit: "Wikimedia Commons · Carcharhinus melanopterus, Moorea"
 cardImage: "../../../assets/images/requin-pointes-noires-hero.jpg"
 cardAlt: "Blacktip Reef Shark"
 inlineImage: "../../../assets/images/conservation-reef.jpg"
 inlineAlt: "Indo-Pacific coral reef habitat"
-inlineCaption: "Shallow lagoons serve as vital nurseries for reef sharks — Photo: Wikimedia Commons"
+inlineCaption: "Shallow lagoons serve as vital nurseries for reef sharks (Photo: Wikimedia Commons)"
 silhouetteKey: "blacktip"
 orderIndex: 8
 featured: false
@@ -38,10 +38,10 @@ featured: false
 
 Unlike wide-ranging pelagic wanderers, blacktip reef sharks display extraordinary site fidelity. Acoustic tracking studies across French Polynesia show many individuals spending their entire lives within a few square kilometers of the same reef pass or atoll.
 
-> "In a healthy lagoon, the silhouette of a blacktip reef shark is never a sign of danger—it is the living pulse of the reef."
+> "In a healthy lagoon, the silhouette of a blacktip reef shark is never a sign of danger: it is the living pulse of the reef."
 
 This strong territorial bond supports stable social networks: small groups frequently herd schools of mullet and surgeonfish along reef drop-offs at dusk and incoming tides.
 
 ## A living barometer of coral health
 
-Because juveniles rely heavily on shallow mangroves and inner lagoons as sheltered nurseries, blacktip reef sharks are directly impacted by coral bleaching, coastal dredging, and artisanal overfishing. Listed as **Vulnerable**, they flourish wherever large shark sanctuaries—such as French Polynesia's—protect reefs from commercial extraction.
+Because juveniles rely heavily on shallow mangroves and inner lagoons as sheltered nurseries, blacktip reef sharks are directly impacted by coral bleaching, coastal dredging, and artisanal overfishing. Listed as **Vulnerable**, they flourish wherever large shark sanctuaries, such as French Polynesia's, protect reefs from commercial extraction.

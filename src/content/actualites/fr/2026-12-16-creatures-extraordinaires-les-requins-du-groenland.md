@@ -31,7 +31,7 @@ Il explique au Journal of Experimental Biology ce que l’on sait de la physiolo
 
 ## Repères de la publication
 
-- **Revue et parution** : *Journal of Experimental Biology* (2026-12-11) — accès libre (Open Access)
+- **Revue et parution** : *Journal of Experimental Biology* (2026-12-11), accès libre (Open Access)
 - **Notions clés** : Requin du Groenland, Somniosus microcephalus, poisson des grands fonds, faible fréquence cardiaque, durée de vie, écologie alimentaire
 
 ## Enjeux pour les requins

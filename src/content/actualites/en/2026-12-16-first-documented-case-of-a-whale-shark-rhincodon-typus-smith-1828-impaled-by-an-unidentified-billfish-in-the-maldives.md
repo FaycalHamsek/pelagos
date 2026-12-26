@@ -32,7 +32,7 @@ Despite the injury, the whale shark continued feeding during the observation. Th
 ## Publication Details
 
 - **Research team**: Francesca Romana Reinero, Martina BONATO, Sonia Aleotti, Andrea ROVELLI
-- **Journal & publication**: *Cahiers de biologie marine* (2026-12-11) — Open Access
+- **Journal & publication**: *Cahiers de biologie marine* (2026-12-11), Open Access
 - **Key concepts**: Rhincodon typus, billfish, species interactions, impalement, predator-prey interactions, Maldives
 
 ## Why It Matters for Shark Science

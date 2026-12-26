@@ -21,12 +21,12 @@ readingTimeMinutes: 8
 excerpt: "Apex predator or misunderstood masterpiece of evolution? Dive into cold coastal currents to discover the true nature of Carcharodon carcharias beyond Hollywood stereotypes."
 heroImage: "../../../assets/images/grand-requin-blanc-hero.jpg"
 heroAlt: "Great white shark cruising through open water"
-heroCredit: "Wikimedia Commons — Carcharodon carcharias"
+heroCredit: "Wikimedia Commons · Carcharodon carcharias"
 cardImage: "../../../assets/images/grand-requin-blanc-hero.jpg"
 cardAlt: "Great White Shark"
 inlineImage: "../../../assets/images/biologie-hero.jpg"
 inlineAlt: "Hydrodynamic silhouette of an open-ocean shark"
-inlineCaption: "Pelagic hydrodynamics — Photo: Diego Delso / Wikimedia Commons"
+inlineCaption: "Pelagic hydrodynamics (Photo: Diego Delso / Wikimedia Commons)"
 silhouetteKey: "great-white"
 orderIndex: 1
 featured: true
@@ -40,7 +40,7 @@ Unlike most fishes, the great white shark maintains a core body temperature sign
 
 > "If you want to witness perfection in motion, watch a great white swim. Evolution has barely touched its blueprint for millions of years because it has never needed to."
 
-Its most astonishing sensory asset may not even be smell, but electroreception. Through the **ampullae of Lorenzini** clustered across its snout, it detects faint bioelectric fields—even the heartbeat of prey hidden beneath sand or clouded water.
+Its most astonishing sensory asset may not even be smell, but electroreception. Through the **ampullae of Lorenzini** clustered across its snout, it detects faint bioelectric fields, including the heartbeat of prey hidden beneath sand or clouded water.
 
 ## Beyond the "man-eater" myth
 

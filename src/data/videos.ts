@@ -149,8 +149,8 @@ export const VIDEOS: VideoItem[] = [
     source: 'Sea Shepherd',
     format: 'reportage',
     title: {
-      fr: 'Stop Shark Finning — Sea Shepherd Conservation Society',
-      en: 'Stop Shark Finning — Sea Shepherd Conservation Society',
+      fr: 'Stop Shark Finning · Sea Shepherd Conservation Society',
+      en: 'Stop Shark Finning · Sea Shepherd Conservation Society',
     },
     duration: { fr: '1 min', en: '1 min' },
     description: {
@@ -165,8 +165,8 @@ export const VIDEOS: VideoItem[] = [
     source: 'TED-Ed',
     format: 'podcast',
     title: {
-      fr: 'CONFÉRENCE — Pourquoi les requins sont-ils si extraordinaires ? (Tierney Thys)',
-      en: 'TALK — Why Are Sharks So Awesome? (Tierney Thys)',
+      fr: 'CONFÉRENCE : Pourquoi les requins sont-ils si extraordinaires ? (Tierney Thys)',
+      en: 'TALK: Why Are Sharks So Awesome? (Tierney Thys)',
     },
     duration: { fr: 'Talk • 5 min', en: 'Talk • 5 min' },
     description: {
@@ -181,8 +181,8 @@ export const VIDEOS: VideoItem[] = [
     source: 'TEDx Talks',
     format: 'podcast',
     title: {
-      fr: 'CONFÉRENCE — Requins : pas des monstres, mais des chefs-d’œuvre (Emer Shovlin)',
-      en: 'TALK — Sharks: Not Monsters, But Masterpieces (Emer Shovlin)',
+      fr: 'CONFÉRENCE : Requins, pas des monstres mais des chefs-d’œuvre (Emer Shovlin)',
+      en: 'TALK: Sharks, Not Monsters but Masterpieces (Emer Shovlin)',
     },
     duration: { fr: 'Talk • 12 min', en: 'Talk • 12 min' },
     description: {
@@ -197,8 +197,8 @@ export const VIDEOS: VideoItem[] = [
     source: "30 Millions d'Amis",
     format: 'podcast',
     title: {
-      fr: 'PODCAST — Les requins sont nos amis !',
-      en: 'PODCAST — Why Sharks Are Our Ocean Allies',
+      fr: 'PODCAST : Les requins sont nos amis !',
+      en: 'PODCAST: Why Sharks Are Our Ocean Allies',
     },
     duration: { fr: 'Audio • 7 min', en: 'Audio • 7 min' },
     description: {

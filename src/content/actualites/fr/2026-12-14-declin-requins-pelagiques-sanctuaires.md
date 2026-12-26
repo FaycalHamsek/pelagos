@@ -21,9 +21,9 @@ En combinant cinquante années de séries chronologiques mondiales issues des p�
 
 ## Une pression multipliée par dix-huit en haute mer
 
-La cause première n'est pas un mystère : la pression de pêche relative en haute mer a été multipliée par **18** au cours du dernier demi-siècle. En conséquence, les trois quarts des espèces de requins et de raies océaniques figurent désormais dans les catégories menacées de la Liste Rouge de l'UICN — du requin mako (*En danger*) au requin marteau halicorne (*En danger critique*).
+La cause première n'est pas un mystère : la pression de pêche relative en haute mer a été multipliée par **18** au cours du dernier demi-siècle. En conséquence, les trois quarts des espèces de requins et de raies océaniques figurent désormais dans les catégories menacées de la Liste Rouge de l'UICN, du requin mako (*En danger*) au requin marteau halicorne (*En danger critique*).
 
-> "Là où des quotas scientifiques stricts et des interdictions de rétention ont été appliqués dans la durée, les courbes ont cessé de chuter — et certaines espèces, comme le grand requin blanc en Atlantique Nord-Ouest, montrent des signes mesurables de reprise."
+> "Là où des quotas scientifiques stricts et des interdictions de rétention ont été appliqués dans la durée, les courbes ont cessé de chuter, et certaines espèces, comme le grand requin blanc en Atlantique Nord-Ouest, montrent des signes mesurables de reprise."
 
 ## Des signaux d'espoir mesurables
 

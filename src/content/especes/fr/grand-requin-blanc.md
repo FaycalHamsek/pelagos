@@ -21,12 +21,12 @@ readingTimeMinutes: 8
 excerpt: "Prédateur ultime ou merveille de l'évolution mal comprise ? Plongez dans les eaux froides pour découvrir la véritable nature du Carcharodon carcharias, loin des stéréotypes hollywoodiens."
 heroImage: "../../../assets/images/grand-requin-blanc-hero.jpg"
 heroAlt: "Grand Requin Blanc nageant en pleine eau"
-heroCredit: "Wikimedia Commons — Carcharodon carcharias"
+heroCredit: "Wikimedia Commons · Carcharodon carcharias"
 cardImage: "../../../assets/images/grand-requin-blanc-hero.jpg"
 cardAlt: "Grand Requin Blanc"
 inlineImage: "../../../assets/images/biologie-hero.jpg"
 inlineAlt: "Silhouette hydrodynamique d'un grand requin pélagique"
-inlineCaption: "Hydrodynamisme pélagique — Photo : Diego Delso / Wikimedia Commons"
+inlineCaption: "Hydrodynamisme pélagique (Photo : Diego Delso / Wikimedia Commons)"
 silhouetteKey: "great-white"
 orderIndex: 1
 featured: true

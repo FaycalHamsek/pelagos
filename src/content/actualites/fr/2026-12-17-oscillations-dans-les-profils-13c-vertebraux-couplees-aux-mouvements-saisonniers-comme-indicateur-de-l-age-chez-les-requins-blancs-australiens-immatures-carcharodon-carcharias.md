@@ -31,7 +31,7 @@ Les individus suivis acoustiquement occupaient trois régions délimitées isoto
 
 - **Équipe de recherche** : Teah Grace Burke, C. Huveneers, P. A. Butcher, L. Meyer
 - **Institutions** : Deakin University · Flinders University · University of Windsor
-- **Revue et parution** : *Marine Biology* (2026-12-10) — accès libre (Open Access)
+- **Revue et parution** : *Marine Biology* (2026-12-10), accès libre (Open Access)
 - **Notions clés** : Carcharodon carcharias, estimation de l'âge, isotopes stables du carbone, déplacement saisonnier, télémétrie acoustique, côte est de l'Australie
 
 ## Enjeux pour les requins

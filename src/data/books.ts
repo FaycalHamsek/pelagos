@@ -58,7 +58,7 @@ export const BOOKS: BookItem[] = [
   {
     catalogNumber: '02',
     category: 'anatomie',
-    author: 'Collectif — Little Urban',
+    author: 'Collectif (Little Urban)',
     year: 2021,
     publisher: 'Little Urban',
     title: {
@@ -228,7 +228,7 @@ export const BOOKS: BookItem[] = [
     publisher: 'HarperOne',
     title: {
       fr: 'Emperors of the Deep : les gardiens des océans',
-      en: 'Emperors of the Deep: Sharks — The Ocean’s Most Mysterious, Most Misunderstood, and Most Important Guardians',
+      en: 'Emperors of the Deep: Sharks, the Ocean’s Most Mysterious, Most Misunderstood, and Most Important Guardians',
     },
     summary: {
       fr: 'Une enquête mondiale reliant la survie du requin mako, du marteau et du requin-tigre à la santé climatique de la planète.',

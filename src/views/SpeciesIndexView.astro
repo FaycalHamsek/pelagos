@@ -156,7 +156,7 @@ const versusItems = speciesList.map((s) => ({
             <option value="tous">{t.filterIucnAll}</option>
             {Object.values(iucnMeta).map((item) => (
               <option value={item.code}>
-                {item.code} — {item.label}
+                {item.code} · {item.label}
               </option>
             ))}
           </select>

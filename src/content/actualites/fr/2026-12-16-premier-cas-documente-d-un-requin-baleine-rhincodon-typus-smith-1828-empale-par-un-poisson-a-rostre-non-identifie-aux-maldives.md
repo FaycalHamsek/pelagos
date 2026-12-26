@@ -32,7 +32,7 @@ Malgré sa blessure, le requin-baleine a continué à se nourrir pendant l’obs
 ## Repères de la publication
 
 - **Équipe de recherche** : Francesca Romana Reinero, Martina BONATO, Sonia Aleotti, Andrea ROVELLI
-- **Revue et parution** : *Cahiers de biologie marine* (2026-12-11) — accès libre (Open Access)
+- **Revue et parution** : *Cahiers de biologie marine* (2026-12-11), accès libre (Open Access)
 - **Notions clés** : Rhincodon typus, poisson à rostre, interactions entre espèces, empalement, interactions prédateur-proie, Maldives
 
 ## Enjeux pour les requins

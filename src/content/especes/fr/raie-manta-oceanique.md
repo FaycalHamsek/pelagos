@@ -42,4 +42,4 @@ Pour se nourrir, elle déroule ses deux nageoires céphaliques en entonnoir afin
 
 ## Une géante vulnérable aux branchiospines convoitées
 
-Avec une gestation de 12 mois pour un seul petit tous les deux à cinq ans, la raie manta océanique ne peut absorber aucune exploitation commerciale. Classée **En danger (EN)** par l'UICN, elle subit la pêche ciblée pour ses plaques branchiales ainsi que les captures accidentelles dans les filets de haute mer — faisant de la création de grands sanctuaires pélagiques un levier décisif pour sa sauvegarde.
+Avec une gestation de 12 mois pour un seul petit tous les deux à cinq ans, la raie manta océanique ne peut absorber aucune exploitation commerciale. Classée **En danger (EN)** par l'UICN, elle subit la pêche ciblée pour ses plaques branchiales ainsi que les captures accidentelles dans les filets de haute mer, ce qui fait de la création de grands sanctuaires pélagiques un levier décisif pour sa sauvegarde.

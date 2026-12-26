@@ -33,7 +33,7 @@ This approach offers a scalable tool to improve spatial understanding of fishing
 
 - **Research team**: Luca Marsaglia, Samira Enajjar, Béchir Saïdi, Alice Sbrana
 - **Institutions**: University of Rome Tor Vergata · Global Fishing Watch · University of Carthage
-- **Journal & publication**: *Fisheries Research* (2026-12-22) — Open Access
+- **Journal & publication**: *Fisheries Research* (2026-12-22), Open Access
 - **Key concepts**: sharks, rays, elasmobranchs, bycatch, spatial mapping, tuna fisheries
 
 ## Why It Matters for Shark Science

@@ -34,7 +34,7 @@ Avec sa nageoire dorsale géante ponctuée de taches sombres, plus haute que son
 
 ## Une voile rétractable et des signaux lumineux
 
-Lorsqu'il accélère en ligne droite, le voilier replie intégralement sa dorsale dans un sillon le long de son dos afin de minimiser la résistance de l'eau : les estimations historiques évoquent des pointes jusqu'à **110 km/h**, tandis que les mesures biomécaniques modernes (*Svendsen et al., 2016*, tenant compte des limites de cavitation) situent sa vitesse soutenue en chasse autour de **35 à 55 km/h** — déjà fulgurante en milieu aquatique. Mais dès qu'il encercle une boule de sardines avec des dizaines de congénères, il déploie soudainement sa voile : celle-ci stabilise sa tête comme une quille et crée une barrière visuelle qui empêche les proies de s'échapper.
+Lorsqu'il accélère en ligne droite, le voilier replie intégralement sa dorsale dans un sillon le long de son dos afin de minimiser la résistance de l'eau : les estimations historiques évoquent des pointes jusqu'à **110 km/h**, tandis que les mesures biomécaniques modernes (*Svendsen et al., 2016*, tenant compte des limites de cavitation) situent sa vitesse soutenue en chasse autour de **35 à 55 km/h**, une allure déjà fulgurante en milieu aquatique. Mais dès qu'il encercle une boule de sardines avec des dizaines de congénères, il déploie soudainement sa voile : celle-ci stabilise sa tête comme une quille et crée une barrière visuelle qui empêche les proies de s'échapper.
 
 > "Au moment d'attaquer, les flancs du voilier s'illuminent de barres bleu cobalt et argentées en une fraction de seconde : un signal visuel qui prévient ses partenaires de son passage et désoriente le banc."
 

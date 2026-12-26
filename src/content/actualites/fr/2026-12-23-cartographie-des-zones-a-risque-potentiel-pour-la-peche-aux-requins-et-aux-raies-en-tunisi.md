@@ -33,7 +33,7 @@ Cette approche offre un outil évolutif permettant d’améliorer la compréhens
 
 - **Équipe de recherche** : Luca Marsaglia, Samira Enajjar, Béchir Saïdi, Alice Sbrana
 - **Institutions** : University of Rome Tor Vergata · Global Fishing Watch · University of Carthage
-- **Revue et parution** : *Fisheries Research* (2026-12-22) — accès libre (Open Access)
+- **Revue et parution** : *Fisheries Research* (2026-12-22), accès libre (Open Access)
 - **Notions clés** : requins, raies, élasmobranches, prises accessoires, cartographie spatiale, pêcheries thonières
 
 ## Enjeux pour les requins

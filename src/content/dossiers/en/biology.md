@@ -12,7 +12,7 @@ heroAlt: "Blue shark gliding through the Atlantic off the Azores"
 heroCredit: "Diego Delso / Wikimedia Commons (CC BY-SA 4.0)"
 inlineImage: "../../../assets/images/biologie-gills.jpg"
 inlineAlt: "Gill slits and anatomical profile of a sand tiger shark"
-inlineCaption: "Gill slits and streamlined anatomy — Photo: Wikimedia Commons"
+inlineCaption: "Gill slits and streamlined anatomy (Photo: Wikimedia Commons)"
 orderIndex: 1
 ---
 
@@ -43,7 +43,7 @@ Beyond sharp low-light vision, keen hearing, and legendary olfaction, sharks per
 
 <dl>
   <dt>Ampullae of Lorenzini</dt>
-  <dd>Gel-filled pores clustered across the snout and head that detect faint bioelectric fields—revealing even the hidden muscle twitches and heartbeats of prey buried beneath seafloor sand.</dd>
+  <dd>Gel-filled pores clustered across the snout and head that detect faint bioelectric fields, revealing even the hidden muscle twitches and heartbeats of prey buried beneath seafloor sand.</dd>
   <dt>The lateral line</dt>
   <dd>A pressure-sensitive canal running from head to tail along both flanks, capable of sensing subtle water vibrations from struggling fish hundreds of meters away in total darkness.</dd>
 </dl>
@@ -52,4 +52,4 @@ Beyond sharp low-light vision, keen hearing, and legendary olfaction, sharks per
 
 To breathe, oxygen-rich seawater must pass continuously over five to seven pairs of gill slits. Several fast pelagic species, including great whites and makos, rely on *ram ventilation*, swimming steadily with mouths slightly parted.
 
-To balance buoyancy without a swim bladder, sharks rely on an enormous liver rich in **squalene**—a low-density oil that can account for up to 30% of their total body mass, functioning as a built-in natural float.
+To balance buoyancy without a swim bladder, sharks rely on an enormous liver rich in **squalene**, a low-density oil that can account for up to 30% of their total body mass and functions as a built-in natural float.

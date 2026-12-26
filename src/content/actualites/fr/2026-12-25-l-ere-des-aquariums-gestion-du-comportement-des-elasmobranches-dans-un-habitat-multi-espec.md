@@ -33,7 +33,7 @@ L’entraînement a considérablement réduit les réactions indésirables de la
 
 - **Équipe de recherche** : Claudia Tay, Todd Jason McWhorter, Clement Yu Wei Koh, Kai Le Leong
 - **Institutions** : Adelaide University
-- **Revue et parution** : *Scientific Reports* (2026-12-22) — accès libre (Open Access)
+- **Revue et parution** : *Scientific Reports* (2026-12-22), accès libre (Open Access)
 - **Notions clés** : expositions d'aquarium, dressage par renforcement positif, requins, raies, poissons osseux, dressage au signal
 
 ## Enjeux pour les requins

@@ -26,17 +26,17 @@ cardImage: "../../../assets/images/requin-groenland-hero.jpg"
 cardAlt: "Greenland Shark"
 inlineImage: "../../../assets/images/requin-lutin-hero.jpg"
 inlineAlt: "Deep-sea shark ecosystem"
-inlineCaption: "Slow-motion survival in the deep ocean — Photo: Wikimedia Commons"
+inlineCaption: "Slow-motion survival in the deep ocean (Photo: Wikimedia Commons)"
 silhouetteKey: "greenland-shark"
 orderIndex: 6
 featured: false
 ---
 
-**Somniosus microcephalus**, the Greenland shark, is a quiet phantom of the Arctic abyss. Cruising the sub-zero waters of the North Atlantic and Polar Seas, this massive sleeper shark escaped close scientific scrutiny for centuries—until researchers uncovered an extraordinary record: it is the longest-lived vertebrate on Earth.
+**Somniosus microcephalus**, the Greenland shark, is a quiet phantom of the Arctic abyss. Cruising the sub-zero waters of the North Atlantic and Polar Seas, this massive sleeper shark escaped close scientific scrutiny for centuries, until researchers uncovered an extraordinary record: it is the longest-lived vertebrate on Earth.
 
 ## Time suspended beneath the ice
 
-In near-total darkness and water hovering between -1 °C and 2 °C, the Greenland shark's metabolism runs in slow motion. Cruising at barely 1 km/h, it ranks among the slowest large fishes in the sea—an extreme conservation of energy central to its extraordinary longevity.
+In near-total darkness and water hovering between -1 °C and 2 °C, the Greenland shark's metabolism runs in slow motion. Cruising at barely 1 km/h, it ranks among the slowest large fishes in the sea, practicing an extreme conservation of energy central to its extraordinary longevity.
 
 Using radiocarbon dating on the crystalline proteins locked inside its eye lenses, scientists estimated lifespans spanning **270 to 400 years**, potentially approaching half a millennium. Individuals swimming beneath Arctic pack ice today were already alive during the European Renaissance.
 

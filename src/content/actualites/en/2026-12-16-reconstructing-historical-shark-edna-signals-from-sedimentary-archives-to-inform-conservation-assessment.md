@@ -33,11 +33,11 @@ Species-specific dPCR assays identified a higher molecular signal for the Caribb
 
 - **Research team**: Sofia Frappi, Ricardo N. Alves, Ramona Marasco, Chuancheng Fu
 - **Institutions**: King Abdullah University of Science and Technology · Edith Cowan University · Kyungpook National University
-- **Journal & publication**: *Conservation Biology* (2026-12-12) — Open Access
+- **Journal & publication**: *Conservation Biology* (2026-12-12), Open Access
 - **Key concepts**: shark conservation, Carcharhinidae, tiger shark, nurse shark, Prionace glauca, Caribbean reef shark
 
 ## Why It Matters for Shark Science
 
-Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science—enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
+Genomic tools and environmental DNA (eDNA) are reshaping elasmobranch science, enabling researchers to trace cryptic or illegally traded species, map population connectivity, and guide conservation priorities with minimal disturbance.
 
 Full methodology, statistical tables, and primary datasets can be consulted directly in the peer-reviewed study linked at the top of this dispatch.

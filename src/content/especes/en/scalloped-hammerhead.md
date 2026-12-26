@@ -26,7 +26,7 @@ cardImage: "../../../assets/images/requin-marteau-detail.jpg"
 cardAlt: "Scalloped Hammerhead off Costa Rica"
 inlineImage: "../../../assets/images/requin-marteau-detail.jpg"
 inlineAlt: "Profile of a scalloped hammerhead shark"
-inlineCaption: "Sphyrna lewini off Costa Rica — Photo: Wikimedia Commons"
+inlineCaption: "Sphyrna lewini off Costa Rica (Photo: Wikimedia Commons)"
 silhouetteKey: "hammerhead"
 orderIndex: 2
 featured: true
@@ -36,14 +36,14 @@ featured: true
 
 ## The cephalofoil: a living radar
 
-The expanded head—called a **cephalofoil**—spreads an unusually dense array of ampullae of Lorenzini across a wide horizontal span. Acting like a biological metal detector, it enables the shark to triangulate with pinpoint accuracy the faint electric signals of stingrays buried under seafloor sediment.
+The expanded head, called a **cephalofoil**, spreads an unusually dense array of ampullae of Lorenzini across a wide horizontal span. Acting like a biological metal detector, it enables the shark to triangulate with pinpoint accuracy the faint electric signals of stingrays buried under seafloor sediment.
 
-> "Its flattened cranium is a triumph of evolutionary engineering—delivering 360-degree vision and an unmatched sixth sense."
+> "Its flattened cranium is a triumph of evolutionary engineering, delivering 360-degree vision and an unmatched sixth sense."
 
 Placing its eyes at the outer tips of the hammer also gives the scalloped hammerhead enhanced binocular vision and sweeping vertical awareness above and below its body, while providing extra lift for razor-sharp turns.
 
 ## A social giant in critical danger
 
-Unlike solitary apex predators, scalloped hammerheads gather in breathtaking daytime schools numbering hundreds of individuals around seamounts and oceanic islands such as Cocos, Malpelo, and the Galápagos. Recent field studies revealed they even "hold their breath"—closing their gill slits—during deep dives into frigid waters to conserve body heat.
+Unlike solitary apex predators, scalloped hammerheads gather in breathtaking daytime schools numbering hundreds of individuals around seamounts and oceanic islands such as Cocos, Malpelo, and the Galápagos. Recent field studies revealed they even "hold their breath" by closing their gill slits during deep dives into frigid waters to conserve body heat.
 
 Tragically, their predictable schooling behavior and prized fins have made them prime targets for industrial fisheries, pushing the species to **Critically Endangered** status.

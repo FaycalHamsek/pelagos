@@ -33,7 +33,7 @@ Une espèce inscrite à l’annexe I n’a pas de code propre, de sorte que l’
 
 - **Équipe de recherche** : Jorge Homero Rodríguez-Castro, Sandra Edith Olmeda-de la Fuente, Juventino Tovar-Ortíz, Itzel Rubí Rodríguez-de León
 - **Institutions** : Tecnológico Nacional de México
-- **Revue et parution** : *Fishes* (2026-12-16) — accès libre (Open Access)
+- **Revue et parution** : *Fishes* (2026-12-16), accès libre (Open Access)
 - **Notions clés** : élasmobranches, identification erronée des espèces, Annexe II de la CITES, Carcharhinidae, Sphyrnidae, aire de répartition géographique
 
 ## Enjeux pour les requins

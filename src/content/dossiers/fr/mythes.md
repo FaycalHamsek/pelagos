@@ -9,10 +9,10 @@ subtitle: "Depuis la sortie des « Dents de la Mer » en 1975, les requins sont 
 readingTimeMinutes: 6
 heroImage: "../../../assets/images/mythes-hero.jpg"
 heroAlt: "Requin gris de récif nageant calmement sous l'eau"
-heroCredit: "Wikimedia Commons — Carcharhinus amblyrhynchos"
+heroCredit: "Wikimedia Commons · Carcharhinus amblyrhynchos"
 inlineImage: "../../../assets/images/requin-pointes-noires-hero.jpg"
 inlineAlt: "Coexistence paisible avec les requins récifaux"
-inlineCaption: "Observer et comprendre plutôt que craindre — Photo : Wikimedia Commons"
+inlineCaption: "Observer et comprendre plutôt que craindre (Photo : Wikimedia Commons)"
 orderIndex: 3
 ---
 
@@ -30,7 +30,7 @@ La grande majorité des rares morsures recensées sont des **morsures exploratoi
 
 Cette affirmation n'est que très partiellement vraie. Elle concerne certaines espèces pélagiques rapides, comme le grand requin blanc ou le requin mako, qui dépendent de la *ventilation par choc* : elles doivent avancer bouche entrouverte pour forcer l'eau oxygénée à traverser leurs branchies.
 
-En revanche, une très grande partie des requins — notamment les espèces benthiques comme le requin nourrice ou le requin-zèbre — pratiquent le **pompage buccal**. Grâce à des muscles puissants situés dans les joues, ils aspirent l'eau activement tout en restant parfaitement immobiles sur le sable ou sous un récif.
+En revanche, une très grande partie des requins, notamment les espèces benthiques comme le requin nourrice ou le requin-zèbre, pratiquent le **pompage buccal**. Grâce à des muscles puissants situés dans les joues, ils aspirent l'eau activement tout en restant parfaitement immobiles sur le sable ou sous un récif.
 
 ## <span class="myth-label">Mythe N° 3</span>Les requins ne peuvent pas avoir de cancer
 

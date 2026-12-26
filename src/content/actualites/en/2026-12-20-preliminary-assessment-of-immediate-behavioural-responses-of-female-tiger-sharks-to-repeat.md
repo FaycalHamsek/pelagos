@@ -33,11 +33,11 @@ No aggressive behaviours, rapid escape responses, or turning movements toward th
 
 - **Research team**: Francesca Romana Reinero, Letizia Marsili, Guia Consales, Hassan Samir
 - **Institutions**: University of Siena · Istituto Zooprofilattico Sperimentale delle Venezie
-- **Journal & publication**: *Discover Conservation* (2026-12-09) — Open Access
+- **Journal & publication**: *Discover Conservation* (2026-12-09), Open Access
 - **Key concepts**: tiger shark, biopsy sampling, shark behavior, human-shark interactions, shark tourism, Ichthyology and Marine Biology
 
 ## Why It Matters for Shark Science
 
-Fine-scale behavioral studies—spanning foraging, diving patterns, and interspecific interactions—dismantle outdated myths and reveal sharks as ecologically sophisticated animals responding dynamically to their environment.
+Fine-scale behavioral studies (spanning foraging, diving patterns, and interspecific interactions) dismantle outdated myths and reveal sharks as ecologically sophisticated animals responding dynamically to their environment.
 
 Full methodology, statistical tables, and primary datasets can be consulted directly in the peer-reviewed study linked at the top of this dispatch.

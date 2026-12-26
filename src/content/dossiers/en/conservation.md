@@ -12,7 +12,7 @@ heroAlt: "Deep marine ecosystem beneath the surface"
 heroCredit: "NEOM / Unsplash"
 inlineImage: "../../../assets/images/conservation-reef.jpg"
 inlineAlt: "Protected coral reef biodiversity"
-inlineCaption: "Healthy coral reefs depend directly on intact predator populations — Photo: Wikimedia Commons"
+inlineCaption: "Healthy coral reefs depend directly on intact predator populations (Photo: Wikimedia Commons)"
 cta:
   heading: "Take Action"
   body: "Ocean conservation belongs to all of us. Support scientific and grassroots NGOs fighting overfishing and the international fin trade in Europe and worldwide."
@@ -33,7 +33,7 @@ Alongside targeted exploitation lies **industrial bycatch**: tens of millions of
 
 ## The domino effect: trophic cascades
 
-As apex predators at the top of marine food webs, sharks serve as quiet architects of ocean resilience—regulating prey abundance and removing sick or weakened individuals. Removing them triggers a *trophic cascade*.
+As apex predators at the top of marine food webs, sharks serve as quiet architects of ocean resilience, regulating prey abundance and removing sick or weakened individuals. Removing them triggers a *trophic cascade*.
 
 When large sharks vanish from a reef, mid-level predators surge in number and overconsume the herbivorous fish that graze algae off coral. Without herbivores, algae smothers living coral and vibrant reefs deteriorate into barren rubble. Protecting sharks directly safeguards an ocean that generates over half of Earth's oxygen.
 

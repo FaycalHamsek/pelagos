@@ -22,7 +22,7 @@ readingTimeMinutes: 6
 excerpt: "Maître absolu de l'osmorégulation, le requin-bouledogue est l'un des rarissimes grands squales capables de remonter les fleuves d'eau douce sur plusieurs milliers de kilomètres."
 heroImage: "../../../assets/images/requin-bouledogue-hero.jpg"
 heroAlt: "Requin-bouledogue massif nageant en eaux côtières"
-heroCredit: "Wikimedia Commons — Carcharhinus leucas"
+heroCredit: "Wikimedia Commons · Carcharhinus leucas"
 cardImage: "../../../assets/images/requin-bouledogue-hero.jpg"
 cardAlt: "Requin-Bouledogue"
 silhouetteKey: "bull-shark"
@@ -30,7 +30,7 @@ orderIndex: 13
 featured: false
 ---
 
-Trapue, puissante et dotée d'un museau court et large, la silhouette de **Carcharhinus leucas** tranche avec l'allure effilée des requins du grand large. Le requin-bouledogue — aussi appelé requin du Zambèze — règne sur un territoire unique : la frontière mouvante entre l'océan, les lagunes saumâtres et les fleuves d'eau douce.
+Trapue, puissante et dotée d'un museau court et large, la silhouette de **Carcharhinus leucas** tranche avec l'allure effilée des requins du grand large. Le requin-bouledogue, aussi appelé requin du Zambèze, règne sur un territoire unique : la frontière mouvante entre l'océan, les lagunes saumâtres et les fleuves d'eau douce.
 
 ## L'énigme physiologique de l'eau douce
 
@@ -42,4 +42,4 @@ Cette capacité hors norme offre aux femelles un avantage décisif : elles mette
 
 ## Un prédateur au carrefour des activités humaines
 
-Doté de l'une des forces de morsure les plus élevées rapportées à sa masse chez les poissons cartilagineux, le requin-bouledogue est opportuniste et chasse volontiers dans les eaux turbides grâce à son électroréception très fine. C'est précisément cette préférence pour les eaux côtières chaudes et peu profondes qui accroît ses rencontres avec l'homme — mais aussi sa vulnérabilité face à la pollution côtière, à la destruction des mangroves et à la surpêche artisanale.
+Doté de l'une des forces de morsure les plus élevées rapportées à sa masse chez les poissons cartilagineux, le requin-bouledogue est opportuniste et chasse volontiers dans les eaux turbides grâce à son électroréception très fine. C'est précisément cette préférence pour les eaux côtières chaudes et peu profondes qui accroît ses rencontres avec l'homme, mais aussi sa vulnérabilité face à la pollution côtière, à la destruction des mangroves et à la surpêche artisanale.

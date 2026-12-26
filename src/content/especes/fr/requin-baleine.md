@@ -26,7 +26,7 @@ cardImage: "../../../assets/images/requin-baleine-hero.jpg"
 cardAlt: "Requin Baleine"
 inlineImage: "../../../assets/images/requin-baleine-detail.jpg"
 inlineAlt: "Motif étoilé unique sur la peau du requin baleine"
-inlineCaption: "Constellation dermique unique à chaque individu — Photo : Unsplash"
+inlineCaption: "Constellation dermique unique à chaque individu (Photo : Unsplash)"
 silhouetteKey: "whale-shark"
 orderIndex: 3
 featured: true

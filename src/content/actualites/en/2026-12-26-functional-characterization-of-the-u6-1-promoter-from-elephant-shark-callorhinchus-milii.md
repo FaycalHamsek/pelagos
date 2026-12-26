@@ -33,7 +33,7 @@ No detectable cytotoxicity was observed under the tested conditions. EU6-1 reduc
 
 - **Research team**: Jiaqi Lin, Fengying Yan, Yuzhi Zhu, Leyao Lin
 - **Institutions**: Sun Yat-sen University · Qingdao National Laboratory for Marine Science and Technology · Southern Marine Science and Engineering Guangdong Laboratory (Zhuhai)
-- **Journal & publication**: *Animals* (2026-12-25) — Open Access
+- **Journal & publication**: *Animals* (2026-12-25), Open Access
 - **Key concepts**: U6 promoter, Callorhinchus milii, elephant shark, shRNA, RNA interference, TATA box
 
 ## Why It Matters for Shark Science

@@ -33,7 +33,7 @@ Aucune cytotoxicité détectable n’a été observée dans les conditions test�
 
 - **Équipe de recherche** : Jiaqi Lin, Fengying Yan, Yuzhi Zhu, Leyao Lin
 - **Institutions** : Sun Yat-sen University · Qingdao National Laboratory for Marine Science and Technology · Southern Marine Science and Engineering Guangdong Laboratory (Zhuhai)
-- **Revue et parution** : *Animals* (2026-12-25) — accès libre (Open Access)
+- **Revue et parution** : *Animals* (2026-12-25), accès libre (Open Access)
 - **Notions clés** : Promoteur U6, Callorhinchus milii, Requin-éléphant, ARNhap, ARN interférence, Boîte TATA
 
 ## Enjeux pour les requins

@@ -21,12 +21,12 @@ readingTimeMinutes: 5
 excerpt: "Sentinelle nerveuse des lagons turquoise, le Carcharhinus melanopterus patrouille parfois dans moins de trente centimètres d'eau pour veiller sur la santé des récifs."
 heroImage: "../../../assets/images/requin-pointes-noires-hero.jpg"
 heroAlt: "Requin à pointes noires dans le lagon de Moorea"
-heroCredit: "Wikimedia Commons — Carcharhinus melanopterus, Moorea"
+heroCredit: "Wikimedia Commons · Carcharhinus melanopterus, Moorea"
 cardImage: "../../../assets/images/requin-pointes-noires-hero.jpg"
 cardAlt: "Requin à Pointes Noires"
 inlineImage: "../../../assets/images/conservation-reef.jpg"
 inlineAlt: "Vie récifale de l'Indo-Pacifique"
-inlineCaption: "Les lagons coralliens, nurseries vitales des requins récifaux — Photo : Wikimedia Commons"
+inlineCaption: "Les lagons coralliens, nurseries vitales des requins récifaux (Photo : Wikimedia Commons)"
 silhouetteKey: "blacktip"
 orderIndex: 8
 featured: false
@@ -44,4 +44,4 @@ Cette sédentarité s'accompagne d'une vie sociale structurée : les individus f
 
 ## Un indicateur direct de la santé du corail
 
-Parce qu'il dépend étroitement des mangroves et des lagons peu profonds pour élever ses jeunes — véritables nurseries à l'abri des plus gros prédateurs —, le requin à pointes noires est directement exposé au blanchissement des coraux, à l'urbanisation littorale et à la surpêche côtière. Classé **Vulnérable**, il bénéficie heureusement de l'essor des grands sanctuaires marins comme celui de Polynésie française, où ses populations demeurent florissantes.
+Parce qu'il dépend étroitement des mangroves et des lagons peu profonds pour élever ses jeunes (véritables nurseries à l'abri des plus gros prédateurs), le requin à pointes noires est directement exposé au blanchissement des coraux, à l'urbanisation littorale et à la surpêche côtière. Classé **Vulnérable**, il bénéficie heureusement de l'essor des grands sanctuaires marins comme celui de Polynésie française, où ses populations demeurent florissantes.

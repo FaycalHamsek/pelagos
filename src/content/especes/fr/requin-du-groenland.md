@@ -26,7 +26,7 @@ cardImage: "../../../assets/images/requin-groenland-hero.jpg"
 cardAlt: "Requin du Groenland"
 inlineImage: "../../../assets/images/requin-lutin-hero.jpg"
 inlineAlt: "Faune des eaux profondes"
-inlineCaption: "La vie au ralenti dans les profondeurs océaniques — Photo : Wikimedia Commons"
+inlineCaption: "La vie au ralenti dans les profondeurs océaniques (Photo : Wikimedia Commons)"
 silhouetteKey: "greenland-shark"
 orderIndex: 6
 featured: false
@@ -50,4 +50,4 @@ Dans la nuit perpétuelle des profondeurs, la vision devient toutefois secondair
 
 ## Chair antigel et maturité centenaire
 
-Pour résister au froid polaire et aux pressions abyssales, ses tissus sont saturés en oxyde de triméthylamine (TMAO), un composé agissant comme antigel naturel et stabilisateur protéique, qui rend sa chair crue toxique sans fermentation traditionnelle. En raison de sa croissance infime — environ un centimètre par an —, le requin du Groenland n'atteint sa maturité sexuelle qu'autour de **150 ans**, rendant ses populations particulièrement sensibles au réchauffement arctique et aux captures accidentelles.
+Pour résister au froid polaire et aux pressions abyssales, ses tissus sont saturés en oxyde de triméthylamine (TMAO), un composé agissant comme antigel naturel et stabilisateur protéique, qui rend sa chair crue toxique sans fermentation traditionnelle. En raison de sa croissance infime (environ un centimètre par an), le requin du Groenland n'atteint sa maturité sexuelle qu'autour de **150 ans**, rendant ses populations particulièrement sensibles au réchauffement arctique et aux captures accidentelles.

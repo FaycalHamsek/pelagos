@@ -16,7 +16,7 @@ readingTimeMinutes: 4
 author: "Rédaction PELAGOS"
 heroImage: "../../../assets/images/requin-marteau-detail.jpg"
 heroAlt: "Requin marteau halicorne en pleine eau"
-heroCredit: "Wikimedia Commons — Sphyrna lewini"
+heroCredit: "Wikimedia Commons · Sphyrna lewini"
 pipelineSource: "editorial"
 ---
 
@@ -24,7 +24,7 @@ C'est une découverte qui a stupéfié les physiologistes marins : alors que les
 
 ## Des plongées à 800 mètres dans une eau à 5 °C
 
-En équipant des requins marteaux au large d'Hawaï de balises enregistrant simultanément profondeur, inclinaison, température ambiante et température musculaire interne, les chercheurs de l'Université d'Hawaï ont observé un paradoxe fascinant. Malgré des plongées répétées à plus de **800 mètres**, où l'eau chute autour de 5 °C, le cœur musculaire des requins restait étonnamment chaud — jusqu'à **20 °C d'écart** avec l'eau environnante.
+En équipant des requins marteaux au large d'Hawaï de balises enregistrant simultanément profondeur, inclinaison, température ambiante et température musculaire interne, les chercheurs de l'Université d'Hawaï ont observé un paradoxe fascinant. Malgré des plongées répétées à plus de **800 mètres**, où l'eau chute autour de 5 °C, le cœur musculaire des requins restait étonnamment chaud, avec jusqu'à **20 °C d'écart** par rapport à l'eau environnante.
 
 > "Les branchies agissent comme un radiateur géant : pour ne pas perdre sa chaleur dans le froid abyssal, le requin ferme littéralement ses volets branchiaux."
 

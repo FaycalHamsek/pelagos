@@ -215,7 +215,7 @@ export const SHARK_SANCTUARIES: SharkSanctuary[] = [
     y: 194,
     highlight: {
       fr: 'Plus grande réserve marine sans pêche d’Amérique du Nord : refuge des raies mantas géantes, thons et requins soyeux.',
-      en: 'North America’s largest no-take marine reserve—a sanctuary for giant manta rays, tunas, and pelagic sharks.',
+      en: 'North America’s largest no-take marine reserve, serving as a sanctuary for giant manta rays, tunas, and pelagic sharks.',
     },
   },
 ];

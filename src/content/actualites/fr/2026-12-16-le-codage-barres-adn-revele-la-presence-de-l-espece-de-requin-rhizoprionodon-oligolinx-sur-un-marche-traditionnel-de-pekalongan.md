@@ -33,7 +33,7 @@ Selon la Liste rouge de l’UICN, cette espèce est classée comme quasi menacé
 
 - **Équipe de recherche** : Sapto Andriyono, Chandra Trisna Pangestu, Laksmi Sulmartiwi, Heru Pramono
 - **Institutions** : Universitas Airlangga
-- **Revue et parution** : *Archivos de Zootecnia* (2026-12-11) — accès libre (Open Access)
+- **Revue et parution** : *Archivos de Zootecnia* (2026-12-11), accès libre (Open Access)
 - **Notions clés** : identification des espèces de requins, code-barres ADN, gène COI, marché aux poissons traditionnel, prises accessoires, Liste rouge de l’UICN
 
 ## Enjeux pour les requins

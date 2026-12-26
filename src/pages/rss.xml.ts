@@ -17,7 +17,7 @@ export async function generateLangRss(lang: Lang): Promise<string> {
   );
 
   return buildRssXml({
-    title: `PELAGOS — ${t.scienceDispatches}`,
+    title: `PELAGOS · ${t.scienceDispatches}`,
     description: t.scienceDispatchesSubtitle,
     siteUrl,
     feedPath: withBase(localizeRoute('rss', lang)),

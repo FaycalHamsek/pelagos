@@ -79,7 +79,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: { fr: 'Osmorégulation', en: 'Osmoregulation' },
     definition: {
       fr: 'Ensemble des mécanismes rénaux et hormonaux régulant l’équilibre en eau et en sels minéraux de l’organisme. Chez le requin-bouledogue, elle permet de passer sans danger de la mer aux fleuves d’eau douce.',
-      en: 'Kidney and hormonal regulation balancing internal water and salts—uniquely adaptable in bull sharks, letting them transition seamlessly into freshwater rivers.',
+      en: 'Kidney and hormonal regulation balancing internal water and salts, uniquely adaptable in bull sharks so they can transition seamlessly into freshwater rivers.',
     },
     exampleSpecies: { fr: 'Requin-bouledogue', en: 'Bull shark' },
   },
@@ -119,7 +119,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: { fr: 'Convergence évolutive', en: 'Convergent evolution' },
     definition: {
       fr: 'Phénomène par lequel des lignées très éloignées (comme les requins lamnidés et les thons rouges, séparés depuis 420 millions d’années) développent indépendamment les mêmes solutions anatomiques face aux contraintes de la haute mer.',
-      en: 'Independent evolution of remarkably similar anatomy and warm-blooded physiology in distantly related lineages—such as lamnid sharks and bluefin tuna—shaped by open-ocean physics.',
+      en: 'Independent evolution of remarkably similar anatomy and warm-blooded physiology in distantly related lineages (such as lamnid sharks and bluefin tuna) shaped by open-ocean physics.',
     },
     exampleSpecies: { fr: 'Requin mako & thon rouge', en: 'Shortfin mako & Atlantic bluefin tuna' },
   },
@@ -167,7 +167,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: { fr: 'Finning (pêche aux ailerons)', en: 'Shark finning' },
     definition: {
       fr: 'Pratique consistant à trancher les nageoires d’un requin en mer puis à rejeter la carcasse par-dessus bord. Interdite dans les eaux européennes mais encore présente dans certaines zones de haute mer mal contrôlées.',
-      en: 'Practice of slicing off a shark’s fins at sea and discarding the body overboard—banned in EU waters but still occurring across poorly monitored high-seas fisheries.',
+      en: 'Practice of slicing off a shark’s fins at sea and discarding the body overboard. Banned in EU waters, it still occurs across poorly monitored high-seas fisheries.',
     },
   },
   {
@@ -176,7 +176,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: { fr: 'Prises accessoires (Bycatch)', en: 'Bycatch' },
     definition: {
       fr: 'Captures accidentelles d’espèces non ciblées (requins bleus, raies mantas, tortues, jeunes espadons) dans les palangres, filets dérivants et sennes de la pêche industrielle.',
-      en: 'Unintended capture of non-target marine life—including blue sharks, manta rays, sea turtles, and juvenile swordfish—in industrial longlines and nets.',
+      en: 'Unintended capture of non-target marine life (including blue sharks, manta rays, sea turtles, and juvenile swordfish) in industrial longlines and nets.',
     },
   },
   {
@@ -240,8 +240,8 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'anatomie',
     term: { fr: 'Rostre (épée pélagique)', en: 'Rostrum (pelagic bill)' },
     definition: {
-      fr: 'Prolongement osseux de la mâchoire supérieure — plat et tranchant chez l’espadon, cylindrique et rugueux chez le makaire et le voilier — utilisé par coups latéraux pour assommer les proies.',
-      en: 'Elongated bony extension of the upper jaw—flat and blade-like in swordfish, rounded in marlins and sailfish—used to slash and stun schooling prey.',
+      fr: 'Prolongement osseux de la mâchoire supérieure (plat et tranchant chez l’espadon, cylindrique et rugueux chez le makaire et le voilier) utilisé par coups latéraux pour assommer les proies.',
+      en: 'Elongated bony extension of the upper jaw (flat and blade-like in swordfish, rounded in marlins and sailfish) used to slash and stun schooling prey.',
     },
     exampleSpecies: { fr: 'Espadon, Voilier, Makaire bleu', en: 'Swordfish, Sailfish, Blue marlin' },
   },
@@ -270,7 +270,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: { fr: 'Palangre pélagique (longline)', en: 'Pelagic longline' },
     definition: {
       fr: 'Engin de pêche industrielle pouvant déployer des dizaines de kilomètres de ligne et des milliers d’hameçons en haute mer ; principale source de prises accessoires de requins, makaires et tortues.',
-      en: 'Industrial fishing gear deploying tens of kilometers of mainline and thousands of baited hooks across open seas—the primary driver of pelagic shark and billfish bycatch.',
+      en: 'Industrial fishing gear deploying tens of kilometers of mainline and thousands of baited hooks across open seas, and the primary driver of pelagic shark and billfish bycatch.',
     },
   },
 ];

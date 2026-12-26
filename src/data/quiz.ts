@@ -45,7 +45,7 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
     answer: false,
     explanation: {
       fr: 'Faux : des dizaines de tumeurs bénignes et malignes (y compris des chondromes du cartilage) ont été scientifiquement documentées chez de nombreuses espèces de requins.',
-      en: 'False: dozens of benign and malignant tumors—including tumors of the cartilage itself—have been scientifically documented across multiple shark species.',
+      en: 'False: dozens of benign and malignant tumors (including tumors of the cartilage itself) have been scientifically documented across multiple shark species.',
     },
     source: 'Cancer Research / Ostrander et al.',
   },
@@ -60,7 +60,7 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
       fr: 'Vrai : la datation au radiocarbone du noyau du cristallin a révélé des espérances de vie estimées entre 270 et 400 ans, faisant de Somniosus microcephalus le vertébré le plus longévif connu.',
       en: 'True: radiocarbon dating of eye-lens proteins revealed estimated lifespans of 270 to 400 years, making Somniosus microcephalus the longest-lived vertebrate known to science.',
     },
-    source: 'Science — Nielsen et al. (2016)',
+    source: 'Science, Nielsen et al. (2016)',
   },
   {
     id: 'hammerhead-breath',
@@ -73,7 +73,7 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
       fr: 'Vrai : des capteurs biologiques posés à Hawaï ont prouvé qu’il suspend sa ventilation branchiale jusqu’à 20 minutes dans les eaux froides à 800 m pour éviter que son sang ne se refroidisse.',
       en: 'True: biologgers deployed off Hawaii proved they shut gill ventilation for up to 20 minutes during 800 m dives into frigid water to preserve core body heat.',
     },
-    source: 'Science — Royer et al. (2023)',
+    source: 'Science, Royer et al. (2023)',
   },
   {
     id: 'human-prey',
@@ -99,7 +99,7 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
       fr: 'Vrai : la parthénogenèse a été confirmée génétiquement chez le requin-zèbre (Stegostoma tigrinum) ainsi que chez quelques autres espèces de requins.',
       en: 'True: parthenogenesis has been genetically confirmed in zebra sharks (Stegostoma tigrinum) as well as a handful of other elasmobranch species.',
     },
-    source: 'Scientific Reports — Dudgeon et al. (2017)',
+    source: 'Scientific Reports, Dudgeon et al. (2017)',
   },
   {
     id: 'swordfish-brain-heater',
@@ -112,7 +112,7 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
       fr: 'Vrai : ce radiateur biologique multiplie par dix la vitesse de traitement visuel de sa rétine, lui permettant de traquer des calmars rapides dans l’obscurité glaciale.',
       en: 'True: this cranial heater boosts retinal flicker-fusion speed more than tenfold, giving swordfish sharp vision against agile deep-sea squid.',
     },
-    source: 'Journal of Experimental Biology — Fritsches et al.',
+    source: 'Journal of Experimental Biology, Fritsches et al.',
   },
   {
     id: 'manta-brain-ratio',
@@ -125,7 +125,7 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
       fr: 'Vrai : son cerveau particulièrement développé dans les zones liées à l’apprentissage et à la mémoire sociale lui permet même de montrer des comportements d’auto-reconnaissance face à un miroir.',
       en: 'True: its enlarged forebrain supports complex memory, curiosity, and even mirror self-recognition behaviors rarely seen outside mammals and birds.',
     },
-    source: 'Journal of Ethology — Ari & D’Agostino (2016)',
+    source: 'Journal of Ethology, Ari & D’Agostino (2016)',
   },
   {
     id: 'sailfish-skewers',
@@ -138,7 +138,7 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
       fr: 'Faux : des caméras haute vitesse ont montré qu’ils donnent de brusques coups latéraux (tapping et slashing) dans les bancs de sardines pour isoler et assommer leurs proies sans les empaler.',
       en: 'False: high-speed underwater footage proved they slash and tap sideways through baitballs to stun or isolate prey rather than skewering them straight on.',
     },
-    source: 'Proceedings of the Royal Society B — Domenici et al.',
+    source: 'Proceedings of the Royal Society B, Domenici et al.',
   },
   {
     id: 'lemon-philopatry',
@@ -151,7 +151,7 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
       fr: 'Vrai : 19 années d’analyses ADN aux Bahamas (Bimini) ont prouvé cette philopatrie natale remarquable, soulignant l’importance vitale de protéger les mangroves côtières.',
       en: 'True: a 19-year DNA study in Bimini proved strong natal philopatry, demonstrating why protecting coastal mangrove nurseries is essential.',
     },
-    source: 'Molecular Ecology — Feldheim et al. (2014)',
+    source: 'Molecular Ecology, Feldheim et al. (2014)',
   },
   {
     id: 'oceanic-whitetip-abundant',
@@ -164,7 +164,7 @@ export const MYTH_QUIZ_QUESTIONS: MythQuizQuestion[] = [
       fr: 'Faux : bien qu’il l’ait été au milieu du XXe siècle, la pêche palangrière industrielle et le commerce des ailerons ont réduit ses populations de plus de 90 % ; il est désormais En danger critique (CR).',
       en: 'False: while once extraordinarily abundant in the mid-20th century, industrial longlines and the fin trade reduced populations by over 90%, leaving it Critically Endangered (CR).',
     },
-    source: 'IUCN Red List / Nature — Pacoureau et al. (2021)',
+    source: 'IUCN Red List / Nature, Pacoureau et al. (2021)',
   },
 ];
 
@@ -191,7 +191,7 @@ export function evaluateQuizScore(score: number, total: number, lang: Lang): Qui
       message:
         lang === 'fr'
           ? 'Aucun cliché hollywoodien ne vous résiste : vous maîtrisez la réalité scientifique des squales.'
-          : 'No Hollywood myth gets past you—you see sharks clearly through the lens of marine science.',
+          : 'No Hollywood myth gets past you: you see sharks clearly through the lens of marine science.',
     };
   }
 
@@ -205,7 +205,7 @@ export function evaluateQuizScore(score: number, total: number, lang: Lang): Qui
       message:
         lang === 'fr'
           ? 'Solide intuition scientifique ! Quelques subtilités abyssales méritent encore une plongée dans l’Atlas.'
-          : 'Strong scientific instincts—just a few deep-sea surprises left to explore in the Atlas.',
+          : 'Strong scientific instincts, with just a few deep-sea surprises left to explore in the Atlas.',
     };
   }
 

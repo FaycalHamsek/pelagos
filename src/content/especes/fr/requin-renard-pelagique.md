@@ -22,7 +22,7 @@ readingTimeMinutes: 6
 excerpt: "Reconnaissable à sa nageoire caudale en forme de faux aussi longue que son corps, le requin-renard pélagique chasse en assommant des bancs entiers d'un coup de fouet supersonique."
 heroImage: "../../../assets/images/requin-renard-hero.jpg"
 heroAlt: "Requin-renard pélagique glissant dans les eaux bleues de l'Indo-Pacifique"
-heroCredit: "Wikimedia Commons — Alopias pelagicus"
+heroCredit: "Wikimedia Commons · Alopias pelagicus"
 cardImage: "../../../assets/images/requin-renard-hero.jpg"
 cardAlt: "Requin-Renard Pélagique"
 silhouetteKey: "thresher"

@@ -31,7 +31,7 @@ Social media videos and fish market sampling from Oman and Kuwait provide the fi
 
 - **Research team**: Alec B. M. Moore, Gavin J. P. Naylor
 - **Institutions**: Bangor University · Florida Museum of Natural History
-- **Journal & publication**: *Conservation Science and Practice* (2026-12-11) — Open Access
+- **Journal & publication**: *Conservation Science and Practice* (2026-12-11), Open Access
 - **Key concepts**: elasmobranch conservation, data-scarce regions, Oman, Kuwait, social media records, species persistence
 
 ## Why It Matters for Shark Science

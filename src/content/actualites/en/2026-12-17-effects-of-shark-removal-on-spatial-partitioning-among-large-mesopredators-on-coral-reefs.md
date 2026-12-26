@@ -33,7 +33,7 @@ There was little evidence of temporal partitioning. Both species were most activ
 
 - **Research team**: Laura-Marie Dehne, Luciana Cerqueira Ferreira, Conrad W. Speed, Robert G. Harcourt
 - **Institutions**: The University of Western Australia · Australian Institute of Marine Science · Macquarie University
-- **Journal & publication**: *Marine Biology* (2026-12-10) — Open Access
+- **Journal & publication**: *Marine Biology* (2026-12-10), Open Access
 - **Key concepts**: spatial partitioning, grey reef shark, Carcharhinus amblyrhynchos, Lutjanus bohar, coral reefs, habitat use
 
 ## Why It Matters for Shark Science

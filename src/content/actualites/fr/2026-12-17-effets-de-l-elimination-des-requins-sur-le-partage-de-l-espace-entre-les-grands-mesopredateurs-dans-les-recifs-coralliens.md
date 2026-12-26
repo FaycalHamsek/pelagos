@@ -33,7 +33,7 @@ Il y avait peu d’indications d’un cloisonnement temporel. Les deux espèces 
 
 - **Équipe de recherche** : Laura-Marie Dehne, Luciana Cerqueira Ferreira, Conrad W. Speed, Robert G. Harcourt
 - **Institutions** : The University of Western Australia · Australian Institute of Marine Science · Macquarie University
-- **Revue et parution** : *Marine Biology* (2026-12-10) — accès libre (Open Access)
+- **Revue et parution** : *Marine Biology* (2026-12-10), accès libre (Open Access)
 - **Notions clés** : compartimentation spatiale, requin gris de récif, Carcharhinus amblyrhynchos, Lutjanus bohar, récifs coralliens, utilisation de l’habitat
 
 ## Enjeux pour les requins

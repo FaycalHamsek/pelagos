@@ -34,7 +34,7 @@ Surnommé « le loup de haute mer » pour sa tendance à se regrouper par taille
 
 ## Un planeur transocéanique
 
-Avec son corps extrêmement élancé et ses très longues nageoires pectorales en forme de faux, le requin peau bleue est conçu comme un planeur marin. Plutôt que de dépenser son énergie en battements rapides, il exploite les grands gyres océaniques — comme le Gulf Stream — pour parcourir jusqu'à **9 000 kilomètres** lors d'une seule boucle migratoire entre l'Europe, les Açores et les côtes américaines.
+Avec son corps extrêmement élancé et ses très longues nageoires pectorales en forme de faux, le requin peau bleue est conçu comme un planeur marin. Plutôt que de dépenser son énergie en battements rapides, il exploite les grands gyres océaniques, comme le Gulf Stream, pour parcourir jusqu'à **9 000 kilomètres** lors d'une seule boucle migratoire entre l'Europe, les Açores et les côtes américaines.
 
 > "Les balises satellites ont révélé que le peau bleue plonge quotidiennement dans les tourbillons chauds mésopélagiques jusqu'à 600 mètres pour y surprendre des calmars profonds."
 
@@ -42,4 +42,4 @@ Cette alternance entre eaux de surface et couches crépusculaires fait de lui un
 
 ## Le requin le plus pêché au monde
 
-Sa fécondité relativement élevée — les femelles peuvent porter de 25 à plus de 50 petits — lui a longtemps permis de mieux résister que d'autres espèces pélagiques. Pourtant, avec environ **10 à 20 millions d'individus** capturés chaque année par les flottes palangrières ciblant le thon et l'espadon, ses populations montrent un déclin marqué, notamment en Méditerranée où il est jugé en danger critique.
+Sa fécondité relativement élevée (les femelles peuvent porter de 25 à plus de 50 petits) lui a longtemps permis de mieux résister que d'autres espèces pélagiques. Pourtant, avec environ **10 à 20 millions d'individus** capturés chaque année par les flottes palangrières ciblant le thon et l'espadon, ses populations montrent un déclin marqué, notamment en Méditerranée où il est jugé en danger critique.

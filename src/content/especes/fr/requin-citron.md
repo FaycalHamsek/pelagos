@@ -38,7 +38,7 @@ Contrairement au mythe du chasseur solitaire, les jeunes requins-citrons grandis
 
 > « Après près de quinze ans passés au large, les femelles adultes retrouvent avec une précision remarquable la mangrove exacte où elles sont nées pour y mettre bas leur propre portée. »
 
-Cette fidélité génétique au site de naissance — appelée **philopatrie natale** — explique pourquoi la destruction d'une seule mangrove côtière peut fragiliser toute une génération de requins sur des centaines de kilomètres.
+Cette fidélité génétique au site de naissance, appelée **philopatrie natale**, explique pourquoi la destruction d'une seule mangrove côtière peut fragiliser toute une génération de requins sur des centaines de kilomètres.
 
 ## Un équilibre menacé sur les littoraux
 

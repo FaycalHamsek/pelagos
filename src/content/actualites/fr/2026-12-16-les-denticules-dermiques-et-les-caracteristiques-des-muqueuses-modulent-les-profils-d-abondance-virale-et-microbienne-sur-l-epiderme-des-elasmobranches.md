@@ -33,7 +33,7 @@ Nous démontrons l’existence d’une synergie potentielle entre la morphologie
 
 - **Équipe de recherche** : Ryan D. Hesse, Emma N. Kerr, Michael P. Doane, Jasmine Ascensio
 - **Institutions** : Flinders University · South Australian Research and Development Institute · New South Wales Department of Primary Industries
-- **Revue et parution** : *npj Viruses* (2026-12-15) — accès libre (Open Access)
+- **Revue et parution** : *npj Viruses* (2026-12-15), accès libre (Open Access)
 - **Notions clés** : élasmobranches, requins, raies, denticules, mucus, abondance virale
 
 ## Enjeux pour les requins

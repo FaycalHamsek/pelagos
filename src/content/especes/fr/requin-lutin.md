@@ -21,12 +21,12 @@ readingTimeMinutes: 6
 excerpt: "Seul survivant d'une lignée vieille de 125 millions d'années, le Mitsukurina owstoni surgit des ténèbres avec un rostre en spatule et une mâchoire catapulte unique au monde."
 heroImage: "../../../assets/images/requin-lutin-hero.jpg"
 heroAlt: "Requin lutin au rostre allongé et teinte rosée"
-heroCredit: "Wikimedia Commons — Mitsukurina owstoni"
+heroCredit: "Wikimedia Commons · Mitsukurina owstoni"
 cardImage: "../../../assets/images/requin-lutin-hero.jpg"
 cardAlt: "Requin Lutin"
 inlineImage: "../../../assets/images/requin-groenland-hero.jpg"
 inlineAlt: "Habitants des profondeurs océaniques"
-inlineCaption: "Les abysses, ultime sanctuaire des lignées anciennes — Photo : NOAA / Wikimedia Commons"
+inlineCaption: "Les abysses, ultime sanctuaire des lignées anciennes (Photo : NOAA / Wikimedia Commons)"
 silhouetteKey: "goblin-shark"
 orderIndex: 10
 featured: false
@@ -36,11 +36,11 @@ Le **Mitsukurina owstoni**, surnommé requin lutin, semble tout droit sorti d'un
 
 ## La mâchoire la plus rapide des abysses
 
-Dans les grands fonds où la nourriture est rare et où chaque calorie compte, le requin lutin ne gaspille aucune énergie à poursuivre ses proies. Son corps mou, ses nageoires arrondies et sa teinte rosée translucide — due aux vaisseaux sanguins visibles sous une peau presque dépourvue de pigments — trahissent un nageur lent, presque immobile dans l'obscurité.
+Dans les grands fonds où la nourriture est rare et où chaque calorie compte, le requin lutin ne gaspille aucune énergie à poursuivre ses proies. Son corps mou, ses nageoires arrondies et sa teinte rosée translucide (due aux vaisseaux sanguins visibles sous une peau presque dépourvue de pigments) trahissent un nageur lent, presque immobile dans l'obscurité.
 
 > "Là où la lumière disparaît, le requin lutin remplace la course-poursuite par un piège balistique d'une précision millimétrique."
 
-Son arme secrète est une **mâchoire hyper-protractile**, reliée au crâne par des ligaments élastiques tendus comme une fronde. Lorsqu'une proie frôle son long rostre aplati — tapissé d'ampoules de Lorenzini servant d'antenne électromagnétique —, sa mâchoire est projetée vers l'avant à plus de **3 mètres par seconde**, saisissant poissons abyssaux et calmars avant même qu'ils ne perçoivent le mouvement.
+Son arme secrète est une **mâchoire hyper-protractile**, reliée au crâne par des ligaments élastiques tendus comme une fronde. Lorsqu'une proie frôle son long rostre aplati, tapissé d'ampoules de Lorenzini servant d'antenne électromagnétique, sa mâchoire est projetée vers l'avant à plus de **3 mètres par seconde**, saisissant poissons abyssaux et calmars avant même qu'ils ne perçoivent le mouvement.
 
 ## Un témoin discret de l'histoire profonde
 

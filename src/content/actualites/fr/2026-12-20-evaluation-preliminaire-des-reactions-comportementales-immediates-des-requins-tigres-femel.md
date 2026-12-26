@@ -33,11 +33,11 @@ Aucune réaction observable n’a été constatée dans 67 % des tentatives ( n 
 
 - **Équipe de recherche** : Francesca Romana Reinero, Letizia Marsili, Guia Consales, Hassan Samir
 - **Institutions** : University of Siena · Istituto Zooprofilattico Sperimentale delle Venezie
-- **Revue et parution** : *Discover Conservation* (2026-12-09) — accès libre (Open Access)
+- **Revue et parution** : *Discover Conservation* (2026-12-09), accès libre (Open Access)
 - **Notions clés** : requin-tigre, prélèvement de biopsie, comportement des requins, interactions homme-requin, tourisme lié aux requins, ichthyologie et biologie marine
 
 ## Enjeux pour les requins
 
-L'observation fine des comportements — chasse, déplacements verticaux, interactions interspécifiques ou stratégies d'évitement — démonte les clichés tenaces sur les squales et révèle des animaux aux décisions écologiques complexes.
+L'observation fine des comportements (chasse, déplacements verticaux, interactions interspécifiques ou stratégies d'évitement) démonte les clichés tenaces sur les squales et révèle des animaux aux décisions écologiques complexes.
 
 L'article scientifique complet, incluant les protocoles détaillés, les figures et les jeux de données primaires, est directement accessible via la référence originale citée en tête de chronique.

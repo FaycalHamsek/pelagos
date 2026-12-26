@@ -22,7 +22,7 @@ readingTimeMinutes: 6
 excerpt: "A physiological master of osmoregulation, the bull shark is one of the very few large sharks able to swim thousands of kilometers upstream into freshwater rivers."
 heroImage: "../../../assets/images/requin-bouledogue-hero.jpg"
 heroAlt: "Stocky bull shark patrolling warm coastal waters"
-heroCredit: "Wikimedia Commons — Carcharhinus leucas"
+heroCredit: "Wikimedia Commons · Carcharhinus leucas"
 cardImage: "../../../assets/images/requin-bouledogue-hero.jpg"
 cardAlt: "Bull Shark"
 silhouetteKey: "bull-shark"
@@ -34,7 +34,7 @@ Heavy-shouldered, blunt-snouted, and extraordinarily powerful, **Carcharhinus le
 
 ## Solving the Freshwater Paradox
 
-Most marine sharks rely on high concentrations of urea and salts in their blood to match seawater; entering freshwater would rapidly flood their cells through osmosis. The bull shark re-engineers its own kidney chemistry on the fly—cutting blood urea concentrations in half, halting salt excretion in its rectal gland, and boosting dilute urine output twentyfold.
+Most marine sharks rely on high concentrations of urea and salts in their blood to match seawater; entering freshwater would rapidly flood their cells through osmosis. The bull shark re-engineers its own kidney chemistry on the fly, cutting blood urea concentrations in half, halting salt excretion in its rectal gland, and boosting dilute urine output twentyfold.
 
 > "Bull sharks have been recorded more than 3,700 kilometers inland up the Amazon River, as well as deep inside the Mississippi River and Lake Nicaragua."
 

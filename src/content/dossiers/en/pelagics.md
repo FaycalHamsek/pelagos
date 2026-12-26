@@ -9,20 +9,20 @@ subtitle: "How lamnid sharks, swordfish, sailfish, bluefin tuna, and giant manta
 readingTimeMinutes: 7
 heroImage: "../../../assets/images/espadon-hero.jpg"
 heroAlt: "Swordfish gliding through deep open-ocean blue water"
-heroCredit: "Wikimedia Commons — Xiphias gladius"
+heroCredit: "Wikimedia Commons · Xiphias gladius"
 inlineImage: "../../../assets/images/voilier-hero.jpg"
 inlineAlt: "Indo-Pacific sailfish flaring its dorsal fin"
-inlineCaption: "Indo-Pacific sailfish hunting in open water — Photo: Ifremer / Wikimedia Commons (CC BY 4.0)"
+inlineCaption: "Indo-Pacific sailfish hunting in open water (Photo: Ifremer / Wikimedia Commons, CC BY 4.0)"
 orderIndex: 4
 ---
 
-Beyond the continental shelf begins Earth's largest living space: the **pelagic open ocean**. It is a boundless three-dimensional wilderness with no shelter and no fixed landmarks, where distances span thousands of kilometers and prey gathers in fast-moving shoals. To thrive there, lineages separated by more than **420 million years of evolution**—cartilaginous sharks on one side, bony swordfish, sailfish, and bluefin tuna on the other—converged on virtually identical physical blueprints.
+Beyond the continental shelf begins Earth's largest living space: the **pelagic open ocean**. It is a boundless three-dimensional wilderness with no shelter and no fixed landmarks, where distances span thousands of kilometers and prey gathers in fast-moving shoals. To thrive there, lineages separated by more than **420 million years of evolution** (cartilaginous sharks on one side, bony swordfish, sailfish, and bluefin tuna on the other) converged on virtually identical physical blueprints.
 
 ## The Triumph of Convergent Evolution
 
 Place a shortfin mako shark (*Isurus oxyrinchus*) beside an Atlantic bluefin tuna (*Thunnus thynnus*): both share the same teardrop fuselage, lateral stabilizing keels, stiff crescent-shaped tail fin, and obligate continuous swimming (*ram ventilation*).
 
-> "Confronted by the unforgiving physics of fluid dynamics, the open ocean permits only a handful of optimal shapes—whether you are built of cartilage or bone."
+> "Confronted by the unforgiving physics of fluid dynamics, the open ocean permits only a handful of optimal shapes, whether you are built of cartilage or bone."
 
 This **convergent evolution** reaches deep into their circulatory systems. Whereas 99% of fishes remain cold-blooded, lamnid sharks (great white, mako) and bluefin tuna independently evolved counter-current vascular heat exchangers (*rete mirabile*) that keep their core swimming muscles **10 to 20 °C warmer** than the frigid seas they patrol.
 
@@ -43,4 +43,4 @@ Across the great pelagics, internal heat and hydrodynamics are fine-tuned to eac
 
 ## Migratory Highways Without Borders
 
-None of these ocean giants recognize national maritime boundaries. A single blue shark, swordfish, or bluefin tuna may cross ten national Exclusive Economic Zones and vast stretches of the high seas within a single year. Yet the remarkable recovery of Atlantic bluefin tuna proves that science-driven international governance—enforced quotas, satellite tracking, and bycatch mitigation—delivers real results whenever nations act together.
+None of these ocean giants recognize national maritime boundaries. A single blue shark, swordfish, or bluefin tuna may cross ten national Exclusive Economic Zones and vast stretches of the high seas within a single year. Yet the remarkable recovery of Atlantic bluefin tuna proves that science-driven international governance (enforced quotas, satellite tracking, and bycatch mitigation) delivers real results whenever nations act together.

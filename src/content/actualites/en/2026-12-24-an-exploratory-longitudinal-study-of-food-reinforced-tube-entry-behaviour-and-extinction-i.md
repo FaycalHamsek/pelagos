@@ -2,7 +2,7 @@
 lang: "en"
 slug: "2026-12-24-an-exploratory-longitudinal-study-of-food-reinforced-tube-entry-behaviour-and-extinction-i"
 translationKey: "2026-12-24-an-exploratory-longitudinal-study-of-food-reinfo"
-title: "How Epaulette Sharks Learn—and Unlearn—Food-Rewarded Tasks Over Time"
+title: "How Epaulette Sharks Learn and Unlearn Food-Rewarded Tasks Over Time"
 publishedAt: "2026-12-24"
 summary: "Learning enables sharks to adjust their behaviour to changing conditions across marine, estuarine and freshwater habitats. This exploratory study examined food-reinforced tube-entry behaviour in the epaulette shark (Hemiscyllium ocellatum) across acquisition, extinction, reacquisition and re-extinction phases."
 sourceName: "Journal of Zoological and Botanical Gardens"
@@ -33,7 +33,7 @@ Afternoon sessions had a lower instantaneous entry hazard than morning sessions 
 
 - **Research team**: Calliste Toulouse, Camilla Croci, Giulia Torri, Francesca Romana Reinero
 - **Institutions**: Université des Antilles et de la Guyane · Université des Antilles · University of Genoa
-- **Journal & publication**: *Journal of Zoological and Botanical Gardens* (2026-12-23) — Open Access
+- **Journal & publication**: *Journal of Zoological and Botanical Gardens* (2026-12-23), Open Access
 - **Key concepts**: epaulette shark, Hemiscyllium ocellatum, food reinforcement, extinction, reacquisition, operant conditioning
 
 ## Why It Matters for Shark Science

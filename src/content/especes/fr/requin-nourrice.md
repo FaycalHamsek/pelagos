@@ -26,7 +26,7 @@ cardImage: "../../../assets/images/requin-nourrice-hero.jpg"
 cardAlt: "Requin Nourrice"
 inlineImage: "../../../assets/images/biologie-gills.jpg"
 inlineAlt: "Détail des fentes branchiales d'un requin côtier"
-inlineCaption: "Système branchial et pompage buccal — Photo : Wikimedia Commons"
+inlineCaption: "Système branchial et pompage buccal (Photo : Wikimedia Commons)"
 silhouetteKey: "nurse-shark"
 orderIndex: 5
 featured: false
@@ -48,4 +48,4 @@ Le requin nourrice ne poursuit pas ses proies à grande vitesse : il les aspire.
 
 ## Une vie sociale étonnante
 
-Alors que de nombreux requins mènent une vie solitaire, les requins nourrices présentent un comportement grégaire fascinant. Pendant la journée, il n'est pas rare d'en observer des dizaines — parfois jusqu'à quarante individus — empilés paisiblement les uns contre les autres dans des grottes sous-marines ou sous des corniches rocheuses, fidèles d'une année sur l'autre aux mêmes sites de repos. Leur tranquillité ne doit toutefois jamais faire oublier la puissance de leurs mâchoires : observer sans jamais toucher demeure la règle absolue.
+Alors que de nombreux requins mènent une vie solitaire, les requins nourrices présentent un comportement grégaire fascinant. Pendant la journée, il n'est pas rare d'en observer des dizaines (parfois jusqu'à quarante individus) empilés paisiblement les uns contre les autres dans des grottes sous-marines ou sous des corniches rocheuses, fidèles d'une année sur l'autre aux mêmes sites de repos. Leur tranquillité ne doit toutefois jamais faire oublier la puissance de leurs mâchoires : observer sans jamais toucher demeure la règle absolue.

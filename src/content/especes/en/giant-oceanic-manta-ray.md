@@ -34,12 +34,12 @@ Evolutionarily closer to sharks than to any bony fish, **Mobula birostris** shar
 
 ## Remarkable Marine Cognition
 
-The giant manta possesses the largest brain and highest encephalization quotient of all fishes, warmed by a specialized vascular heat exchanger (*rete mirabile*) during deep pelagic dives surpassing **1,000 meters**. Controlled behavioral studies have even documented unusual self-directed contingency movements in front of underwater mirrors—a cognitive hallmark rarely observed outside mammals and birds.
+The giant manta possesses the largest brain and highest encephalization quotient of all fishes, warmed by a specialized vascular heat exchanger (*rete mirabile*) during deep pelagic dives surpassing **1,000 meters**. Controlled behavioral studies have even documented unusual self-directed contingency movements in front of underwater mirrors, a cognitive hallmark rarely observed outside mammals and birds.
 
-> "Every giant manta carries a unique constellation of dark spots across its underside—a permanent natural fingerprint allowing researchers to track individuals for decades."
+> "Every giant manta carries a unique constellation of dark spots across its underside, forming a permanent natural fingerprint that allows researchers to track individuals for decades."
 
 When feeding, it unfurls its two horn-like cephalic fins into a funnel to scoop dense zooplankton blooms into its wide mouth, often executing hypnotic somersaults known as *barrel rolling*.
 
 ## A Slow-Reproducing Giant Under Threat
 
-With a 12-month gestation producing a single pup every two to five years, oceanic manta rays cannot sustain commercial harvesting. Listed as **Endangered (EN)** by the IUCN, they face targeted fisheries for their gill plates alongside accidental entanglement in high-seas nets—making large pelagic sanctuaries essential for their survival.
+With a 12-month gestation producing a single pup every two to five years, oceanic manta rays cannot sustain commercial harvesting. Listed as **Endangered (EN)** by the IUCN, they face targeted fisheries for their gill plates alongside accidental entanglement in high-seas nets, making large pelagic sanctuaries essential for their survival.

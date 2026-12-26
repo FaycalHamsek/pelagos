@@ -31,7 +31,7 @@ Les tests dPCR spécifiques à l’espèce ont identifié un signal moléculaire
 
 - **Équipe de recherche** : Sofia Frappi, Ricardo N. Alves, Ramona Marasco, Chuancheng Fu
 - **Institutions** : King Abdullah University of Science and Technology · Edith Cowan University · Kyungpook National University
-- **Revue et parution** : *Conservation Biology* (2026-12-12) — accès libre (Open Access)
+- **Revue et parution** : *Conservation Biology* (2026-12-12), accès libre (Open Access)
 - **Notions clés** : conservation des requins, Carcharhinidae, requin-tigre, requin-nourrice, Prionace glauca, requin des récifs des Caraïbes
 
 ## Enjeux pour les requins
